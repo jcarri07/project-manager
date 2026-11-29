@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 28-11-2026 a las 20:10:55
+-- Tiempo de generación: 29-11-2026 a las 15:20:57
 -- Versión del servidor: 9.7.1
 -- Versión de PHP: 8.5.12
 
@@ -245,11 +245,18 @@ INSERT INTO `project_plans_assumptions` (`id_project_plans_assumptions`, `id_pro
 CREATE TABLE `project_plans_calendar` (
   `id_project_plans_calendar` int NOT NULL,
   `id_project_plans` int NOT NULL,
-  `periodo_calendar` date DEFAULT NULL,
+  `periodo_calendar` int DEFAULT NULL,
   `fecha_corte` date DEFAULT NULL,
   `fecha_entrega` date DEFAULT NULL,
   `estado_calender` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Volcado de datos para la tabla `project_plans_calendar`
+--
+
+INSERT INTO `project_plans_calendar` (`id_project_plans_calendar`, `id_project_plans`, `periodo_calendar`, `fecha_corte`, `fecha_entrega`, `estado_calender`) VALUES
+(1, 1, 2, '2026-11-12', '2026-11-26', 'Cancelado');
 
 -- --------------------------------------------------------
 
@@ -311,6 +318,13 @@ CREATE TABLE `project_plans_tracing` (
   `periodicidad_tracing` varchar(100) DEFAULT NULL,
   `responsable_tracing` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Volcado de datos para la tabla `project_plans_tracing`
+--
+
+INSERT INTO `project_plans_tracing` (`id_project_plans_tracing`, `id_project_plans`, `indicador_tracing`, `descripcion_tracing`, `tipo_tracing`, `meta_tracing`, `periodicidad_tracing`, `responsable_tracing`) VALUES
+(1, 1, 'Materia prima', 'herramienta', 'Metalurgia', '100%', '2 mesas', 3);
 
 -- --------------------------------------------------------
 
@@ -838,7 +852,7 @@ ALTER TABLE `project_plans_assumptions`
 -- AUTO_INCREMENT de la tabla `project_plans_calendar`
 --
 ALTER TABLE `project_plans_calendar`
-  MODIFY `id_project_plans_calendar` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_project_plans_calendar` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `project_plans_milestones`
@@ -856,7 +870,7 @@ ALTER TABLE `project_plans_restriction`
 -- AUTO_INCREMENT de la tabla `project_plans_tracing`
 --
 ALTER TABLE `project_plans_tracing`
-  MODIFY `id_project_plans_tracing` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_project_plans_tracing` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `project_plan_budgets`

@@ -2118,13 +2118,13 @@
 
                 <div>
                   <h6 class="mb-1">
-                    Supuestos del Proyecto
+                    Calendario del Proyecto
                   </h6>
                 </div>
 
                 <div class="form-check form-switch mb-0">
-                  <input class="form-check-input" type="checkbox" id="check_form_supuestos_nuevos" checked>
-                  <label class="form-check-label" for="check_form_supuestos_nuevos"> Agregar Fecha</label>
+                  <input class="form-check-input" type="checkbox" id="check_form_fech_calend_nuevos" checked>
+                  <label class="form-check-label" for="check_form_fech_calend_nuevos"> Agregar Fecha</label>
                 </div>
 
               </div>
@@ -2146,7 +2146,7 @@
                       </tr>
                     </thead>
 
-                    <tbody id="tbody_fech_calend_regist_proy">
+                    <tbody id="tbody_fech_calend_regist_plan">
 
                       <tr>
                         <td colspan="9" class="text-center text-secondary">
@@ -2181,9 +2181,9 @@
 
         <br>
 
-        <div class="row g-3" id="ver_form_nuevos_supuestos_container">
+        <div class="row g-3" id="ver_form_nuevas_fech_calend_container">
 
-          <form id="formAlcancePlan" action="./proses_plan_project.php?act=insert_new_supuestos_proy" method="POST">
+          <form id="formAlcancePlan" action="./proses_plan_project.php?act=insert_new_fech_calend_proy" method="POST">
 
             <input type="hidden" id="id_project_plans_alcance" name="id_project_plans" value="">
 
@@ -2192,26 +2192,24 @@
             <div class="card-body">
               <div class="row">
 
-                <div class="col-md-4 mb-3">
-                  <label class="form-label">Supuestos *</label>
-                  <input type="text" name="nom_supuestos_proy" id="nom_supuestos_proy" class="form-control border px-3" required>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Periodo *</label>
+                  <input type="text" name="new_periodo_calendario_proy" id="new_periodo_calendario_proy" class="form-control border px-3" required>
                 </div>
 
-                <div class="col-md-12 mb-3">
-                  <label class="form-label">Descripción del Supuestos *</label>
-                  <textarea name="descripcion_supuesto_nuevo_proy" id="descripcion_supuesto_nuevo_proy" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
-                  <div id="contador_descripcion_supuesto_nuevo_proy">300</div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Fecha de corte *</label>
+                  <input type="date" name="fech_corte_calendario_proy" id="fech_corte_calendario_proy" class="form-control border px-3" required>
                 </div>
 
-                <div class="col-md-12 mb-3">
-                  <label class="form-label">Impacto si NO se cumple el Supuestos *</label>
-                  <textarea name="impacto_supest_proy" id="impacto_supest_proy" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
-                  <div id="contador_impacto_supest_proy">300</div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Fecha de entrega *</label>
+                  <input type="date" name="fech_entrega_calendario_proy" id="fech_entrega_calendario_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-6 mb-3">
                   <label class="form-label">Estado *</label>
-                  <select name="estado_seguimiento_proy" id="estado_seguimiento_proy" class="form-select border px-3" required>
+                  <select name="estado_fech_corte_proy" id="estado_fech_corte_proy" class="form-select border px-3" required>
                     <option value="" disabled>Seleccione</option>
                     <option value="Programado">Programado</option>
                     <option value="Cancelado">Cancelado</option>
@@ -2222,7 +2220,7 @@
               </div>
 
               <div class="mb-4">
-                <button type="submit" class="btn btn-primary mb-0" id="btnGuardarAlcance"> <i class="fa-solid fa-floppy-disk me-1"></i> Guardar el supuesto </button>
+                <button type="submit" class="btn btn-primary mb-0" id="btnGuardarAlcance"> <i class="fa-solid fa-floppy-disk me-1"></i> Guardar la fecha </button>
               </div>
 
             </div>
@@ -3089,6 +3087,8 @@
   }
 </script>
 
+<!-- ------------------ Codigo JS del DataTables para ver los supuestos ------------------ -->
+
 <script>
   function cargarSupuestosPlan(idPlan, idProyecto) {
     const tabla = $('#tabla_data_supuestos_plan');
@@ -3209,6 +3209,8 @@
     });
   }
 </script>
+
+<!-- ------------------ Codigo JS del DataTables para ver las restricciones ------------------ -->
 
 <script>
   function cargarRestriccionesPlan(idPlan, idProyecto) {
@@ -3339,8 +3341,10 @@
   }
 </script>
 
+<!-- ------------------ Codigo JS del DataTables para ver los seguimiento ------------------ -->
+
 <script>
-  function cargarRestriccionesPlan(idPlan, idProyecto) {
+  function cargarSeguimientoPlan(idPlan, idProyecto) {
     const tabla = $('#tabla_data_seguimiento_plan');
     const tbody = document.getElementById('tbody_seguimiento_regist_plan');
 
@@ -3415,19 +3419,27 @@
 
           const celdaAcciones = document.createElement('td');
           celdaAcciones.className = 'text-center';
-          const botonPlanificacion = document.createElement('a');
 
-          botonPlanificacion.href = `./#?id=${encodeURIComponent(ver_seguimiento_plan.id_project_plans_tracing)}`;
 
-          botonPlanificacion.className = 'btn-editar';
-          botonPlanificacion.title = 'Editar el seguimiento';
+          const botonEditar = document.createElement('button');
+          botonEditar.href = `./#?id=${encodeURIComponent(ver_seguimiento_plan.id_project_plans_tracing)}`;
+          botonEditar.type = 'button';
+          botonEditar.className = 'btn-editar me-2';
+          botonEditar.title = 'Editar el seguimiento';
+          botonEditar.innerHTML = `<i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i>`;
+          const botonEliminar = document.createElement('button');
+          botonEliminar.href = `./#?id=${encodeURIComponent(ver_seguimiento_plan.id_project_plans_tracing)}`;
+          botonEliminar.type = 'button';
+          botonEliminar.className = 'btn-editar me-2';
+          botonEliminar.title = 'Eliminar el seguimiento';
+          botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
 
-          botonPlanificacion.innerHTML = `<i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i>`;
+          // Agregar botones a la celda
+          celdaAcciones.appendChild(botonEditar);
+          celdaAcciones.appendChild(botonEliminar);
 
-          celdaAcciones.appendChild(botonPlanificacion);
           fila.appendChild(celdaAcciones);
           tbody.appendChild(fila);
-
         });
 
         tabla.DataTable({
@@ -3455,6 +3467,146 @@
       },
       error: function(xhr, estado, error) {
         console.error('Error al consultar los seguimientos:');
+        console.error('Estado:', estado);
+        console.error('Error:', error);
+        console.error('Respuesta PHP:', xhr.responseText);
+
+        tbody.innerHTML = `
+            <tr>
+              <td colspan="5" class="text-center text-danger">
+                Error al obtener los seguimientos.
+              </td>
+            </tr>
+          `;
+      }
+    });
+  }
+</script>
+
+<!-- ------------------ Codigo JS del DataTables para ver los calendarios/fechas ------------------ -->
+
+<script>
+  function cargarFechaCalendarioPlan(idPlan, idProyecto) {
+    const tabla = $('#tabla_data_fech_calend_plan');
+    const tbody = document.getElementById('tbody_fech_calend_regist_plan');
+
+    if ($.fn.DataTable.isDataTable('#tabla_data_fech_calend_plan')) {
+      tabla.DataTable().destroy();
+    }
+
+    tbody.innerHTML = `
+        <tr>
+          <td colspan="9" class="text-center text-secondary">
+            Cargando Calendario de reportes...
+          </td>
+        </tr>
+      `;
+
+    $.ajax({
+      url: './consultas/consul_obtener_fech_calend_plan_proy.php',
+      type: 'GET',
+      data: {
+        id_project_plans: idPlan,
+        id_proyecto: idProyecto
+      },
+      dataType: 'json',
+      success: function(respuesta) {
+        console.log('Calendarios recibidos:', respuesta);
+        tbody.innerHTML = '';
+
+        if (!respuesta.success) {
+          tbody.innerHTML = `
+              <tr>
+                <td colspan="9" class="text-center text-danger">
+                  ${respuesta.message}
+                </td>
+              </tr>
+            `;
+          return;
+        }
+
+        const ver_calend_plan = respuesta.data || [];
+
+        if (ver_calend_plan.length === 0) {
+          tbody.innerHTML = `
+              <tr>
+                <td colspan="6" class="text-center text-secondary">
+                  No hay calendarios registrados.
+                </td>
+              </tr>
+            `;
+          return;
+        }
+
+        ver_calend_plan.forEach(function(ver_calend_plan) {
+
+          const fila = document.createElement('tr');
+
+          const valores = [
+            ver_calend_plan.id_project_plans_calendar,
+            ver_calend_plan.periodo_calendar,
+            ver_calend_plan.fecha_corte,
+            ver_calend_plan.fecha_entrega,
+            ver_calend_plan.estado_calender
+          ];
+
+          valores.forEach(function(valor) {
+            const celda = document.createElement('td');
+            celda.className = 'text-center';
+            celda.textContent = valor ?? '';
+            fila.appendChild(celda);
+          });
+
+          const celdaAcciones = document.createElement('td');
+          celdaAcciones.className = 'text-center';
+
+
+          const botonEditar = document.createElement('button');
+          botonEditar.href = `./#?id=${encodeURIComponent(ver_calend_plan.id_project_plans_calendar)}`;
+          botonEditar.type = 'button';
+          botonEditar.className = 'btn-editar me-2';
+          botonEditar.title = 'Editar el seguimiento';
+          botonEditar.innerHTML = `<i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i>`;
+          const botonEliminar = document.createElement('button');
+          botonEliminar.href = `./#?id=${encodeURIComponent(ver_calend_plan.id_project_plans_calendar)}`;
+          botonEliminar.type = 'button';
+          botonEliminar.className = 'btn-editar me-2';
+          botonEliminar.title = 'Eliminar el seguimiento';
+          botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+
+          // Agregar botones a la celda
+          celdaAcciones.appendChild(botonEditar);
+          celdaAcciones.appendChild(botonEliminar);
+
+          fila.appendChild(celdaAcciones);
+          tbody.appendChild(fila);
+        });
+
+        tabla.DataTable({
+          autoWidth: false,
+          pageLength: 5,
+          lengthMenu: [
+            [5, 10, 25],
+            [5, 10, 25]
+          ],
+          language: {
+            url: '../assets/js/DataEsp.json'
+          },
+          columnDefs: [{
+            targets: 4,
+            orderable: false,
+            searchable: false
+          }]
+        });
+
+        setTimeout(function() {
+          if ($.fn.DataTable.isDataTable('#tabla_data_fech_calend_plan')) {
+            tabla.DataTable().columns.adjust();
+          }
+        }, 100);
+      },
+      error: function(xhr, estado, error) {
+        console.error('Error al consultar los calendarios:');
         console.error('Estado:', estado);
         console.error('Error:', error);
         console.error('Respuesta PHP:', xhr.responseText);
@@ -3619,6 +3771,8 @@
 
   }
 </script>
+
+<!-- ------------------ Codigo JS para activar los sub-modales de la planificacion del proyecto ------------------ -->
 
 <script>
   let idProjectPlansSeleccionado = 0;
@@ -3861,9 +4015,8 @@
 
         if (idModal === 'modalSeguimientoPlan') {
 
-          cargarRiesgosPlan(idPlan, idProyecto);
-          cargarSupuestosPlan(idPlan, idProyecto);
-          cargarRestriccionesPlan(idPlan, idProyecto);
+          cargarSeguimientoPlan(idPlan, idProyecto);
+          cargarFechaCalendarioPlan(idPlan, idProyecto);
 
         }
 
@@ -4088,6 +4241,22 @@
 
 <script>
   document.addEventListener('DOMContentLoaded', function() {
+    const checkbox = document.getElementById('check_form_fech_calend_nuevos');
+    const contenedor = document.getElementById('ver_form_nuevas_fech_calend_container');
+
+    function toggle() {
+      contenedor.style.display = checkbox.checked ? 'none' : 'block';
+    }
+
+    toggle(); // estado inicial
+    checkbox.addEventListener('change', toggle);
+  });
+</script>
+
+<!-- ------------------ Codigo JS para obtener la cantidad de tiempo del modal Actividades y Tareas ------------------ -->
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
 
     const fechaInicio = document.getElementById('fecha_ini_actividad_proy');
     const fechaFin = document.getElementById('fecha_fin_actividad_proy');
@@ -4190,6 +4359,26 @@
     });
 
     fechaFin.addEventListener('change', calcularDuracion);
+
+  });
+</script>
+
+<!-- ------------------ Codigo JS para evitar choques de fecha del modal Seguimiento y Comunicacion ------------------ -->
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+
+    const fechaInicio = document.getElementById('fech_corte_calendario_proy');
+    const fechaFin = document.getElementById('fech_entrega_calendario_proy');
+
+    fechaInicio.addEventListener('change', function() {
+      fechaFin.min = fechaInicio.value;
+
+      if (fechaFin.value && fechaFin.value < fechaInicio.value) {
+        fechaFin.value = '';
+      }
+    });
 
   });
 </script>

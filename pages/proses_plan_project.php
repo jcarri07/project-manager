@@ -353,4 +353,29 @@ if ($_GET['act'] == 'insert_new_seguimiento_proy') {
 	}
 }
 
+if ($_GET['act'] == 'insert_new_fech_calend_proy') {
+	//$d_id_proyecto = mysqli_real_escape_string($conn, trim($_POST['id_proyecto']));
+	$d_id_project_plans = mysqli_real_escape_string($conn, trim($_POST['id_project_plans']));
+	$d_new_periodo_calendario_proy = mysqli_real_escape_string($conn, trim($_POST['new_periodo_calendario_proy']));
+	$d_fech_corte_calendario_proy = mysqli_real_escape_string($conn, trim($_POST['fech_corte_calendario_proy']));
+	$d_fech_entrega_calendario_proy = mysqli_real_escape_string($conn, trim($_POST['fech_entrega_calendario_proy']));
+	$d_estado_fech_corte_proy = mysqli_real_escape_string($conn, trim($_POST['estado_fech_corte_proy']));
+
+	$query = mysqli_query($conn, "INSERT INTO project_plans_calendar(id_project_plans, periodo_calendar, fecha_corte, fecha_entrega, estado_calender)
+											VALUES('$d_id_project_plans', '$d_new_periodo_calendario_proy', '$d_fech_corte_calendario_proy', '$d_fech_entrega_calendario_proy', '$d_estado_fech_corte_proy')");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
 ?>
