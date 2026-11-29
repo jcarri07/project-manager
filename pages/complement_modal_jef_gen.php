@@ -2078,7 +2078,7 @@
 
                 <div class="col-md-6 mb-3">
                   <label class="form-label">Asignar Responsable *</label>
-                  <select class="form-select" id="respon_riesgo_proy" name="respon_riesgo_proy">
+                  <select class="form-select" id="respon_seguimiento_proy" name="respon_seguimiento_proy">
                     <?php
                     $query_data = mysqli_query($conn, "SELECT * FROM users");
 
@@ -3331,6 +3331,138 @@
             <tr>
               <td colspan="5" class="text-center text-danger">
                 Error al obtener las restricciones.
+              </td>
+            </tr>
+          `;
+      }
+    });
+  }
+</script>
+
+<script>
+  function cargarRestriccionesPlan(idPlan, idProyecto) {
+    const tabla = $('#tabla_data_seguimiento_plan');
+    const tbody = document.getElementById('tbody_seguimiento_regist_plan');
+
+    if ($.fn.DataTable.isDataTable('#tabla_data_seguimiento_plan')) {
+      tabla.DataTable().destroy();
+    }
+
+    tbody.innerHTML = `
+        <tr>
+          <td colspan="9" class="text-center text-secondary">
+            Cargando seguimiento...
+          </td>
+        </tr>
+      `;
+
+    $.ajax({
+      url: './consultas/consul_obtener_seguimiento_plan_proy.php',
+      type: 'GET',
+      data: {
+        id_project_plans: idPlan,
+        id_proyecto: idProyecto
+      },
+      dataType: 'json',
+      success: function(respuesta) {
+        console.log('Seguimientos recibidos:', respuesta);
+        tbody.innerHTML = '';
+
+        if (!respuesta.success) {
+          tbody.innerHTML = `
+              <tr>
+                <td colspan="9" class="text-center text-danger">
+                  ${respuesta.message}
+                </td>
+              </tr>
+            `;
+          return;
+        }
+
+        const ver_seguimiento_plan = respuesta.data || [];
+
+        if (ver_seguimiento_plan.length === 0) {
+          tbody.innerHTML = `
+              <tr>
+                <td colspan="5" class="text-center text-secondary">
+                  No hay seguimientos registrados.
+                </td>
+              </tr>
+            `;
+          return;
+        }
+
+        ver_seguimiento_plan.forEach(function(ver_seguimiento_plan) {
+
+          const fila = document.createElement('tr');
+
+          const valores = [
+            ver_seguimiento_plan.id_project_plans_tracing,
+            ver_seguimiento_plan.indicador_tracing,
+            ver_seguimiento_plan.descripcion_tracing,
+            ver_seguimiento_plan.tipo_tracing,
+            ver_seguimiento_plan.meta_tracing,
+            ver_seguimiento_plan.periodicidad_tracing,
+            ver_seguimiento_plan.nom_resp_tracing
+          ];
+
+          valores.forEach(function(valor) {
+            const celda = document.createElement('td');
+            celda.className = 'text-center';
+            celda.textContent = valor ?? '';
+            fila.appendChild(celda);
+          });
+
+          const celdaAcciones = document.createElement('td');
+          celdaAcciones.className = 'text-center';
+          const botonPlanificacion = document.createElement('a');
+
+          botonPlanificacion.href = `./#?id=${encodeURIComponent(ver_seguimiento_plan.id_project_plans_tracing)}`;
+
+          botonPlanificacion.className = 'btn-editar';
+          botonPlanificacion.title = 'Editar el seguimiento';
+
+          botonPlanificacion.innerHTML = `<i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i>`;
+
+          celdaAcciones.appendChild(botonPlanificacion);
+          fila.appendChild(celdaAcciones);
+          tbody.appendChild(fila);
+
+        });
+
+        tabla.DataTable({
+          autoWidth: false,
+          pageLength: 5,
+          lengthMenu: [
+            [5, 10, 25],
+            [5, 10, 25]
+          ],
+          language: {
+            url: '../assets/js/DataEsp.json'
+          },
+          columnDefs: [{
+            targets: 4,
+            orderable: false,
+            searchable: false
+          }]
+        });
+
+        setTimeout(function() {
+          if ($.fn.DataTable.isDataTable('#tabla_data_seguimiento_plan')) {
+            tabla.DataTable().columns.adjust();
+          }
+        }, 100);
+      },
+      error: function(xhr, estado, error) {
+        console.error('Error al consultar los seguimientos:');
+        console.error('Estado:', estado);
+        console.error('Error:', error);
+        console.error('Respuesta PHP:', xhr.responseText);
+
+        tbody.innerHTML = `
+            <tr>
+              <td colspan="5" class="text-center text-danger">
+                Error al obtener los seguimientos.
               </td>
             </tr>
           `;

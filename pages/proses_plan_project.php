@@ -328,12 +328,16 @@ if ($_GET['act'] == 'insert_new_seguimiento_proy') {
 
 	//$d_id_proyecto = mysqli_real_escape_string($conn, trim($_POST['id_proyecto']));
 	$d_id_project_plans = mysqli_real_escape_string($conn, trim($_POST['id_project_plans']));
-	$d_nom_restricc_proy = mysqli_real_escape_string($conn, trim($_POST['nom_restricc_proy']));
-	$d_descripcion_restricc_nuevo_proy = mysqli_real_escape_string($conn, trim($_POST['descripcion_restricc_nuevo_proy']));
-	$d_impacto_restricc_proy = mysqli_real_escape_string($conn, trim($_POST['impacto_restricc_proy']));
+	$d_nom_indicador_proy = mysqli_real_escape_string($conn, trim($_POST['nom_indicador_proy']));
+	$d_descripcion_seguimiento_nuevo_proy = mysqli_real_escape_string($conn, trim($_POST['descripcion_seguimiento_nuevo_proy']));
+	$d_seguimiento_tipo_proy = mysqli_real_escape_string($conn, trim($_POST['seguimiento_tipo_proy']));
+
+	$d_seguimiento_meta_proy = mysqli_real_escape_string($conn, trim($_POST['seguimiento_meta_proy']));
+	$d_seguimiento_periodicidad_proy = mysqli_real_escape_string($conn, trim($_POST['seguimiento_periodicidad_proy']));
+	$d_respon_seguimiento_proy = mysqli_real_escape_string($conn, trim($_POST['respon_seguimiento_proy']));
 
 	$query = mysqli_query($conn, "INSERT INTO project_plans_tracing(id_project_plans, indicador_tracing, descripcion_tracing, tipo_tracing, meta_tracing, periodicidad_tracing, responsable_tracing)
-											VALUES('$d_id_project_plans', '$', '$', '$', '$')");
+											VALUES('$d_id_project_plans', '$d_nom_indicador_proy', '$d_descripcion_seguimiento_nuevo_proy', '$d_seguimiento_tipo_proy', '$d_seguimiento_meta_proy', '$d_seguimiento_periodicidad_proy', '$d_respon_seguimiento_proy')");
 
 	if ($query) {
 
