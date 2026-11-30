@@ -2248,6 +2248,75 @@
 
 </div>
 
+<!-- Modal: Editar datos del calendario -->
+
+<div class="modal fade" id="modalEditarCalendario" tabindex="-1" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="w3-container w3-teal modal-header">
+        <div>
+          <h5 class="modal-title" id="titulo_modal_alcance">
+            <i class="fa-solid fa-chart-line fa-xl text-primary me-2"></i>
+            Editar Calendario
+          </h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+
+      </div>
+
+      <form id="formEditarElementoModal" action="./proses_plan_project.php?act=update_fech_calendar_plan_proy" method="POST">
+
+        <div class="modal-body">
+
+          <div class="row g-3">
+
+            <input type="hidden" id="edit_id_project_plans_calendar" name="edit_id_project_plans_calendar">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Periodo</label>
+              <input type="text" class="form-control" id="edit_periodo_calendar" name="edit_periodo_calendar">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Fecha de corte</label>
+              <input type="date" class="form-control" id="edit_fecha_corte" name="edit_fecha_corte" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Fecha de entrega</label>
+              <input type="date" class="form-control" id="edit_fecha_entrega" name="edit_fecha_entrega" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Estado</label>
+              <select name="edit_estado_calender" id="edit_estado_calender" class="form-select border px-3" required>
+                <option value="Programado">Programado</option>
+                <option value="Cancelado">Cancelado</option>
+                <option value="Cerrado">Cerrado</option>
+              </select>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!--  MODAL: SEGUIMIENTO Y CALENDARIO -->
+
 </div>
 
 </div>
@@ -3487,20 +3556,21 @@
 
 <script>
   function cargarFechaCalendarioPlan(idPlan, idProyecto) {
+
     const tabla = $('#tabla_data_fech_calend_plan');
     const tbody = document.getElementById('tbody_fech_calend_regist_plan');
 
     if ($.fn.DataTable.isDataTable('#tabla_data_fech_calend_plan')) {
-      tabla.DataTable().destroy();
+      tabla.DataTable().clear().destroy();
     }
 
     tbody.innerHTML = `
-        <tr>
-          <td colspan="9" class="text-center text-secondary">
-            Cargando Calendario de reportes...
-          </td>
-        </tr>
-      `;
+      <tr>
+        <td colspan="6" class="text-center text-secondary">
+          Cargando Calendario de reportes...
+        </td>
+      </tr>
+    `;
 
     $.ajax({
       url: './consultas/consul_obtener_fech_calend_plan_proy.php',
@@ -3510,44 +3580,46 @@
         id_proyecto: idProyecto
       },
       dataType: 'json',
+
       success: function(respuesta) {
+
         console.log('Calendarios recibidos:', respuesta);
         tbody.innerHTML = '';
 
         if (!respuesta.success) {
           tbody.innerHTML = `
-              <tr>
-                <td colspan="9" class="text-center text-danger">
-                  ${respuesta.message}
-                </td>
-              </tr>
-            `;
+            <tr>
+              <td colspan="6" class="text-center text-danger">
+                ${respuesta.message}
+              </td>
+            </tr>
+          `;
           return;
         }
 
-        const ver_calend_plan = respuesta.data || [];
+        const calendarios = respuesta.data || [];
 
-        if (ver_calend_plan.length === 0) {
+        if (calendarios.length === 0) {
           tbody.innerHTML = `
-              <tr>
-                <td colspan="6" class="text-center text-secondary">
-                  No hay calendarios registrados.
-                </td>
-              </tr>
-            `;
+            <tr>
+              <td colspan="6" class="text-center text-secondary">
+                No hay calendarios registrados.
+              </td>
+            </tr>
+          `;
           return;
         }
 
-        ver_calend_plan.forEach(function(ver_calend_plan) {
+        calendarios.forEach(function(calendario) {
 
           const fila = document.createElement('tr');
 
           const valores = [
-            ver_calend_plan.id_project_plans_calendar,
-            ver_calend_plan.periodo_calendar,
-            ver_calend_plan.fecha_corte,
-            ver_calend_plan.fecha_entrega,
-            ver_calend_plan.estado_calender
+            calendario.id_project_plans_calendar,
+            calendario.periodo_calendar,
+            calendario.fecha_corte,
+            calendario.fecha_entrega,
+            calendario.estado_calender
           ];
 
           valores.forEach(function(valor) {
@@ -3560,21 +3632,39 @@
           const celdaAcciones = document.createElement('td');
           celdaAcciones.className = 'text-center';
 
-
           const botonEditar = document.createElement('button');
-          botonEditar.href = `./#?id=${encodeURIComponent(ver_calend_plan.id_project_plans_calendar)}`;
           botonEditar.type = 'button';
           botonEditar.className = 'btn-editar me-2';
-          botonEditar.title = 'Editar el seguimiento';
-          botonEditar.innerHTML = `<i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i>`;
+          botonEditar.title = 'Editar calendario';
+          botonEditar.innerHTML = `
+            <i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i>
+          `;
+
+          // Abrir modal y cargar datos
+          botonEditar.addEventListener('click', function() {
+
+            document.getElementById('edit_id_project_plans_calendar').value = calendario.id_project_plans_calendar;
+            document.getElementById('edit_periodo_calendar').value = calendario.periodo_calendar ?? '';
+            document.getElementById('edit_fecha_corte').value = calendario.fecha_corte ? calendario.fecha_corte.substring(0, 10) : '';
+            document.getElementById('edit_fecha_entrega').value = calendario.fecha_entrega ? calendario.fecha_entrega.substring(0, 10) : '';
+            document.getElementById('edit_estado_calender').value = calendario.estado_calender ?? '';
+            const fechaInicio = document.getElementById('edit_fecha_corte');
+            const fechaFin = document.getElementById('edit_fecha_entrega');
+            fechaFin.min = fechaInicio.value;
+
+            const modal = bootstrap.Modal.getOrCreateInstance(
+              document.getElementById('modalEditarCalendario')
+            );
+            modal.show();
+          });
+
+          // BOTÓN ELIMINAR
           const botonEliminar = document.createElement('button');
-          botonEliminar.href = `./#?id=${encodeURIComponent(ver_calend_plan.id_project_plans_calendar)}`;
           botonEliminar.type = 'button';
           botonEliminar.className = 'btn-editar me-2';
-          botonEliminar.title = 'Eliminar el seguimiento';
+          botonEliminar.title = 'Eliminar calendario';
           botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
 
-          // Agregar botones a la celda
           celdaAcciones.appendChild(botonEditar);
           celdaAcciones.appendChild(botonEliminar);
 
@@ -3582,6 +3672,7 @@
           tbody.appendChild(fila);
         });
 
+        // INICIALIZAR DATATABLE
         tabla.DataTable({
           autoWidth: false,
           pageLength: 5,
@@ -3593,7 +3684,7 @@
             url: '../assets/js/DataEsp.json'
           },
           columnDefs: [{
-            targets: 4,
+            targets: 5,
             orderable: false,
             searchable: false
           }]
@@ -3605,19 +3696,21 @@
           }
         }, 100);
       },
+
       error: function(xhr, estado, error) {
+
         console.error('Error al consultar los calendarios:');
         console.error('Estado:', estado);
         console.error('Error:', error);
         console.error('Respuesta PHP:', xhr.responseText);
 
         tbody.innerHTML = `
-            <tr>
-              <td colspan="5" class="text-center text-danger">
-                Error al obtener los seguimientos.
-              </td>
-            </tr>
-          `;
+          <tr>
+            <td colspan="6" class="text-center text-danger">
+              Error al obtener los calendarios.
+            </td>
+          </tr>
+        `;
       }
     });
   }
@@ -4378,6 +4471,25 @@
       if (fechaFin.value && fechaFin.value < fechaInicio.value) {
         fechaFin.value = '';
       }
+    });
+
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+
+    const fechaInicio = document.getElementById('edit_fecha_corte');
+    const fechaFin = document.getElementById('edit_fecha_entrega');
+
+    fechaInicio.addEventListener('change', function() {
+
+      fechaFin.min = fechaInicio.value;
+
+      if (fechaFin.value && fechaFin.value < fechaInicio.value) {
+        fechaFin.value = '';
+      }
+
     });
 
   });

@@ -378,4 +378,28 @@ if ($_GET['act'] == 'insert_new_fech_calend_proy') {
 	}
 }
 
+if ($_GET['act'] == 'update_fech_calendar_plan_proy') {
+
+	$e_id_project_plans_calendar = mysqli_real_escape_string($conn, trim($_POST['edit_id_project_plans_calendar']));
+	$e_periodo_calendar = mysqli_real_escape_string($conn, trim($_POST['edit_periodo_calendar']));
+	$e_fecha_corte = mysqli_real_escape_string($conn, trim($_POST['edit_fecha_corte']));
+	$e_fecha_entrega = mysqli_real_escape_string($conn, trim($_POST['edit_fecha_entrega']));
+	$e_estado_calender = mysqli_real_escape_string($conn, trim($_POST['edit_estado_calender']));
+
+	$query = mysqli_query($conn, "UPDATE project_plans_calendar SET periodo_calendar='$e_periodo_calendar',fecha_corte='$e_fecha_corte',fecha_entrega='$e_fecha_entrega',estado_calender='$e_estado_calender' WHERE project_plans_calendar.id_project_plans_calendar = '$e_id_project_plans_calendar' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
 ?>

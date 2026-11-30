@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 29-11-2026 a las 15:20:57
+-- Tiempo de generación: 30-11-2026 a las 01:21:40
 -- Versión del servidor: 9.7.1
 -- Versión de PHP: 8.5.12
 
@@ -245,7 +245,7 @@ INSERT INTO `project_plans_assumptions` (`id_project_plans_assumptions`, `id_pro
 CREATE TABLE `project_plans_calendar` (
   `id_project_plans_calendar` int NOT NULL,
   `id_project_plans` int NOT NULL,
-  `periodo_calendar` int DEFAULT NULL,
+  `periodo_calendar` varchar(100) DEFAULT NULL,
   `fecha_corte` date DEFAULT NULL,
   `fecha_entrega` date DEFAULT NULL,
   `estado_calender` varchar(100) DEFAULT NULL
@@ -256,7 +256,8 @@ CREATE TABLE `project_plans_calendar` (
 --
 
 INSERT INTO `project_plans_calendar` (`id_project_plans_calendar`, `id_project_plans`, `periodo_calendar`, `fecha_corte`, `fecha_entrega`, `estado_calender`) VALUES
-(1, 1, 2, '2026-11-12', '2026-11-26', 'Cancelado');
+(1, 1, '2-2026', '2026-11-12', '2026-11-26', 'Cancelado'),
+(2, 1, '1-2027', '2026-11-12', '2026-12-12', 'Programado');
 
 -- --------------------------------------------------------
 
@@ -852,7 +853,7 @@ ALTER TABLE `project_plans_assumptions`
 -- AUTO_INCREMENT de la tabla `project_plans_calendar`
 --
 ALTER TABLE `project_plans_calendar`
-  MODIFY `id_project_plans_calendar` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_project_plans_calendar` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `project_plans_milestones`
