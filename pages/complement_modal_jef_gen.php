@@ -2315,6 +2315,92 @@
   </div>
 </div>
 
+<!-- Modal: Editar datos del seguimiento -->
+
+<div class="modal fade" id="modalEditarSeguimiento" tabindex="-1" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="w3-container w3-teal modal-header">
+        <div>
+          <h5 class="modal-title" id="titulo_modal_alcance">
+            <i class="fa-solid fa-chart-line fa-xl text-primary me-2"></i>
+            Editar Seguimiento
+          </h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+
+      </div>
+
+      <form id="formEditarElementoModal" action="./proses_plan_project.php?act=update_seguimiento_plan_proy" method="POST">
+
+        <div class="modal-body">
+
+          <div class="row g-3">
+
+            <input type="hidden" id="edit_id_project_plans_tracing" name="edit_id_project_plans_tracing">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Indicador</label>
+              <input type="text" class="form-control" id="edit_indicador_tracing" name="edit_indicador_tracing">
+            </div>
+
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Descripción del Seguimiento </label>
+              <textarea name="edit_descripcion_tracing" id="edit_descripcion_tracing" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
+              <div id="contador_edit_descripcion_tracing">300</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Tipo</label>
+              <input type="text" class="form-control" id="edit_tipo_tracing" name="edit_tipo_tracing">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Meta</label>
+              <input type="text" class="form-control" id="edit_meta_tracing" name="edit_meta_tracing">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Periodicidad</label>
+              <input type="text" class="form-control" id="edit_periodicidad_tracing" name="edit_periodicidad_tracing">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Responsable</label>
+              <select class="form-select" id="edit_nom_resp_tracing" name="edit_nom_resp_tracing">
+                <?php
+                $query_data = mysqli_query($conn, "SELECT * FROM users");
+
+                while ($miembro = mysqli_fetch_assoc($query_data)) {
+                  $id = $miembro['id_usuario'];
+                  $nombre = ($miembro['nombre_user']);
+                  $apell = ($miembro['apellido_user']);
+                  $esp = ($miembro['especialidad']);
+                  $NombreComp = ("$nombre" . " " . "$apell");
+                  echo "<option value=\"$id\">$nombre $apell | Especialidad: $esp</option>";
+                }
+                ?>
+              </select>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
 <!--  MODAL: SEGUIMIENTO Y CALENDARIO -->
 
 </div>
@@ -3491,11 +3577,29 @@
 
 
           const botonEditar = document.createElement('button');
-          botonEditar.href = `./#?id=${encodeURIComponent(ver_seguimiento_plan.id_project_plans_tracing)}`;
           botonEditar.type = 'button';
           botonEditar.className = 'btn-editar me-2';
-          botonEditar.title = 'Editar el seguimiento';
-          botonEditar.innerHTML = `<i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i>`;
+          botonEditar.title = 'Editar Seguimiento';
+          botonEditar.innerHTML = ` <i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i> `;
+
+          // Abrir modal y cargar datos
+          botonEditar.addEventListener('click', function() {
+
+            document.getElementById('edit_id_project_plans_tracing').value = ver_seguimiento_plan.id_project_plans_tracing;
+            document.getElementById('edit_indicador_tracing').value = ver_seguimiento_plan.indicador_tracing;
+            document.getElementById('edit_descripcion_tracing').value = ver_seguimiento_plan.descripcion_tracing;
+            document.getElementById('edit_tipo_tracing').value = ver_seguimiento_plan.tipo_tracing;
+            document.getElementById('edit_meta_tracing').value = ver_seguimiento_plan.meta_tracing;
+            document.getElementById('edit_periodicidad_tracing').value = ver_seguimiento_plan.periodicidad_tracing;
+            document.getElementById('edit_nom_resp_tracing').value = ver_seguimiento_plan.responsable_tracing;
+
+            const modal = bootstrap.Modal.getOrCreateInstance(
+              document.getElementById('modalEditarSeguimiento')
+            );
+            modal.show();
+          });
+
+
           const botonEliminar = document.createElement('button');
           botonEliminar.href = `./#?id=${encodeURIComponent(ver_seguimiento_plan.id_project_plans_tracing)}`;
           botonEliminar.type = 'button';
@@ -4572,6 +4676,7 @@
   limitarTextarea("descripcion_restricc_nuevo_proy", "contador_descripcion_restricc_nuevo_proy", 300);
   limitarTextarea("impacto_restricc_proy", "contador_impacto_restricc_proy", 300);
   limitarTextarea("descripcion_seguimiento_nuevo_proy", "contador_descripcion_seguimiento_nuevo_proy", 300);
+  limitarTextarea("edit_descripcion_tracing", "contador_edit_descripcion_tracing", 300);
 </script>
 
 <script>

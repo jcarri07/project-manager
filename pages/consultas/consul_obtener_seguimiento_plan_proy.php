@@ -25,7 +25,7 @@ if (!$idPlan || $idPlan <= 0) {
     exit;
 }
 
-$sql = "SELECT  project_plans_tracing.id_project_plans_tracing,project_plans_tracing.indicador_tracing,project_plans_tracing.descripcion_tracing, project_plans_tracing.tipo_tracing, project_plans_tracing.meta_tracing, project_plans_tracing.periodicidad_tracing, CONCAT(users.nombre_user,' ',users.apellido_user) AS nom_resp_tracing FROM project_plans_tracing, users 
+$sql = "SELECT  project_plans_tracing.id_project_plans_tracing,project_plans_tracing.indicador_tracing,project_plans_tracing.descripcion_tracing, project_plans_tracing.tipo_tracing, project_plans_tracing.meta_tracing, project_plans_tracing.periodicidad_tracing, CONCAT(users.nombre_user,' ',users.apellido_user) AS nom_resp_tracing, responsable_tracing  FROM project_plans_tracing, users 
             WHERE project_plans_tracing.responsable_tracing = users.id_usuario AND project_plans_tracing.id_project_plans = ?";
 
 

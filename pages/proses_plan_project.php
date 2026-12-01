@@ -402,4 +402,30 @@ if ($_GET['act'] == 'update_fech_calendar_plan_proy') {
 	}
 }
 
+if ($_GET['act'] == 'update_seguimiento_plan_proy') {
+
+	$e_edit_id_project_plans_tracing = mysqli_real_escape_string($conn, trim($_POST['edit_id_project_plans_tracing']));
+	$e_edit_indicador_tracing = mysqli_real_escape_string($conn, trim($_POST['edit_indicador_tracing']));
+	$e_edit_descripcion_tracing = mysqli_real_escape_string($conn, trim($_POST['edit_descripcion_tracing']));
+	$e_edit_tipo_tracing = mysqli_real_escape_string($conn, trim($_POST['edit_tipo_tracing']));
+	$e_edit_meta_tracing = mysqli_real_escape_string($conn, trim($_POST['edit_meta_tracing']));
+	$e_edit_periodicidad_tracing = mysqli_real_escape_string($conn, trim($_POST['edit_periodicidad_tracing']));
+	$e_edit_nom_resp_tracing = mysqli_real_escape_string($conn, trim($_POST['edit_nom_resp_tracing']));
+
+	$query = mysqli_query($conn, "UPDATE project_plans_tracing SET indicador_tracing='$e_edit_indicador_tracing',descripcion_tracing='$e_edit_descripcion_tracing',tipo_tracing='$e_edit_tipo_tracing',meta_tracing='$e_edit_meta_tracing', periodicidad_tracing='$e_edit_periodicidad_tracing', responsable_tracing='$e_edit_nom_resp_tracing' WHERE project_plans_tracing.id_project_plans_tracing = '$e_edit_id_project_plans_tracing' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
 ?>
