@@ -1517,6 +1517,8 @@
 
 </div>
 
+
+
 <!--  MODAL: RIESGOS Y SUPUESTOS -->
 
 <div class="modal fade" id="modalRiesgosPlan" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="titulo_modal_alcance" aria-hidden="true">
@@ -1657,8 +1659,8 @@
                       $nombre = ($miembro['nombre_user']);
                       $apell = ($miembro['apellido_user']);
                       $esp = ($miembro['especialidad']);
-                      $NombreComp = ("$nombre" . " " . "$apell");
-                      echo "<option value=\"$NombreComp\">$nombre $apell | Especialidad: $esp</option>";
+                      //$NombreComp = ("$nombre" . " " . "$apell");
+                      echo "<option value=\"$id\">$nombre $apell | Especialidad: $esp</option>";
                     }
                     ?>
                   </select>
@@ -1940,6 +1942,82 @@
 
 
 </div>
+
+<!-- Modal: Editar datos del calendario -->
+
+<div class="modal fade" id="modalEditarRiesgoPlan" tabindex="-1" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="w3-container w3-teal modal-header">
+        <div>
+          <h5 class="modal-title" id="titulo_modal_alcance">
+            <i class="fa-solid fa-triangle-exclamation text-primary me-2"></i>
+            Editar el Riesgo
+          </h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+
+      </div>
+
+      <form id="formEditarElementoModal" action="./proses_plan_project.php?act=update_riesg_respon_plan_proy" method="POST">
+
+        <div class="modal-body">
+
+          <div class="row g-3">
+
+            <input type="hidden" id="edit_id_projects_risk" name="edit_id_projects_risk">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Responsable</label>
+              <select class="form-select" id="edit_responsable_risk" name="edit_responsable_risk">
+                    <?php
+                    $query_data = mysqli_query($conn, "SELECT * FROM users");
+
+                    while ($miembro = mysqli_fetch_assoc($query_data)) {
+                      $id = $miembro['id_usuario'];
+                      $nombre = ($miembro['nombre_user']);
+                      $apell = ($miembro['apellido_user']);
+                      $esp = ($miembro['especialidad']);
+                      //$NombreComp = ("$nombre" . " " . "$apell");
+                      echo "<option value=\"$id\">$nombre $apell | Especialidad: $esp</option>";
+                    }
+                    ?>
+                  </select>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Estado</label>
+              <select name="edit_estado_risk" id="edit_estado_risk" class="form-select border px-3" required>
+                    <option value="Vigente">Vigente</option>
+                    <option value="Identificados">Identificados</option>
+                    <option value="Cerrado">Cerrado</option>
+                  </select>
+            </div>
+
+
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!--  MODAL: RIESGOS Y SUPUESTOS -->
+
+
 
 <!--  MODAL: SEGUIMIENTO Y CALENDARIO -->
 
@@ -3196,9 +3274,42 @@
 
           const celdaAcciones = document.createElement('td');
           celdaAcciones.className = 'text-center';
-          fila.appendChild(celdaAcciones);
 
+
+          const botonEditar = document.createElement('button');
+          botonEditar.type = 'button';
+          botonEditar.className = 'btn-editar me-2';
+          botonEditar.title = 'Editar el riesgo';
+          botonEditar.innerHTML = ` <i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i> `;
+
+          // Abrir modal y cargar datos
+          botonEditar.addEventListener('click', function() {
+
+            document.getElementById('edit_id_projects_risk').value = riesgos_plan.id_projects_risk;
+            document.getElementById('edit_responsable_risk').value = riesgos_plan.responsable_risk;
+            document.getElementById('edit_estado_risk').value = riesgos_plan.estado_risk;
+
+            const modal = bootstrap.Modal.getOrCreateInstance(
+              document.getElementById('modalEditarRiesgoPlan')
+            );
+            modal.show();
+          });
+
+
+          const botonEliminar = document.createElement('button');
+          botonEliminar.href = `./#?id=${encodeURIComponent(riesgos_plan.id_projects_risk)}`;
+          botonEliminar.type = 'button';
+          botonEliminar.className = 'btn-editar me-2';
+          botonEliminar.title = 'Eliminar el riesgo';
+          botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+
+          // Agregar botones a la celda
+          celdaAcciones.appendChild(botonEditar);
+          celdaAcciones.appendChild(botonEliminar);
+
+          fila.appendChild(celdaAcciones);
           tbody.appendChild(fila);
+
         });
 
         tabla.DataTable({
@@ -3846,7 +3957,6 @@
             searchable: false,
             className: 'text-center'
           }],
-          // Restaurar estado visual de checkboxes al dibujar cada página
           drawCallback: function() {
             $('#tabla_riesgos_seleccion tbody .chk_riesgo_seleccion').each(function() {
               var val = $(this).val();
