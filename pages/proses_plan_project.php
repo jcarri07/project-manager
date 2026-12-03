@@ -428,4 +428,73 @@ if ($_GET['act'] == 'update_seguimiento_plan_proy') {
 	}
 }
 
+if ($_GET['act'] == 'update_riesg_respon_plan_proy') {
+
+	$e_id_projects_risk = mysqli_real_escape_string($conn, trim($_POST['edit_id_projects_risk']));
+	$e_estado_risk = mysqli_real_escape_string($conn, trim($_POST['edit_estado_risk']));
+	$e_responsable_risk = mysqli_real_escape_string($conn, trim($_POST['edit_responsable_risk']));
+
+	$query = mysqli_query($conn, "UPDATE projects_risk SET estado_risk='$e_estado_risk',responsable_risk='$e_responsable_risk' WHERE projects_risk.id_projects_risk = '$e_id_projects_risk' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
+if ($_GET['act'] == 'update_supuesto_plan_proy') {
+
+	$e_id_project_plans_assumptions = mysqli_real_escape_string($conn, trim($_POST['edit_id_project_plans_assumptions']));
+	$e_nombre_supuesto = mysqli_real_escape_string($conn, trim($_POST['edit_nombre_supuesto']));
+	$e_estado_supuestos = mysqli_real_escape_string($conn, trim($_POST['edit_estado_supuestos']));
+	$e_descripcion_supuesto = mysqli_real_escape_string($conn, trim($_POST['edit_descripcion_supuesto']));
+	$e_impacto_supuestos = mysqli_real_escape_string($conn, trim($_POST['edit_impacto_supuestos']));
+
+	$query = mysqli_query($conn, "UPDATE project_plans_assumptions SET nombre_supuesto='$e_nombre_supuesto', descripcion_supuesto='$e_descripcion_supuesto', impacto_supuestos='$e_impacto_supuestos', estado_supuestos='$e_estado_supuestos' WHERE project_plans_assumptions.id_project_plans_assumptions = '$e_id_project_plans_assumptions' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
+if ($_GET['act'] == 'update_restriction_plan_proy') {
+
+	$e_id_project_plans_restriction = mysqli_real_escape_string($conn, trim($_POST['edit_id_project_plans_restriction']));
+	$e_nombre_restriccion = mysqli_real_escape_string($conn, trim($_POST['edit_nombre_restriccion']));
+	$e_descripcion_restriccion = mysqli_real_escape_string($conn, trim($_POST['edit_descripcion_restriccion']));
+	$e_impacto_restriccion = mysqli_real_escape_string($conn, trim($_POST['edit_impacto_restriccion']));
+
+	$query = mysqli_query($conn, "UPDATE project_plans_restriction SET nombre_restriccion='$e_nombre_restriccion', descripcion_restriccion='$e_descripcion_restriccion', impacto_restriccion='$e_impacto_restriccion' WHERE project_plans_restriction.id_project_plans_restriction = '$e_id_project_plans_restriction' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
 ?>

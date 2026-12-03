@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 30-11-2026 a las 01:21:40
+-- Tiempo de generación: 03-12-2026 a las 01:20:35
 -- Versión del servidor: 9.7.1
 -- Versión de PHP: 8.5.12
 
@@ -106,8 +106,8 @@ CREATE TABLE `projects_risk` (
 --
 
 INSERT INTO `projects_risk` (`id_projects_risk`, `id_proyecto`, `id_risk`, `estado_risk`, `responsable_risk`) VALUES
-(1, 4, 10, 'Abierto', 'Sin asignar'),
-(2, 4, 14, 'Abierto', 'Sin asignar'),
+(1, 4, 10, 'Cerrado', '4'),
+(2, 4, 14, 'Vigente', '3'),
 (3, 4, 15, 'Abierto', 'Sin asignar'),
 (4, 4, 16, 'Abierto', 'Sin asignar'),
 (5, 1, 1, 'Abierto', 'Sin asignar'),
@@ -234,7 +234,7 @@ CREATE TABLE `project_plans_assumptions` (
 --
 
 INSERT INTO `project_plans_assumptions` (`id_project_plans_assumptions`, `id_proyecto`, `id_project_plan`, `nombre_supuesto`, `descripcion_supuesto`, `impacto_supuestos`, `estado_supuestos`) VALUES
-(1, 4, 1, 'Hay sobre recursos', 'Hay exceso de materiales', 'Disponibilidad de equipo', 'Vigente');
+(1, 4, 1, 'Hay sobre recursos', 'Hay exceso de materiales', 'Disponibilidad de equipo 2', 'Vigente');
 
 -- --------------------------------------------------------
 
@@ -288,7 +288,7 @@ INSERT INTO `project_plans_milestones` (`id_project_plans_milestones`, `id_proje
 --
 
 CREATE TABLE `project_plans_restriction` (
-  `project_plans_restriction` int NOT NULL,
+  `id_project_plans_restriction` int NOT NULL,
   `id_proyecto` int NOT NULL,
   `id_project_plan` int NOT NULL,
   `nombre_restriccion` varchar(100) NOT NULL,
@@ -300,7 +300,7 @@ CREATE TABLE `project_plans_restriction` (
 -- Volcado de datos para la tabla `project_plans_restriction`
 --
 
-INSERT INTO `project_plans_restriction` (`project_plans_restriction`, `id_proyecto`, `id_project_plan`, `nombre_restriccion`, `descripcion_restriccion`, `impacto_restriccion`) VALUES
+INSERT INTO `project_plans_restriction` (`id_project_plans_restriction`, `id_proyecto`, `id_project_plan`, `nombre_restriccion`, `descripcion_restriccion`, `impacto_restriccion`) VALUES
 (1, 4, 1, 'Sin almacén', 'Falta una recamara', 'Aumenta la inseguridad');
 
 -- --------------------------------------------------------
@@ -325,7 +325,7 @@ CREATE TABLE `project_plans_tracing` (
 --
 
 INSERT INTO `project_plans_tracing` (`id_project_plans_tracing`, `id_project_plans`, `indicador_tracing`, `descripcion_tracing`, `tipo_tracing`, `meta_tracing`, `periodicidad_tracing`, `responsable_tracing`) VALUES
-(1, 1, 'Materia prima', 'herramienta', 'Metalurgia', '100%', '2 mesas', 3);
+(1, 1, 'Materia prima', 'herramienta', 'Gastronomia', '100%', '2 mesas', 3);
 
 -- --------------------------------------------------------
 
@@ -689,7 +689,7 @@ ALTER TABLE `project_plans_milestones`
 -- Indices de la tabla `project_plans_restriction`
 --
 ALTER TABLE `project_plans_restriction`
-  ADD PRIMARY KEY (`project_plans_restriction`),
+  ADD PRIMARY KEY (`id_project_plans_restriction`),
   ADD KEY `id_proyecto` (`id_proyecto`),
   ADD KEY `id_project_plan` (`id_project_plan`);
 
@@ -865,7 +865,7 @@ ALTER TABLE `project_plans_milestones`
 -- AUTO_INCREMENT de la tabla `project_plans_restriction`
 --
 ALTER TABLE `project_plans_restriction`
-  MODIFY `project_plans_restriction` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_project_plans_restriction` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `project_plans_tracing`

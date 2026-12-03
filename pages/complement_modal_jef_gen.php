@@ -1565,7 +1565,8 @@
 
                 <div class="table-responsive">
 
-                  <table id="tabla_data_riesgos_plan" class="table table-hover table-striped align-middle">
+                  <table id="tabla_data_riesgos_plan"
+                    class="table table-hover table-striped align-middle">
 
                     <thead class="table-light">
                       <tr>
@@ -1575,33 +1576,29 @@
                         <th class="text-center">Probabilidad</th>
                         <th class="text-center">Impacto</th>
                         <th class="text-center">Nivel</th>
-                        <th class="text-center">Responsable</th>
                         <th class="text-center">Estado</th>
                         <th class="text-center">Acciones</th>
                       </tr>
                     </thead>
 
                     <tbody id="tbody_riesgos_regist_plan">
-
                       <tr>
-                        <td colspan="9" class="text-center text-secondary">
+                        <td colspan="8" class="text-center text-secondary">
                           Seleccione una planificación para consultar sus riesgos.
                         </td>
                       </tr>
-
                     </tbody>
 
                     <tfoot>
                       <tr class="table-primary fw-bold">
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
-                        <td class="text-center"></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
                       </tr>
                     </tfoot>
 
@@ -1972,32 +1969,157 @@
             <div class="col-md-6 mb-3">
               <label class="form-label">Responsable</label>
               <select class="form-select" id="edit_responsable_risk" name="edit_responsable_risk">
-                    <?php
-                    $query_data = mysqli_query($conn, "SELECT * FROM users");
+                <?php
+                $query_data = mysqli_query($conn, "SELECT * FROM users");
 
-                    while ($miembro = mysqli_fetch_assoc($query_data)) {
-                      $id = $miembro['id_usuario'];
-                      $nombre = ($miembro['nombre_user']);
-                      $apell = ($miembro['apellido_user']);
-                      $esp = ($miembro['especialidad']);
-                      //$NombreComp = ("$nombre" . " " . "$apell");
-                      echo "<option value=\"$id\">$nombre $apell | Especialidad: $esp</option>";
-                    }
-                    ?>
-                  </select>
+                while ($miembro = mysqli_fetch_assoc($query_data)) {
+                  $id = $miembro['id_usuario'];
+                  $nombre = ($miembro['nombre_user']);
+                  $apell = ($miembro['apellido_user']);
+                  $esp = ($miembro['especialidad']);
+                  //$NombreComp = ("$nombre" . " " . "$apell");
+                  echo "<option value=\"$id\">$nombre $apell | Especialidad: $esp</option>";
+                }
+                ?>
+              </select>
 
             </div>
 
             <div class="col-md-6 mb-3">
               <label class="form-label">Estado</label>
               <select name="edit_estado_risk" id="edit_estado_risk" class="form-select border px-3" required>
-                    <option value="Vigente">Vigente</option>
-                    <option value="Identificados">Identificados</option>
-                    <option value="Cerrado">Cerrado</option>
-                  </select>
+                <option value="Vigente">Vigente</option>
+                <option value="Identificados">Identificados</option>
+                <option value="Cerrado">Cerrado</option>
+              </select>
             </div>
 
 
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Editar datos del Supuesto -->
+
+<div class="modal fade" id="modalEditarSupuestosPlanProy" tabindex="-1" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="w3-container w3-teal modal-header">
+        <div>
+          <h5 class="modal-title" id="titulo_modal_alcance">
+            <i class="fa-solid fa-triangle-exclamation text-primary me-2"></i>
+            Editar el Supuesto
+          </h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+
+      </div>
+
+      <form id="formEditarElementoModal" action="./proses_plan_project.php?act=update_supuesto_plan_proy" method="POST">
+
+        <div class="modal-body">
+
+          <div class="row g-3">
+
+            <input type="hidden" id="edit_id_project_plans_assumptions" name="edit_id_project_plans_assumptions">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Supuesto</label>
+              <input type="text" class="form-control" id="edit_nombre_supuesto" name="edit_nombre_supuesto">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Estado</label>
+              <select name="edit_estado_supuestos" id="edit_estado_supuestos" class="form-select border px-3" required>
+                <option value="Vigente">Vigente</option>
+                <option value="Identificados">Identificados</option>
+                <option value="Cerrado">Cerrado</option>
+              </select>
+            </div>
+
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Descripción del Supuesto </label>
+              <textarea name="edit_descripcion_supuesto" id="edit_descripcion_supuesto" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
+              <div id="contador_edit_descripcion_supuesto">300</div>
+            </div>
+
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Descripción del Impacto </label>
+              <textarea name="edit_impacto_supuestos" id="edit_impacto_supuestos" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
+              <div id="contador_edit_impacto_supuestos">300</div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalEditarRestriccionesPlanProy" tabindex="-1" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="w3-container w3-teal modal-header">
+        <div>
+          <h5 class="modal-title" id="titulo_modal_alcance">
+            <i class="fa-solid fa-triangle-exclamation text-primary me-2"></i>
+            Editar la restricción
+          </h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+
+      </div>
+
+      <form id="formEditarElementoModal" action="./proses_plan_project.php?act=update_restriction_plan_proy" method="POST">
+
+        <div class="modal-body">
+
+          <div class="row g-3">
+
+            <input type="hidden" id="edit_id_project_plans_restriction" name="edit_id_project_plans_restriction">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Restricción</label>
+              <input type="text" class="form-control" id="edit_nombre_restriccion" name="edit_nombre_restriccion">
+            </div>
+
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Descripción de la restricción </label>
+              <textarea name="edit_descripcion_restriccion" id="edit_descripcion_restriccion" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
+              <div id="contador_edit_descripcion_restriccion">300</div>
+            </div>
+
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Descripción del Impacto de la restricción </label>
+              <textarea name="edit_impacto_restriccion" id="edit_impacto_restriccion" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
+              <div id="contador_edit_impacto_restriccion">300</div>
+            </div>
 
           </div>
 
@@ -3208,7 +3330,7 @@
 
     tbody.innerHTML = `
         <tr>
-          <td colspan="9" class="text-center text-secondary">
+          <td colspan="8" class="text-center text-secondary">
             Cargando riesgos...
           </td>
         </tr>
@@ -3228,7 +3350,7 @@
         if (!respuesta.success) {
           tbody.innerHTML = `
               <tr>
-                <td colspan="9" class="text-center text-danger">
+                <td colspan="8" class="text-center text-danger">
                   ${respuesta.message}
                 </td>
               </tr>
@@ -3241,7 +3363,7 @@
         if (riesgos_plan.length === 0) {
           tbody.innerHTML = `
               <tr>
-                <td colspan="9" class="text-center text-secondary">
+                <td colspan="8" class="text-center text-secondary">
                   No hay riesgos registrados.
                 </td>
               </tr>
@@ -3259,7 +3381,6 @@
             riesgos_plan.probabilidad,
             riesgos_plan.impacto,
             riesgos_plan.nivel_risk,
-            riesgos_plan.responsable_risk,
             riesgos_plan.estado_risk
           ];
 
@@ -3274,8 +3395,6 @@
 
           const celdaAcciones = document.createElement('td');
           celdaAcciones.className = 'text-center';
-
-
           const botonEditar = document.createElement('button');
           botonEditar.type = 'button';
           botonEditar.className = 'btn-editar me-2';
@@ -3323,7 +3442,7 @@
             url: '../assets/js/DataEsp.json'
           },
           columnDefs: [{
-            targets: 5,
+            targets: 7,
             orderable: false,
             searchable: false
           }]
@@ -3343,7 +3462,7 @@
 
         tbody.innerHTML = `
             <tr>
-              <td colspan="6" class="text-center text-danger">
+              <td colspan="8" class="text-center text-danger">
                 Error al obtener los riesgos.
               </td>
             </tr>
@@ -3353,7 +3472,7 @@
   }
 </script>
 
-<!-- ------------------ Codigo JS del DataTables para ver los supuestos ------------------ -->
+<!-- ------------------ Codigo JS del DataTables para ver los supuestos  ------------------ -->
 
 <script>
   function cargarSupuestosPlan(idPlan, idProyecto) {
@@ -3430,9 +3549,41 @@
 
           const celdaAcciones = document.createElement('td');
           celdaAcciones.className = 'text-center';
-          fila.appendChild(celdaAcciones);
+          const botonEditar = document.createElement('button');
+          botonEditar.type = 'button';
+          botonEditar.className = 'btn-editar me-2';
+          botonEditar.title = 'Editar el supuesto';
+          botonEditar.innerHTML = ` <i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i> `;
 
+          // Abrir modal y cargar datos
+          botonEditar.addEventListener('click', function() {
+
+            document.getElementById('edit_id_project_plans_assumptions').value = plan_supuestos.id_project_plans_assumptions;
+            document.getElementById('edit_nombre_supuesto').value = plan_supuestos.nombre_supuesto;
+            document.getElementById('edit_descripcion_supuesto').value = plan_supuestos.descripcion_supuesto;
+            document.getElementById('edit_impacto_supuestos').value = plan_supuestos.impacto_supuestos;
+            document.getElementById('edit_estado_supuestos').value = plan_supuestos.estado_supuestos;
+
+            const modal = bootstrap.Modal.getOrCreateInstance(
+              document.getElementById('modalEditarSupuestosPlanProy')
+            );
+            modal.show();
+          });
+
+          const botonEliminar = document.createElement('button');
+          botonEliminar.href = `./#?id=${encodeURIComponent(plan_supuestos.id_project_plans_assumptions)}`;
+          botonEliminar.type = 'button';
+          botonEliminar.className = 'btn-editar me-2';
+          botonEliminar.title = 'Eliminar el supuesto';
+          botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+
+          // Agregar botones a la celda
+          celdaAcciones.appendChild(botonEditar);
+          celdaAcciones.appendChild(botonEliminar);
+
+          fila.appendChild(celdaAcciones);
           tbody.appendChild(fila);
+
         });
 
         tabla.DataTable({
@@ -3536,7 +3687,7 @@
           const fila = document.createElement('tr');
 
           const valores = [
-            restriccion.project_plans_restriction,
+            restriccion.id_project_plans_restriction,
             restriccion.nombre_restriccion,
             restriccion.descripcion_restriccion,
             restriccion.impacto_restriccion
@@ -3551,16 +3702,38 @@
 
           const celdaAcciones = document.createElement('td');
           celdaAcciones.className = 'text-center';
-          const botonPlanificacion = document.createElement('a');
 
-          botonPlanificacion.href = `./#?id=${encodeURIComponent(restriccion.project_plans_restriction)}`;
+          const botonEditar = document.createElement('button');
+          botonEditar.type = 'button';
+          botonEditar.className = 'btn-editar me-2';
+          botonEditar.title = 'Editar la restricción';
+          botonEditar.innerHTML = ` <i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i> `;
 
-          botonPlanificacion.className = 'btn-editar';
-          botonPlanificacion.title = 'Editar la restriccion';
+          // Abrir modal y cargar datos
+          botonEditar.addEventListener('click', function() {
 
-          botonPlanificacion.innerHTML = `<i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i>`;
+            document.getElementById('edit_id_project_plans_restriction').value = restriccion.id_project_plans_restriction;
+            document.getElementById('edit_nombre_restriccion').value = restriccion.nombre_restriccion;
+            document.getElementById('edit_descripcion_restriccion').value = restriccion.descripcion_restriccion;
+            document.getElementById('edit_impacto_restriccion').value = restriccion.impacto_restriccion;
 
-          celdaAcciones.appendChild(botonPlanificacion);
+            const modal = bootstrap.Modal.getOrCreateInstance(
+              document.getElementById('modalEditarRestriccionesPlanProy')
+            );
+            modal.show();
+          });
+
+          const botonEliminar = document.createElement('button');
+          botonEliminar.href = `./#?id=${encodeURIComponent(restriccion.id_project_plans_restriction)}`;
+          botonEliminar.type = 'button';
+          botonEliminar.className = 'btn-editar me-2';
+          botonEliminar.title = 'Eliminar la restricción';
+          botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+
+          // Agregar botones a la celda
+          celdaAcciones.appendChild(botonEditar);
+          celdaAcciones.appendChild(botonEliminar);
+
           fila.appendChild(celdaAcciones);
           tbody.appendChild(fila);
 
@@ -4787,6 +4960,8 @@
   limitarTextarea("impacto_restricc_proy", "contador_impacto_restricc_proy", 300);
   limitarTextarea("descripcion_seguimiento_nuevo_proy", "contador_descripcion_seguimiento_nuevo_proy", 300);
   limitarTextarea("edit_descripcion_tracing", "contador_edit_descripcion_tracing", 300);
+  limitarTextarea("edit_descripcion_supuesto", "contador_edit_descripcion_supuesto", 300);
+  limitarTextarea("edit_impacto_supuestos", "contador_edit_impacto_supuestos", 300);
 </script>
 
 <script>

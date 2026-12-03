@@ -24,7 +24,7 @@ if (!$idProyecto || $idProyecto <= 0) {
     exit;
 }
 
-$sql = "SELECT * FROM projects_risk,risk, users WHERE projects_risk.responsable_risk = users.id_usuario OR risk.id_risk = projects_risk.id_risk AND projects_risk.id_proyecto = ? GROUP BY projects_risk.id_projects_risk";
+$sql = "SELECT * FROM risk, projects_risk WHERE risk.id_risk = projects_risk.id_risk AND projects_risk.id_proyecto = ?";
 
 
 $stmt = mysqli_prepare($conn, $sql);
