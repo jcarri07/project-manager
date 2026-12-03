@@ -1224,11 +1224,14 @@
 
                     <tfoot>
                       <tr class="table-primary fw-bold">
-                        <td class="text-center">—</td>
                         <td class="text-center"></td>
-                        <td class="text-center">—</td>
-                        <td class="text-center">—</td>
-                        <td class="text-center">—</td>
+                        <td class="text-center"></td>
+                        <td class="text-center"></td>
+                        <td class="text-center"></td>
+                        <td class="text-center"></td>
+                        <td class="text-center"></td>
+                        <td class="text-center"></td>
+                        <td class="text-center"></td>
                       </tr>
                     </tfoot>
 
@@ -1517,7 +1520,65 @@
 
 </div>
 
+<div class="modal fade" id="modalEditarPresupuestoPlan" tabindex="-1" aria-hidden="true">
 
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="w3-container w3-teal modal-header">
+        <div>
+          <h5 class="modal-title" id="titulo_modal_alcance">
+            <i class="fa-solid fa-chart-line fa-xl text-primary me-2"></i>
+            Editar el presupuesto
+          </h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+
+      </div>
+
+      <form id="formEditarElementoModal" action="./proses_plan_project.php?act=update_presupuestos_plan_proy" method="POST">
+
+        <div class="modal-body">
+
+          <div class="row g-3">
+
+            <input type="hidden" id="edit_id_project_plan_budgets" name="edit_id_project_plan_budgets">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Categoría</label>
+              <input type="text" class="form-control" id="edit_categoria_presupuesto" name="edit_categoria_presupuesto">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Monto</label>
+              <input type="text" class="form-control" id="edit_monto_presupuesto" name="edit_monto_presupuesto">
+            </div>
+
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Descripción del presupuesto </label>
+              <textarea name="edit_descripcion_presupuesto" id="edit_descripcion_presupuesto" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
+              <div id="contador_edit_descripcion_presupuesto">300</div>
+            </div>
+
+            <input type="hidden" class="form-control" id="edit_valor_total_presupuesto" name="edit_valor_total_presupuesto" readonly>
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!--  MODAL: RECURSOS Y PRESUPUESTO -->
 
 <!--  MODAL: RIESGOS Y SUPUESTOS -->
 
@@ -2079,6 +2140,8 @@
     </div>
   </div>
 </div>
+
+<!-- Modal: Editar datos la restriccion -->
 
 <div class="modal fade" id="modalEditarRestriccionesPlanProy" tabindex="-1" aria-hidden="true">
 
@@ -3244,9 +3307,15 @@
               className: 'text-center',
               orderable: false,
               searchable: false,
-              defaultContent: '',
-              render: function() {
-                return '';
+              render: function(data, type, row) {
+
+                if (type !== 'display') return '';
+
+                return `
+            <button type="button" class="btn-editar me-2 btn-editar-presupuesto" title="Editar presupuesto"> <i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i> </button>
+
+            <button type="button" class="btn-editar btn-eliminar-presupuesto" title="Eliminar presupuesto"> <i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i> </button>
+              `;
               }
             }
           ],
@@ -3260,6 +3329,45 @@
             defaultContent: ''
           }]
 
+        });
+
+        $tabla.off('click.presupuesto', '.btn-editar-presupuesto');
+
+        $tabla.on('click.presupuesto', '.btn-editar-presupuesto', function() {
+
+          const presupuesto = $tabla.DataTable()
+            .row($(this).closest('tr'))
+            .data();
+
+          if (!presupuesto) return;
+
+          document.getElementById('edit_valor_total_presupuesto').value = presupuesto.valor_total_presupuesto;
+          document.getElementById('edit_id_project_plan_budgets').value = presupuesto.id_project_plan_budgets;
+          document.getElementById('edit_categoria_presupuesto').value = presupuesto.categoria_presupuesto;
+          document.getElementById('edit_descripcion_presupuesto').value = presupuesto.descripcion_presupuesto;
+          document.getElementById('edit_monto_presupuesto').value = presupuesto.monto_presupuesto;
+
+          const modal = bootstrap.Modal.getOrCreateInstance(
+            document.getElementById('modalEditarPresupuestoPlan')
+          );
+
+          modal.show();
+        });
+
+
+        // BOTÓN ELIMINAR
+        $tabla.off('click.presupuesto', '.btn-eliminar-presupuesto');
+        $tabla.on('click.presupuesto', '.btn-eliminar-presupuesto', function() {
+
+          const presupuesto = $tabla.DataTable()
+            .row($(this).closest('tr'))
+            .data();
+
+          if (!presupuesto) return;
+          console.log('Presupuesto seleccionado para eliminar:', presupuesto.id_project_plan_budgets);
+          const idPresupuesto = presupuesto.id_project_plan_budgets;
+
+          window.location.href = `./proses_plan_project.php?act=delete_presupuestos_plan_proy&id_project_plan_budgets=${encodeURIComponent(idPresupuesto)}`;
         });
 
       },

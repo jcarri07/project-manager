@@ -497,4 +497,34 @@ if ($_GET['act'] == 'update_restriction_plan_proy') {
 	}
 }
 
+if ($_GET['act'] == 'update_presupuestos_plan_proy') {
+
+	$d_id_proyecto = mysqli_real_escape_string($conn, trim($_POST['id_proyecto']));
+
+
+	$e_id_project_plan_budgets = mysqli_real_escape_string($conn, trim($_POST['edit_id_project_plan_budgets']));
+	$e_categoria_presupuesto = mysqli_real_escape_string($conn, trim($_POST['edit_categoria_presupuesto']));
+	$e_descripcion_presupuesto = mysqli_real_escape_string($conn, trim($_POST['edit_descripcion_presupuesto']));
+	$e_monto_presupuesto = mysqli_real_escape_string($conn, trim($_POST['edit_monto_presupuesto']));
+	$e_valor_total_presupuesto = mysqli_real_escape_string($conn, trim($_POST['edit_valor_total_presupuesto']));
+
+	$e_porcent_presup_proy = (($e_monto_presupuesto * 100) / $e_valor_total_presupuesto);
+	$e_porcent_presup_proy = round($e_porcent_presup_proy, 2);
+
+	$query = mysqli_query($conn, "UPDATE project_plan_budgets SET categoria_presupuesto='$e_categoria_presupuesto', descripcion_presupuesto='$e_descripcion_presupuesto', monto_presupuesto='$e_monto_presupuesto', porcentaje_presupuesto='$e_porcent_presup_proy' WHERE project_plan_budgets.id_project_plan_budgets = '$e_id_project_plan_budgets' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
 ?>
