@@ -499,7 +499,7 @@ if ($_GET['act'] == 'update_restriction_plan_proy') {
 
 if ($_GET['act'] == 'update_presupuestos_plan_proy') {
 
-	$d_id_proyecto = mysqli_real_escape_string($conn, trim($_POST['id_proyecto']));
+	//$d_id_proyecto = mysqli_real_escape_string($conn, trim($_POST['id_proyecto']));
 
 
 	$e_id_project_plan_budgets = mysqli_real_escape_string($conn, trim($_POST['edit_id_project_plan_budgets']));
@@ -512,6 +512,32 @@ if ($_GET['act'] == 'update_presupuestos_plan_proy') {
 	$e_porcent_presup_proy = round($e_porcent_presup_proy, 2);
 
 	$query = mysqli_query($conn, "UPDATE project_plan_budgets SET categoria_presupuesto='$e_categoria_presupuesto', descripcion_presupuesto='$e_descripcion_presupuesto', monto_presupuesto='$e_monto_presupuesto', porcentaje_presupuesto='$e_porcent_presup_proy' WHERE project_plan_budgets.id_project_plan_budgets = '$e_id_project_plan_budgets' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
+if ($_GET['act'] == 'update_recursos_plan_proy') {
+
+	$e_id_project_resources = mysqli_real_escape_string($conn, trim($_POST['edit_id_project_resources']));
+	$e_tipo_recurso = mysqli_real_escape_string($conn, trim($_POST['edit_tipo_recurso']));
+	$e_descripcion_recurso = mysqli_real_escape_string($conn, trim($_POST['edit_descripcion_recurso']));
+	$e_cantidad_recurso = mysqli_real_escape_string($conn, trim($_POST['edit_cantidad_recurso']));
+	$e_periodo_recurso = mysqli_real_escape_string($conn, trim($_POST['edit_periodo_recurso']));
+	$e_disponibilidad_recurso = mysqli_real_escape_string($conn, trim($_POST['edit_disponibilidad_recurso']));
+	$e_id_responsable_recurso = mysqli_real_escape_string($conn, trim($_POST['edit_id_responsable_recurso']));
+
+	$query = mysqli_query($conn, "UPDATE project_plan_resources SET tipo_recurso='$e_tipo_recurso', descripcion_recurso='$e_descripcion_recurso', cantidad_recurso='$e_cantidad_recurso', periodo_recurso='$e_periodo_recurso', id_responsable_recurso='$e_id_responsable_recurso', disponibilidad_recurso='$e_disponibilidad_recurso' WHERE project_plan_resources.id_project_resources = '$e_id_project_resources' ");
 
 	if ($query) {
 

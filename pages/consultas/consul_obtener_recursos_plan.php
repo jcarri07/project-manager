@@ -20,7 +20,7 @@ if (!$idPlan || $idPlan <= 0) {
     exit;
 }
 
-$sql = "SELECT id_project_resources, tipo_recurso, descripcion_recurso, cantidad_recurso, periodo_recurso, CONCAT(users.nombre_user,' ',users.apellido_user) AS nom_apell_resp, disponibilidad_recurso FROM project_plan_resources, users WHERE project_plan_resources.id_responsable_recurso = users.id_usuario AND project_plan_resources.id_project_plans = ?";
+$sql = "SELECT id_project_resources, tipo_recurso, descripcion_recurso, cantidad_recurso, periodo_recurso, CONCAT(users.nombre_user,' ',users.apellido_user) AS nom_apell_resp, id_responsable_recurso, disponibilidad_recurso FROM project_plan_resources, users WHERE project_plan_resources.id_responsable_recurso = users.id_usuario AND project_plan_resources.id_project_plans = ?";
 
 
 $stmt = mysqli_prepare($conn, $sql);

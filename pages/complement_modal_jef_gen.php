@@ -1520,6 +1520,97 @@
 
 </div>
 
+<!-- Modal: Editar datos del recurso -->
+
+<div class="modal fade" id="modalEditarRecursosPlan" tabindex="-1" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="w3-container w3-teal modal-header">
+        <div>
+          <h5 class="modal-title" id="titulo_modal_alcance">
+            <i class="fa-solid fa-money-bill-wave text-primary me-2"></i>
+            Editar el recurso
+          </h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+
+      </div>
+
+      <form id="formEditarElementoModal" action="./proses_plan_project.php?act=update_recursos_plan_proy" method="POST">
+
+        <div class="modal-body">
+
+          <div class="row g-3">
+
+            <input type="hidden" id="edit_id_project_resources" name="edit_id_project_resources">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Tipo de Recurso</label>
+              <input type="text" class="form-control" id="edit_tipo_recurso" name="edit_tipo_recurso">
+            </div>
+
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Descripción del Recurso </label>
+              <textarea name="edit_descripcion_recurso" id="edit_descripcion_recurso" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
+              <div id="contador_edit_descripcion_recurso">300</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Cantidad/Dedicación</label>
+              <input type="text" class="form-control" id="edit_cantidad_recurso" name="edit_cantidad_recurso">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Periodo</label>
+              <input type="text" class="form-control" id="edit_periodo_recurso" name="edit_periodo_recurso">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Disponibilidad</label>
+              <select name="edit_disponibilidad_recurso" id="edit_disponibilidad_recurso" class="form-select border px-3" required>
+                <option value="Confirmados">Confirmados</option>
+                <option value="Por Confirmar">Por Confirmar</option>
+                <option value="No disponibles">No disponibles</option>
+              </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label for="fecha" class="form-label">Asignar responsable: </label>
+              <select class="form-select" id="edit_id_responsable_recurso" name="edit_id_responsable_recurso" required>
+                <?php
+                $query_data = mysqli_query($conn, "SELECT * FROM users");
+
+                while ($miembro = mysqli_fetch_assoc($query_data)) {
+                  $id = $miembro['id_usuario'];
+                  $nombre = ($miembro['nombre_user']);
+                  $apell = ($miembro['apellido_user']);
+                  $esp = ($miembro['especialidad']);
+                  echo "<option value=\"$id\">$nombre $apell | Especialidad: $esp</option>";
+                }
+                ?>
+              </select>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Editar datos del presupuesto -->
+
 <div class="modal fade" id="modalEditarPresupuestoPlan" tabindex="-1" aria-hidden="true">
 
   <div class="modal-dialog modal-dialog-centered">
@@ -1528,7 +1619,7 @@
       <div class="w3-container w3-teal modal-header">
         <div>
           <h5 class="modal-title" id="titulo_modal_alcance">
-            <i class="fa-solid fa-chart-line fa-xl text-primary me-2"></i>
+            <i class="fa-solid fa-money-bill-wave text-primary me-2"></i>
             Editar el presupuesto
           </h5>
         </div>
@@ -1579,6 +1670,8 @@
 </div>
 
 <!--  MODAL: RECURSOS Y PRESUPUESTO -->
+
+
 
 <!--  MODAL: RIESGOS Y SUPUESTOS -->
 
@@ -3109,11 +3202,43 @@
           });
 
           const celdaAcciones = document.createElement('td');
-
           celdaAcciones.className = 'text-center';
+          const botonEditar = document.createElement('button');
+          botonEditar.type = 'button';
+          botonEditar.className = 'btn-editar me-2';
+          botonEditar.title = 'Editar el riesgo';
+          botonEditar.innerHTML = ` <i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i> `;
+
+          // Abrir modal y cargar datos
+          botonEditar.addEventListener('click', function() {
+
+            document.getElementById('edit_id_project_resources').value = recurso.id_project_resources;
+            document.getElementById('edit_tipo_recurso').value = recurso.tipo_recurso;
+            document.getElementById('edit_descripcion_recurso').value = recurso.descripcion_recurso;
+            document.getElementById('edit_cantidad_recurso').value = recurso.cantidad_recurso;
+            document.getElementById('edit_periodo_recurso').value = recurso.periodo_recurso;
+            document.getElementById('edit_disponibilidad_recurso').value = recurso.disponibilidad_recurso;
+            document.getElementById('edit_id_responsable_recurso').value = recurso.id_responsable_recurso;
+
+            const modal = bootstrap.Modal.getOrCreateInstance(
+              document.getElementById('modalEditarRecursosPlan')
+            );
+            modal.show();
+          });
+
+
+          const botonEliminar = document.createElement('button');
+          botonEliminar.href = `./#?id=${encodeURIComponent(recurso.id_project_resources)}`;
+          botonEliminar.type = 'button';
+          botonEliminar.className = 'btn-editar me-2';
+          botonEliminar.title = 'Eliminar el riesgo';
+          botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+
+          // Agregar botones a la celda
+          celdaAcciones.appendChild(botonEditar);
+          celdaAcciones.appendChild(botonEliminar);
 
           fila.appendChild(celdaAcciones);
-
           tbody.appendChild(fila);
 
         });
@@ -5070,6 +5195,7 @@
   limitarTextarea("edit_descripcion_tracing", "contador_edit_descripcion_tracing", 300);
   limitarTextarea("edit_descripcion_supuesto", "contador_edit_descripcion_supuesto", 300);
   limitarTextarea("edit_impacto_supuestos", "contador_edit_impacto_supuestos", 300);
+  limitarTextarea("edit_descripcion_recurso", "contador_edit_descripcion_recurso", 300);
 </script>
 
 <script>
