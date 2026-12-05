@@ -912,6 +912,10 @@
 
 </div>
 
+<!--  MODAL: ALCANCE Y ENTREGABLES -->
+
+
+
 <!--  MODAL: ACTVIDADES Y PERSONAL -->
 
 <div class="modal fade" id="modalActividadesPlan" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="titulo_modal_alcance" aria-hidden="true">
@@ -982,7 +986,7 @@
             <div class="card-body">
               <div class="row">
 
-                <div class="col-md-12 mb-3">
+                <div class="col-md-6 mb-3">
                   <label class="form-label">Nombre de la actividad *</label>
                   <input type="text" name="nombre_actividad_proy" id="nombre_actividad_proy" class="form-control border px-3" required>
                 </div>
@@ -1150,6 +1154,170 @@
   </div>
 
 </div>
+
+<div class="modal fade" id="modalEditActividadPlan" tabindex="-1" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="w3-container w3-teal modal-header">
+        <div>
+          <h5 class="modal-title" id="titulo_modal_alcance">
+            <i class="fa-solid fa-list-check text-primary me-2"></i>
+            Editar la Actividad
+          </h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+
+      </div>
+
+      <form id="formEditarElementoModal" action="./proses_plan_project.php?act=update_actividad_plan_proy" method="POST">
+
+        <div class="modal-body">
+
+          <div class="row g-3">
+
+            <input type="hidden" id="edit_id_project_activities" name="edit_id_project_activities">
+            <input type="hidden" id="edit_id_project_plans" name="edit_id_project_plans">
+            <input type="hidden" id="edit_id_proyecto" name="edit_id_proyecto">
+
+            <br>
+            <div class="col-md-12 mb-3">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="check_form_edit_new_resp" checked>
+                <label class="form-check-label" for="check_form_edit_new_resp">Agregar Responsable</label>
+              </div>
+            </div>
+            <br>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Nombre de la actividad</label>
+              <input type="text" class="form-control" id="edit_nombre_actividad" name="edit_nombre_actividad">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Estados</label>
+              <select name="edit_estado_actividad" id="edit_estado_actividad" class="form-select border px-3" required>
+                <option value="Completada">Completada</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="Cancelada">Cancelada</option>
+              </select>
+            </div>
+
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Descripción de la actividad</label>
+              <textarea name="edit_descripcion_actividad" id="edit_descripcion_actividad" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
+              <div id="contador_edit_descripcion_actividad">300</div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Fecha de inicio</label>
+              <input type="date" class="form-control" id="edit_fecha_inicio_plan_actividad" name="edit_fecha_inicio_plan_actividad">
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Fecha de finalización </label>
+              <input type="date" class="form-control" id="edit_fecha_fin_plan_actividad" name="edit_fecha_fin_plan_actividad">
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Duración de la actividad</label>
+              <input type="text" name="edit_durac_actividad_proy" id="edit_durac_actividad_proy" class="form-control border px-3" readonly>
+            </div>
+
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Observación de la actividad</label>
+              <textarea name="edit_observaciones_actividad" id="edit_observaciones_actividad" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
+              <div id="contador_edit_observaciones_actividad">300</div>
+            </div>
+
+            <div class="col-md-6 mb-3" id="ver_input_multi_nuevos_resp">
+              <label for="fecha" class="form-label">Responsables: </label>
+              <select class="form-multi-select" id="edit_new_responsable_select" name="edit_new_responsable_select[]" multiple data-coreui-search="global">
+                <?php
+                $query_data = mysqli_query($conn, "SELECT * FROM users");
+
+                while ($miembro = mysqli_fetch_assoc($query_data)) {
+                  $id = $miembro['id_usuario'];
+                  $nombre = ($miembro['nombre_user']);
+                  $apell = ($miembro['apellido_user']);
+                  $esp = ($miembro['especialidad']);
+                  echo "<option value=\"$id\">$nombre $apell | Especialidad: $esp</option>";
+                }
+                ?>
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <input type="datetime-local" class="form-control" id="edit_fecha_modificacion_actividad" name="edit_fecha_modificacion_actividad" style="display:none" readonly>
+              <script>
+                var fechaActual = new Date();
+                var formattedDateTime = fechaActual.getFullYear() + '-' + ('0' + (fechaActual.getMonth() + 1)).slice(-2) + '-' + ('0' + fechaActual.getDate()).slice(-2) + 'T' + ('0' + fechaActual.getHours()).slice(-2) + ':' + ('0' + fechaActual.getMinutes()).slice(-2);
+                document.getElementById('edit_fecha_modificacion_actividad').value = formattedDateTime;
+              </script>
+            </div>
+
+
+            <div class="col-md-12 mb-3">
+
+              <div class="row g-3">
+                <div class="col-md-12" style="color:black">
+
+                  <label class="form-label">Eliminar responsable:</label>
+                  <br>
+
+                  <div class="table-responsive">
+
+                    <table id="tabla_resp_elim_seleccion"
+                      class="table table-hover table-striped align-middle">
+
+                      <thead class="table-light">
+                        <tr>
+                          <th class="text-center">Seleccionar</th>
+                          <th class="text-center">Actividad</th>
+                          <th class="text-center">Estado</th>
+                          <th class="text-center">Responsable</th>
+                          <th class="text-center">Cédula</th>
+                          <th class="text-center">Foto</th>
+                          <th class="text-center">Eliminar</th>
+                        </tr>
+                      </thead>
+
+                      <tbody id="tbody_resp_elim_seleccion">
+                      </tbody>
+
+                    </table>
+
+                  </div>
+
+                  <small class="text-secondary">
+                    Seleccione los riesgos que correspondan al proyecto.
+                  </small>
+
+                </div>
+              </div>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!--  MODAL: ACTVIDADES Y PERSONAL -->
+
 
 <!--  MODAL: RECURSOS Y PRESUPUESTO -->
 
@@ -2889,7 +3057,7 @@
 </script>
 
 <script>
-  function cargaractividadestareasPlan(idPlan) {
+  function cargaractividadestareasPlan(idPlan, idProyecto) {
     const tabla = $('#tabla_data_actividades_tareas_plan');
     const tbody = document.getElementById('tbody_actividades_tareas_plan');
 
@@ -2961,9 +3129,47 @@
 
           const celdaAcciones = document.createElement('td');
           celdaAcciones.className = 'text-center';
-          fila.appendChild(celdaAcciones);
+          const botonEditar = document.createElement('button');
+          botonEditar.type = 'button';
+          botonEditar.className = 'btn-editar me-2';
+          botonEditar.title = 'Editar el riesgo';
+          botonEditar.innerHTML = ` <i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i> `;
 
+          // Abrir modal y cargar datos
+          botonEditar.addEventListener('click', function() {
+
+            document.getElementById('edit_id_project_plans').value = idPlan;
+            document.getElementById('edit_id_proyecto').value = idProyecto;
+            document.getElementById('edit_id_project_activities').value = actividad.id_project_activities;
+            document.getElementById('edit_nombre_actividad').value = actividad.nombre_actividad;
+            document.getElementById('edit_descripcion_actividad').value = actividad.descripcion_actividad;
+            document.getElementById('edit_fecha_inicio_plan_actividad').value = actividad.fecha_inicio_plan_actividad;
+            document.getElementById('edit_fecha_fin_plan_actividad').value = actividad.fecha_fin_plan_actividad;
+            document.getElementById('edit_estado_actividad').value = actividad.estado_actividad;
+            document.getElementById('edit_observaciones_actividad').value = actividad.observaciones_actividad;
+            document.getElementById('edit_fecha_modificacion_actividad').value = actividad.fecha_modificacion_actividad;
+
+            const modal = bootstrap.Modal.getOrCreateInstance(
+              document.getElementById('modalEditActividadPlan')
+            );
+            modal.show();
+          });
+
+
+          const botonEliminar = document.createElement('button');
+          botonEliminar.href = `./#?id=${encodeURIComponent(actividad.id_project_activities)}`;
+          botonEliminar.type = 'button';
+          botonEliminar.className = 'btn-editar me-2';
+          botonEliminar.title = 'Eliminar el riesgo';
+          botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+
+          // Agregar botones a la celda
+          celdaAcciones.appendChild(botonEditar);
+          celdaAcciones.appendChild(botonEliminar);
+
+          fila.appendChild(celdaAcciones);
           tbody.appendChild(fila);
+
         });
 
         tabla.DataTable({
@@ -3004,6 +3210,34 @@
           `;
       }
     });
+  }
+
+  function inicializarCargaResponsables() {
+
+    const modalElemento = document.getElementById('modalEditActividadPlan');
+
+    if (!modalElemento) {
+      console.error('No se encontró el modal de edición de actividades.');
+      return;
+    }
+
+    modalElemento.addEventListener('shown.bs.modal', function() {
+
+      const idActividad = document.getElementById(
+        'edit_id_project_activities'
+      ).value;
+
+      if (idActividad) {
+        cargarResponsablesActividad(idActividad);
+      }
+
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inicializarCargaResponsables);
+  } else {
+    inicializarCargaResponsables();
   }
 </script>
 
@@ -3301,6 +3535,204 @@
 
   }
 </script>
+
+
+<script>
+  function cargarResponsablesActividad(idActividad) {
+
+    const tablaSelector = '#tabla_resp_elim_seleccion';
+    const $tabla = $(tablaSelector);
+
+    const tbody = document.getElementById('tbody_resp_elim_seleccion');
+
+    // Destruir DataTable anterior
+    if ($.fn.DataTable.isDataTable(tablaSelector)) {
+      $tabla.DataTable().clear().destroy();
+    }
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="7" class="text-center text-secondary">
+                Cargando responsables...
+            </td>
+        </tr>
+    `;
+
+    $.ajax({
+
+      url: './consultas/consul_obtener_resp_actividad.php',
+      type: 'GET',
+
+      data: {
+        id_project_activities: idActividad
+      },
+
+      dataType: 'json',
+
+      success: function(respuesta) {
+
+        console.log('Responsables recibidos:', respuesta);
+
+        if (!respuesta.success) {
+          tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center text-danger">
+                            ${respuesta.message}
+                        </td>
+                    </tr>
+                `;
+          return;
+        }
+
+        const responsables = respuesta.data || [];
+
+        // Limpiar tbody antes de inicializar DataTables
+        tbody.innerHTML = '';
+
+        $tabla.DataTable({
+
+          data: responsables,
+
+          autoWidth: false,
+
+          pageLength: 5,
+
+          lengthMenu: [
+            [5, 10, 25, 50],
+            [5, 10, 25, 50]
+          ],
+
+          language: {
+            url: '../assets/js/DataEsp.json',
+            emptyTable: 'No hay responsables registrados.'
+          },
+
+          columns: [
+
+            // SELECCIONAR
+            {
+              data: 'id_users_project_activities',
+              className: 'text-center',
+              orderable: false,
+              searchable: false,
+              render: function(data, type) {
+                if (type !== 'display') return data;
+                return ` <input type="checkbox" class="form-check-input chk_riesgo_seleccion" name="resp_act_proy_elim[]" value="${Number(data)}"> `;
+              }
+            },
+
+            // ACTIVIDAD
+            {
+              data: 'nombre_actividad',
+              className: 'text-center',
+              defaultContent: '—'
+            },
+
+            // ESTADO
+            {
+              data: 'estado_actividad',
+              className: 'text-center',
+              defaultContent: '—'
+            },
+
+            // RESPONSABLE
+            {
+              data: null,
+              className: 'text-center',
+
+              render: function(data, type, row) {
+
+                const nombre =
+                  row.nombre_user || '';
+
+                const apellido =
+                  row.apellido_user || '';
+
+                return nombre + ' ' + apellido;
+              }
+            },
+
+            // CÉDULA
+            {
+              data: 'cedula',
+              className: 'text-center',
+              defaultContent: '—'
+            },
+
+            {
+              data: 'foto_personal',
+              className: 'text-center',
+              render: function(data, type, row) {
+                let img = data ? data : '../assets/img/default.png';
+                return ` <div class="d-flex justify-content-center"> <img src="${img}" alt="foto" class="avatar avatar-lg border-radius-lg shadow-sm" style="width:55px; height:55px; object-fit:cover;"> </div> `;
+              },
+              defaultContent: '—'
+            },
+
+            {
+              data: null,
+              className: 'text-center',
+              orderable: false,
+              searchable: false,
+
+              render: function(data, type, row) {
+
+                if (type !== 'display') return '';
+
+                return ` <button type="button"
+                class="btn-editar me-2 btn-marcar-eliminacion"
+                title="Eliminar responsable">
+                <i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>
+            </button>
+        `;
+              }
+            }
+
+          ],
+
+          order: [
+            [3, 'asc']
+          ]
+
+        });
+
+        $tabla.off('click.responsable', '.btn-marcar-eliminacion');
+        $tabla.on('click.responsable', '.btn-marcar-eliminacion', function() {
+          const responsable = $tabla.DataTable()
+            .row($(this).closest('tr'))
+            .data();
+
+          if (!responsable) return;
+
+          //const idActividad = responsable.id_project_activities; 
+          const idAsignacion = responsable.id_users_project_activities;
+
+          window.location.href = `./proses_plan_project.php?act=delate_responsable_actividad_proy&id_users_project_activities=${encodeURIComponent(idAsignacion)}`;
+
+        });
+
+      },
+
+      error: function(xhr, estado, error) {
+
+        console.error('Error al consultar responsables:');
+        console.error('Estado:', estado);
+        console.error('Error:', error);
+        console.error('Respuesta PHP:', xhr.responseText);
+
+        tbody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="text-center text-danger">
+                        Error al obtener los responsables.
+                    </td>
+                </tr>
+            `;
+      }
+
+    });
+  }
+</script>
+
 
 <script>
   function cargarpresupuestosPlan(idPlan, idProyecto) {
@@ -4696,7 +5128,7 @@
         if (idModal === 'modalActividadesPlan') {
 
           submodal.elemento.addEventListener('shown.bs.modal', function() {
-            cargaractividadestareasPlan(idPlan);
+            cargaractividadestareasPlan(idPlan, idProyecto);
             cargarhitosPlan(idPlan);
           }, {
             once: true
@@ -4966,6 +5398,20 @@
   });
 </script>
 
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const checkbox = document.getElementById('check_form_edit_new_resp');
+    const contenedor = document.getElementById('ver_input_multi_nuevos_resp');
+
+    function toggle() {
+      contenedor.style.display = checkbox.checked ? 'none' : 'block';
+    }
+
+    toggle(); // estado inicial
+    checkbox.addEventListener('change', toggle);
+  });
+</script>
+
 <!-- ------------------ Codigo JS para obtener la cantidad de tiempo del modal Actividades y Tareas ------------------ -->
 
 <script>
@@ -5072,6 +5518,114 @@
     });
 
     fechaFin.addEventListener('change', calcularDuracion);
+
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+
+    const modal = document.getElementById('modalEditActividadPlan');
+
+    const fechaInicio = document.getElementById('edit_fecha_inicio_plan_actividad');
+    const fechaFin = document.getElementById('edit_fecha_fin_plan_actividad');
+    const duracion = document.getElementById('edit_durac_actividad_proy');
+
+    if (!modal || !fechaInicio || !fechaFin || !duracion) {
+      console.error('No se encontraron los elementos del modal de actividades.');
+      return;
+    }
+
+    function convertirFecha(valor) {
+      const [anio, mes, dia] = valor.split('-').map(Number);
+      return new Date(Date.UTC(anio, mes - 1, dia));
+    }
+
+    function sumarMeses(fecha, cantidad) {
+      const anio = fecha.getUTCFullYear();
+      const mes = fecha.getUTCMonth();
+      const dia = fecha.getUTCDate();
+
+      const indiceMes = anio * 12 + mes + cantidad;
+      const nuevoAnio = Math.floor(indiceMes / 12);
+      const nuevoMes = indiceMes % 12;
+
+      const ultimoDia = new Date(
+        Date.UTC(nuevoAnio, nuevoMes + 1, 0)
+      ).getUTCDate();
+
+      return new Date(
+        Date.UTC(nuevoAnio, nuevoMes, Math.min(dia, ultimoDia))
+      );
+    }
+
+    function calcularDuracion() {
+
+      const inicioValor = fechaInicio.value;
+      const finValor = fechaFin.value;
+
+      duracion.value = '';
+      fechaFin.setCustomValidity('');
+
+      if (!inicioValor || !finValor) return;
+
+      const inicio = convertirFecha(inicioValor);
+      const fin = convertirFecha(finValor);
+
+      if (fin < inicio) {
+        fechaFin.setCustomValidity(
+          'La fecha de finalización no puede ser anterior a la fecha de inicio.'
+        );
+        return;
+      }
+
+      let mesesTotales =
+        (fin.getUTCFullYear() - inicio.getUTCFullYear()) * 12 +
+        (fin.getUTCMonth() - inicio.getUTCMonth());
+
+      let fechaBase = sumarMeses(inicio, mesesTotales);
+
+      if (fechaBase > fin) {
+        mesesTotales--;
+        fechaBase = sumarMeses(inicio, mesesTotales);
+      }
+
+      const dias = Math.round(
+        (fin.getTime() - fechaBase.getTime()) / 86400000
+      );
+
+      const anios = Math.floor(mesesTotales / 12);
+      const meses = mesesTotales % 12;
+      const resultado = [];
+
+      if (anios > 0) {
+        resultado.push(anios + (anios === 1 ? ' año' : ' años'));
+      }
+
+      if (meses > 0) {
+        resultado.push(meses + (meses === 1 ? ' mes' : ' meses'));
+      }
+
+      if (dias > 0 || resultado.length === 0) {
+        resultado.push(dias + (dias === 1 ? ' día' : ' días'));
+      }
+
+      duracion.value = resultado.join(' y ');
+    }
+
+    // Actualizar fecha mínima y recalcular
+    fechaInicio.addEventListener('change', function() {
+      fechaFin.min = fechaInicio.value;
+      calcularDuracion();
+    });
+
+    fechaFin.addEventListener('change', calcularDuracion);
+
+    // Ejecutar automáticamente al abrir el modal
+    modal.addEventListener('shown.bs.modal', function() {
+      fechaFin.min = fechaInicio.value;
+      calcularDuracion();
+    });
 
   });
 </script>
@@ -5196,7 +5750,9 @@
   limitarTextarea("edit_descripcion_supuesto", "contador_edit_descripcion_supuesto", 300);
   limitarTextarea("edit_impacto_supuestos", "contador_edit_impacto_supuestos", 300);
   limitarTextarea("edit_descripcion_recurso", "contador_edit_descripcion_recurso", 300);
+  limitarTextarea("edit_descripcion_actividad", "contador_edit_descripcion_actividad", 300);
 </script>
+
 
 <script>
   let graficaViabilidadRecursos = null;
