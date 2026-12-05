@@ -557,8 +557,7 @@ if ($_GET['act'] == 'update_actividad_plan_proy') {
 
 	$e_id_project_plans = mysqli_real_escape_string($conn, trim($_POST['edit_id_project_plans']));
 	$e_id_proyecto = mysqli_real_escape_string($conn, trim($_POST['edit_id_proyecto']));
-	$e_id_project_activities = mysqli_real_escape_string($conn, trim($_POST['id_project_activities']));
-
+	$e_id_project_activities = mysqli_real_escape_string($conn, trim($_POST['edit_id_project_activities']));
 	$e_nombre_actividad = mysqli_real_escape_string($conn, trim($_POST['edit_nombre_actividad']));
 	$e_descripcion_actividad = mysqli_real_escape_string($conn, trim($_POST['edit_descripcion_actividad']));
 	$e_fecha_inicio_plan_actividad = mysqli_real_escape_string($conn, trim($_POST['edit_fecha_inicio_plan_actividad']));
@@ -580,6 +579,26 @@ if ($_GET['act'] == 'update_actividad_plan_proy') {
 				mysqli_query($conn, $sql_riesgo);
 			}
 		}
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
+if ($_GET['act'] == 'delate_responsable_actividad_proy') {
+
+	$delate_id_project_act = mysqli_real_escape_string($conn, trim($_REQUEST['id_users_project_activities']));
+
+	$query = mysqli_query($conn, "DELETE FROM users_project_activities WHERE users_project_activities.id_users_project_activities =  '$delate_id_project_act' ");
+
+	if ($query) {
 
 		if ($val_Type_User == 1) {
 			header("location: ../pages/project_indiv_tables_direct.php?alert=1");

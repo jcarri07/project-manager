@@ -1177,9 +1177,9 @@
 
           <div class="row g-3">
 
-            <input type="hidden" id="edit_id_project_activities" name="edit_id_project_activities">
-            <input type="hidden" id="edit_id_project_plans" name="edit_id_project_plans">
-            <input type="hidden" id="edit_id_proyecto" name="edit_id_proyecto">
+            <input type="hidden" id="edit_id_project_activities" name="edit_id_project_activities" value="">
+            <input type="hidden" id="edit_id_project_plans" name="edit_id_project_plans" value="">
+            <input type="hidden" id="edit_id_proyecto" name="edit_id_proyecto" value="">
 
             <br>
             <div class="col-md-12 mb-3">
@@ -3615,10 +3615,6 @@
               className: 'text-center',
               orderable: false,
               searchable: false,
-              render: function(data, type) {
-                if (type !== 'display') return data;
-                return ` <input type="checkbox" class="form-check-input chk_riesgo_seleccion" name="resp_act_proy_elim[]" value="${Number(data)}"> `;
-              }
             },
 
             // ACTIVIDAD
