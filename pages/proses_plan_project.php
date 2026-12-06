@@ -592,6 +592,56 @@ if ($_GET['act'] == 'update_actividad_plan_proy') {
 	}
 }
 
+if ($_GET['act'] == 'update_hitos_plan_proy') {
+
+	$e_id_project_plans_milestones = mysqli_real_escape_string($conn, trim($_POST['edit_id_project_plans_milestones']));
+	$e_nombre_hitos = mysqli_real_escape_string($conn, trim($_POST['edit_nombre_hitos']));
+	$e_descripcion_hitos = mysqli_real_escape_string($conn, trim($_POST['edit_descripcion_hitos']));
+	$e_fecha_hito = mysqli_real_escape_string($conn, trim($_POST['edit_fecha_hito']));
+	$e_estado_hito = mysqli_real_escape_string($conn, trim($_POST['edit_estado_hito']));
+
+	$query = mysqli_query($conn, "UPDATE project_plans_milestones SET nombre_hitos='$e_nombre_hitos', descripcion_hitos='$e_descripcion_hitos', fecha_hito='$e_fecha_hito', estado_hito='$e_estado_hito' WHERE project_plans_milestones.id_project_plans_milestones = '$e_id_project_plans_milestones' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
+if ($_GET['act'] == 'update_deliverables_plan_proy') {
+
+	$e_id_project_deliverables = mysqli_real_escape_string($conn, trim($_POST['edit_id_project_deliverables']));
+	$e_edit_nombre_entregable = mysqli_real_escape_string($conn, trim($_POST['edit_nombre_entregable']));
+	$e_descripcion_entregable = mysqli_real_escape_string($conn, trim($_POST['edit_descripcion_entregable']));
+	$e_criterio_aceptacion_entregable = mysqli_real_escape_string($conn, trim($_POST['edit_criterio_aceptacion_entregable']));
+	$e_id_user_responsable = mysqli_real_escape_string($conn, trim($_POST['edit_id_user_responsable']));
+	$e_fecha_objetivo_entregable = mysqli_real_escape_string($conn, trim($_POST['edit_fecha_objetivo_entregable']));
+	$e_estado_entregable = mysqli_real_escape_string($conn, trim($_POST['edit_estado_entregable']));
+
+	$query = mysqli_query($conn, "UPDATE project_plan_deliverables SET nombre_entregable='$e_edit_nombre_entregable', descripcion_entregable='$e_descripcion_entregable', criterio_aceptacion_entregable='$e_criterio_aceptacion_entregable', id_user_responsable='$e_id_user_responsable', fecha_objetivo_entregable='$e_fecha_objetivo_entregable', estado_entregable='$e_estado_entregable' WHERE project_plan_deliverables.id_project_deliverables = '$e_id_project_deliverables' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
 if ($_GET['act'] == 'delate_responsable_actividad_proy') {
 
 	$delate_id_project_act = mysqli_real_escape_string($conn, trim($_REQUEST['id_users_project_activities']));

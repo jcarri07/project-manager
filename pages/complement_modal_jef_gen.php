@@ -737,11 +737,13 @@
           <div class="mb-4">
             <label for="alcance_incluido" class="form-label"> Alcance incluido <span class="text-danger">*</span> </label>
             <textarea class="form-control" id="proy_plan_alcance_incluido" name="proy_plan_alcance_incluido" rows="3" required></textarea>
+            <div id="contador_proy_plan_alcance_incluido">300</div>
           </div>
 
           <div class="mb-3">
             <label for="alcance_excluido" class="form-label"> Alcance excluido </label>
             <textarea class="form-control" id="proy_plan_alcance_excluido" name="proy_plan_alcance_excluido" rows="3" required></textarea>
+            <div id="contador_proy_plan_alcance_excluido">300</div>
           </div>
 
           <div class="mb-4">
@@ -790,6 +792,7 @@
                         <th class="text-center">Entregable</th>
                         <th class="text-center">Crit. Aceptacion</th>
                         <th class="text-center">Fecha Estimada</th>
+                        <th class="text-center">Estado</th>
                         <th class="text-center">Responsable</th>
                         <th class="text-center">Acciones</th>
                       </tr>
@@ -797,7 +800,7 @@
 
                     <tbody id="tbody_entregables_plan">
                       <tr>
-                        <td colspan="6" class="text-center text-secondary">
+                        <td colspan="7" class="text-center text-secondary">
                           Seleccione una planificación para consultar sus entregables.
                         </td>
                       </tr>
@@ -805,12 +808,13 @@
 
                     <tfoot>
                       <tr class="table-primary fw-bold">
-                        <td class="text-center">—</td>
                         <td class="text-center"></td>
-                        <td class="text-center">—</td>
-                        <td class="text-center">—</td>
-                        <td class="text-center">—</td>
-                        <td class="text-center">—</td>
+                        <td class="text-center"></td>
+                        <td class="text-center"></td>
+                        <td class="text-center"></td>
+                        <td class="text-center"></td>
+                        <td class="text-center"></td>
+                        <td class="text-center"></td>
                       </tr>
                     </tfoot>
 
@@ -910,6 +914,94 @@
 
   </div>
 
+</div>
+
+<div class="modal fade" id="modalEditarEntregablePlan" tabindex="-1" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="w3-container w3-teal modal-header">
+        <div>
+          <h5 class="modal-title" id="titulo_modal_alcance">
+            <i class="fa-solid fa-list-check text-primary me-2"></i>
+            Editar el entregable
+          </h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+
+      </div>
+
+      <form id="formEditarElementoModal" action="./proses_plan_project.php?act=update_deliverables_plan_proy" method="POST">
+
+        <div class="modal-body">
+
+          <div class="row g-3">
+
+            <input type="hidden" id="edit_id_project_deliverables" name="edit_id_project_deliverables">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Nombre del entregable</label>
+              <input type="text" class="form-control" id="edit_nombre_entregable" name="edit_nombre_entregable">
+            </div>
+
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Descripción del entregable</label>
+              <textarea name="edit_descripcion_entregable" id="edit_descripcion_entregable" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
+              <div id="contador_edit_descripcion_entregable">300</div>
+            </div>
+
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Criterios de aceptación</label>
+              <textarea name="edit_criterio_aceptacion_entregable" id="edit_criterio_aceptacion_entregable" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
+              <div id="contador_edit_criterio_aceptacion_entregable">300</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="responsable" class="form-label">Responsable: </label>
+              <select class="form-select" id="edit_id_user_responsable" name="edit_id_user_responsable">
+                <?php
+                $query_data = mysqli_query($conn, "SELECT * FROM users");
+
+                while ($miembro = mysqli_fetch_assoc($query_data)) {
+                  $id_user = $miembro['id_usuario'];
+                  $nombre = ($miembro['nombre_user']);
+                  $apell = ($miembro['apellido_user']);
+                  $esp = ($miembro['especialidad']);
+                  echo "<option value=\"$id_user\">$nombre $apell | Especialidad: $esp</option>";
+                }
+                ?>
+              </select>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Fecha de ocurrencia</label>
+              <input type="date" class="form-control" id="edit_fecha_objetivo_entregable" name="edit_fecha_objetivo_entregable">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Estado</label>
+              <select name="edit_estado_entregable" id="edit_estado_entregable" class="form-select border px-3" required>
+                <option value="Completado">Completado</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="Inconcluso">Inconcluso</option>
+              </select>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
 </div>
 
 <!--  MODAL: ALCANCE Y ENTREGABLES -->
@@ -1155,6 +1247,8 @@
 
 </div>
 
+<!-- Modal: Editar datos de las actividades -->
+
 <div class="modal fade" id="modalEditActividadPlan" tabindex="-1" aria-hidden="true">
 
   <div class="modal-dialog modal-dialog-centered">
@@ -1299,6 +1393,73 @@
 
             </div>
 
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Editar datos de los hitos -->
+
+<div class="modal fade" id="modalEditarHitosPlan" tabindex="-1" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="w3-container w3-teal modal-header">
+        <div>
+          <h5 class="modal-title" id="titulo_modal_alcance">
+            <i class="fa-solid fa-list-check text-primary me-2"></i>
+            Editar el hito
+          </h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+
+      </div>
+
+      <form id="formEditarElementoModal" action="./proses_plan_project.php?act=update_hitos_plan_proy" method="POST">
+
+        <div class="modal-body">
+
+          <div class="row g-3">
+
+            <input type="hidden" id="edit_id_project_plans_milestones" name="edit_id_project_plans_milestones">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Hito</label>
+              <input type="text" class="form-control" id="edit_nombre_hitos" name="edit_nombre_hitos">
+            </div>
+
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Descripción del hito </label>
+              <textarea name="edit_descripcion_hitos" id="edit_descripcion_hitos" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
+              <div id="contador_edit_descripcion_hitos">300</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Fecha de ocurrencia</label>
+              <input type="date" class="form-control" id="edit_fecha_hito" name="edit_fecha_hito">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Estado</label>
+              <select name="edit_estado_hito" id="edit_estado_hito" class="form-select border px-3" required>
+                <option value="Completado">Completado</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="Inconcluso">Inconcluso</option>
+              </select>
+            </div>
 
           </div>
 
@@ -2947,7 +3108,7 @@
 
     tbody.innerHTML = `
         <tr>
-          <td colspan="6" class="text-center text-secondary">
+          <td colspan="7" class="text-center text-secondary">
             Cargando entregables...
           </td>
         </tr>
@@ -2967,7 +3128,7 @@
         if (!respuesta.success) {
           tbody.innerHTML = `
               <tr>
-                <td colspan="6" class="text-center text-danger">
+                <td colspan="7" class="text-center text-danger">
                   ${respuesta.message}
                 </td>
               </tr>
@@ -2980,7 +3141,7 @@
         if (entregables.length === 0) {
           tbody.innerHTML = `
               <tr>
-                <td colspan="6" class="text-center text-secondary">
+                <td colspan="7" class="text-center text-secondary">
                   No hay entregables registrados.
                 </td>
               </tr>
@@ -2996,7 +3157,8 @@
             entregable.nombre_entregable,
             entregable.criterio_aceptacion_entregable,
             entregable.fecha_objetivo_entregable,
-            entregable.nom_apell_resp ?? entregable.responsable_entregable ?? ''
+            entregable.estado_entregable,
+            entregable.nombre_resp_entre
           ];
 
           valores.forEach(function(valor) {
@@ -3006,12 +3168,44 @@
             fila.appendChild(celda);
           });
 
-          // Celda de Acciones — agregar botones aquí cuando sea necesario
           const celdaAcciones = document.createElement('td');
           celdaAcciones.className = 'text-center';
-          /* BOTONES: celdaAcciones.innerHTML = `...`; */
-          fila.appendChild(celdaAcciones);
+          const botonEditar = document.createElement('button');
+          botonEditar.type = 'button';
+          botonEditar.className = 'btn-editar me-2';
+          botonEditar.title = 'Editar el entregable';
+          botonEditar.innerHTML = ` <i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i> `;
 
+          // Abrir modal y cargar datos
+          botonEditar.addEventListener('click', function() {
+
+            document.getElementById('edit_id_project_deliverables').value = entregable.id_project_deliverables;
+            document.getElementById('edit_nombre_entregable').value = entregable.nombre_entregable;
+            document.getElementById('edit_descripcion_entregable').value = entregable.descripcion_entregable;
+            document.getElementById('edit_criterio_aceptacion_entregable').value = entregable.criterio_aceptacion_entregable;
+            document.getElementById('edit_id_user_responsable').value = entregable.id_user_responsable;
+            document.getElementById('edit_fecha_objetivo_entregable').value = entregable.fecha_objetivo_entregable;
+            document.getElementById('edit_estado_entregable').value = entregable.estado_entregable;
+
+            const modal = bootstrap.Modal.getOrCreateInstance(
+              document.getElementById('modalEditarEntregablePlan')
+            );
+            modal.show();
+          });
+
+
+          const botonEliminar = document.createElement('button');
+          botonEliminar.href = `./#?id=${encodeURIComponent(entregable.id_project_deliverables)}`;
+          botonEliminar.type = 'button';
+          botonEliminar.className = 'btn-editar me-2';
+          botonEliminar.title = 'Eliminar el entregable';
+          botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+
+          // Agregar botones a la celda
+          celdaAcciones.appendChild(botonEditar);
+          celdaAcciones.appendChild(botonEliminar);
+
+          fila.appendChild(celdaAcciones);
           tbody.appendChild(fila);
         });
 
@@ -3046,7 +3240,7 @@
 
         tbody.innerHTML = `
             <tr>
-              <td colspan="6" class="text-center text-danger">
+              <td colspan="7" class="text-center text-danger">
                 Error al obtener los entregables.
               </td>
             </tr>
@@ -3313,8 +3507,40 @@
 
           const celdaAcciones = document.createElement('td');
           celdaAcciones.className = 'text-center';
-          fila.appendChild(celdaAcciones);
+          const botonEditar = document.createElement('button');
+          botonEditar.type = 'button';
+          botonEditar.className = 'btn-editar me-2';
+          botonEditar.title = 'Editar el hito';
+          botonEditar.innerHTML = ` <i class="fa-solid fa-pen-to-square" style="color: rgb(35, 77, 217);"></i> `;
 
+          // Abrir modal y cargar datos
+          botonEditar.addEventListener('click', function() {
+
+            document.getElementById('edit_id_project_plans_milestones').value = hito.id_project_plans_milestones;
+            document.getElementById('edit_nombre_hitos').value = hito.nombre_hitos;
+            document.getElementById('edit_descripcion_hitos').value = hito.descripcion_hitos;
+            document.getElementById('edit_fecha_hito').value = hito.fecha_hito;
+            document.getElementById('edit_estado_hito').value = hito.estado_hito;
+
+            const modal = bootstrap.Modal.getOrCreateInstance(
+              document.getElementById('modalEditarHitosPlan')
+            );
+            modal.show();
+          });
+
+
+          const botonEliminar = document.createElement('button');
+          botonEliminar.href = `./#?id=${encodeURIComponent(hito.id_project_plans_milestones)}`;
+          botonEliminar.type = 'button';
+          botonEliminar.className = 'btn-editar me-2';
+          botonEliminar.title = 'Eliminar el hito';
+          botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+
+          // Agregar botones a la celda
+          celdaAcciones.appendChild(botonEditar);
+          celdaAcciones.appendChild(botonEliminar);
+
+          fila.appendChild(celdaAcciones);
           tbody.appendChild(fila);
         });
 
@@ -5747,8 +5973,10 @@
   limitarTextarea("edit_impacto_supuestos", "contador_edit_impacto_supuestos", 300);
   limitarTextarea("edit_descripcion_recurso", "contador_edit_descripcion_recurso", 300);
   limitarTextarea("edit_descripcion_actividad", "contador_edit_descripcion_actividad", 300);
+  limitarTextarea("edit_descripcion_hitos", "contador_edit_descripcion_hitos", 300);
+  limitarTextarea("proy_plan_alcance_incluido", "contador_proy_plan_alcance_incluido", 300);
+  limitarTextarea("proy_plan_alcance_excluido", "contador_proy_plan_alcance_excluido", 300);
 </script>
-
 
 <script>
   let graficaViabilidadRecursos = null;
