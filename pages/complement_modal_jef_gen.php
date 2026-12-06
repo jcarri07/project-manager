@@ -3195,11 +3195,14 @@
 
 
           const botonEliminar = document.createElement('button');
-          botonEliminar.href = `./#?id=${encodeURIComponent(entregable.id_project_deliverables)}`;
+          //botonEliminar.href = `./#?id=${encodeURIComponent(entregable.id_project_deliverables)}`;
           botonEliminar.type = 'button';
           botonEliminar.className = 'btn-editar me-2';
           botonEliminar.title = 'Eliminar el entregable';
           botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+          botonEliminar.addEventListener('click', function() {
+            window.location.href = `./proses_plan_project.php?act=delate_deliverable_plan_proy&delate_id_project_deliverables=${encodeURIComponent(entregable.id_project_deliverables)}`;
+          });
 
           // Agregar botones a la celda
           celdaAcciones.appendChild(botonEditar);
@@ -3351,11 +3354,14 @@
 
 
           const botonEliminar = document.createElement('button');
-          botonEliminar.href = `./#?id=${encodeURIComponent(actividad.id_project_activities)}`;
+          //botonEliminar.href = `./#?id=${encodeURIComponent(actividad.id_project_activities)}`;
           botonEliminar.type = 'button';
           botonEliminar.className = 'btn-editar me-2';
           botonEliminar.title = 'Eliminar el riesgo';
           botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+          botonEliminar.addEventListener('click', function() {
+            window.location.href = `./proses_plan_project.php?act=delate_activities_plan_proy&delate_id_project_activities=${encodeURIComponent(actividad.id_project_activities)}`;
+          });
 
           // Agregar botones a la celda
           celdaAcciones.appendChild(botonEditar);
@@ -3530,11 +3536,14 @@
 
 
           const botonEliminar = document.createElement('button');
-          botonEliminar.href = `./#?id=${encodeURIComponent(hito.id_project_plans_milestones)}`;
+          //botonEliminar.href = `./#?id=${encodeURIComponent(hito.id_project_plans_milestones)}`;
           botonEliminar.type = 'button';
           botonEliminar.className = 'btn-editar me-2';
           botonEliminar.title = 'Eliminar el hito';
           botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+          botonEliminar.addEventListener('click', function() {
+            window.location.href = `./proses_plan_project.php?act=delate_milestones_plan_proy&delate_id_project_plans_milestones=${encodeURIComponent(hito.id_project_plans_milestones)}`;
+          });
 
           // Agregar botones a la celda
           celdaAcciones.appendChild(botonEditar);
@@ -3688,11 +3697,14 @@
 
 
           const botonEliminar = document.createElement('button');
-          botonEliminar.href = `./#?id=${encodeURIComponent(recurso.id_project_resources)}`;
+          //botonEliminar.href = `./#?id=${encodeURIComponent(recurso.id_project_resources)}`;
           botonEliminar.type = 'button';
           botonEliminar.className = 'btn-editar me-2';
-          botonEliminar.title = 'Eliminar el riesgo';
+          botonEliminar.title = 'Eliminar el recurso';
           botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+          botonEliminar.addEventListener('click', function() {
+            window.location.href = `./proses_plan_project.php?act=delate_project_resources_plan_proy&delate_id_project_resources=${encodeURIComponent(recurso.id_project_resources)}`;
+          });
 
           // Agregar botones a la celda
           celdaAcciones.appendChild(botonEditar);
@@ -3955,6 +3967,7 @@
   }
 </script>
 
+<!-- ------------------ Codigo JS del DataTables para ver el presupuesto  ------------------ -->
 
 <script>
   function cargarpresupuestosPlan(idPlan, idProyecto) {
@@ -4146,7 +4159,7 @@
           console.log('Presupuesto seleccionado para eliminar:', presupuesto.id_project_plan_budgets);
           const idPresupuesto = presupuesto.id_project_plan_budgets;
 
-          window.location.href = `./proses_plan_project.php?act=delete_presupuestos_plan_proy&id_project_plan_budgets=${encodeURIComponent(idPresupuesto)}`;
+          window.location.href = `./proses_plan_project.php?act=delete_presupuestos_plan_proy&delate_id_project_plan_budgets=${encodeURIComponent(idPresupuesto)}`;
         });
 
       },
@@ -4303,11 +4316,14 @@
 
 
           const botonEliminar = document.createElement('button');
-          botonEliminar.href = `./#?id=${encodeURIComponent(riesgos_plan.id_projects_risk)}`;
+          //botonEliminar.href = `./#?id=${encodeURIComponent(riesgos_plan.id_projects_risk)}`;
           botonEliminar.type = 'button';
           botonEliminar.className = 'btn-editar me-2';
           botonEliminar.title = 'Eliminar el riesgo';
           botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+          botonEliminar.addEventListener('click', function() {
+            window.location.href = `./proses_plan_project.php?act=delate_projects_risk_plan_proy&delate_id_projects_risk=${encodeURIComponent(riesgos_plan.id_projects_risk)}`;
+          });
 
           // Agregar botones a la celda
           celdaAcciones.appendChild(botonEditar);
@@ -4458,11 +4474,14 @@
           });
 
           const botonEliminar = document.createElement('button');
-          botonEliminar.href = `./#?id=${encodeURIComponent(plan_supuestos.id_project_plans_assumptions)}`;
+          //botonEliminar.href = `./#?id=${encodeURIComponent(plan_supuestos.id_project_plans_assumptions)}`;
           botonEliminar.type = 'button';
           botonEliminar.className = 'btn-editar me-2';
           botonEliminar.title = 'Eliminar el supuesto';
           botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+          botonEliminar.addEventListener('click', function() {
+            window.location.href = `./proses_plan_project.php?act=delate_assumptions_plan_proy&delate_id_project_plans_assumptions=${encodeURIComponent(plan_supuestos.id_project_plans_assumptions)}`;
+          });
 
           // Agregar botones a la celda
           celdaAcciones.appendChild(botonEditar);
@@ -4562,7 +4581,7 @@
           tbody.innerHTML = `
               <tr>
                 <td colspan="5" class="text-center text-secondary">
-                  No hay restricciones registrados.
+                  No hay restricciones registradas.
                 </td>
               </tr>
             `;
@@ -4611,11 +4630,14 @@
           });
 
           const botonEliminar = document.createElement('button');
-          botonEliminar.href = `./#?id=${encodeURIComponent(restriccion.id_project_plans_restriction)}`;
+          //botonEliminar.href = `./#?id=${encodeURIComponent(restriccion.id_project_plans_restriction)}`;
           botonEliminar.type = 'button';
           botonEliminar.className = 'btn-editar me-2';
           botonEliminar.title = 'Eliminar la restricción';
           botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+          botonEliminar.addEventListener('click', function() {
+            window.location.href = `./proses_plan_project.php?act=delate_restriction_plan_proy&delate_id_project_plans_restriction=${encodeURIComponent(restriccion.id_project_plans_restriction)}`;
+          });
 
           // Agregar botones a la celda
           celdaAcciones.appendChild(botonEditar);
@@ -4714,7 +4736,7 @@
         if (ver_seguimiento_plan.length === 0) {
           tbody.innerHTML = `
               <tr>
-                <td colspan="5" class="text-center text-secondary">
+                <td colspan="9" class="text-center text-secondary">
                   No hay seguimientos registrados.
                 </td>
               </tr>
@@ -4772,11 +4794,14 @@
 
 
           const botonEliminar = document.createElement('button');
-          botonEliminar.href = `./#?id=${encodeURIComponent(ver_seguimiento_plan.id_project_plans_tracing)}`;
+          //botonEliminar.href = `./#?id=${encodeURIComponent(ver_seguimiento_plan.id_project_plans_tracing)}`;
           botonEliminar.type = 'button';
           botonEliminar.className = 'btn-editar me-2';
           botonEliminar.title = 'Eliminar el seguimiento';
           botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+          botonEliminar.addEventListener('click', function() {
+            window.location.href = `./proses_plan_project.php?act=delate_tracing_plan_proy&delate_id_project_plans_tracing=${encodeURIComponent(ver_seguimiento_plan.id_project_plans_tracing)}`;
+          });
 
           // Agregar botones a la celda
           celdaAcciones.appendChild(botonEditar);
@@ -4939,6 +4964,9 @@
           botonEliminar.className = 'btn-editar me-2';
           botonEliminar.title = 'Eliminar calendario';
           botonEliminar.innerHTML = `<i class="fa-solid fa-trash" style="color: rgb(220, 53, 69);"></i>`;
+          botonEliminar.addEventListener('click', function() {
+            window.location.href = `./proses_plan_project.php?act=delate_calendario_plan_proy&delate_id_project_plans_calendar=${encodeURIComponent(calendario.id_project_plans_calendar)}`;
+          });
 
           celdaAcciones.appendChild(botonEditar);
           celdaAcciones.appendChild(botonEliminar);

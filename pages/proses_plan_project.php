@@ -662,4 +662,207 @@ if ($_GET['act'] == 'delate_responsable_actividad_proy') {
 	}
 }
 
+if ($_GET['act'] == 'delate_calendario_plan_proy') {
+
+	$d_id_project_plans_calendar = mysqli_real_escape_string($conn, trim($_REQUEST['delate_id_project_plans_calendar']));
+
+	$query = mysqli_query($conn, "DELETE FROM project_plans_calendar WHERE project_plans_calendar.id_project_plans_calendar =  '$d_id_project_plans_calendar' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
+if ($_GET['act'] == 'delate_tracing_plan_proy') {
+
+	$d_id_project_plans_tracing = mysqli_real_escape_string($conn, trim($_REQUEST['delate_id_project_plans_tracing']));
+
+	$query = mysqli_query($conn, "DELETE FROM project_plans_tracing WHERE project_plans_tracing.id_project_plans_tracing = '$d_id_project_plans_tracing' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
+if ($_GET['act'] == 'delate_restriction_plan_proy') {
+
+	$d_id_project_plans_restriction = mysqli_real_escape_string($conn, trim($_REQUEST['delate_id_project_plans_restriction']));
+
+	$query = mysqli_query($conn, "DELETE FROM project_plans_restriction WHERE project_plans_restriction.id_project_plans_restriction = '$d_id_project_plans_restriction' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
+if ($_GET['act'] == 'delate_assumptions_plan_proy') {
+
+	$d_id_project_plans_assumptions = mysqli_real_escape_string($conn, trim($_REQUEST['delate_id_project_plans_assumptions']));
+
+	$query = mysqli_query($conn, "DELETE FROM project_plans_assumptions WHERE project_plans_assumptions.id_project_plans_assumptions = '$d_id_project_plans_assumptions' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
+if ($_GET['act'] == 'delate_projects_risk_plan_proy') {
+
+	$d_id_projects_risk = mysqli_real_escape_string($conn, trim($_REQUEST['delate_id_projects_risk']));
+
+	$query = mysqli_query($conn, "DELETE FROM projects_risk WHERE projects_risk.id_projects_risk = '$d_id_projects_risk' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
+if ($_GET['act'] == 'delete_presupuestos_plan_proy') {
+
+	$d_id_project_plan_budgets = mysqli_real_escape_string($conn, trim($_REQUEST['delate_id_project_plan_budgets']));
+
+	$query = mysqli_query($conn, "DELETE FROM project_plan_budgets WHERE project_plan_budgets.id_project_plan_budgets = '$d_id_project_plan_budgets' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
+if ($_GET['act'] == 'delate_project_resources_plan_proy') {
+
+	$d_id_project_resources = mysqli_real_escape_string($conn, trim($_REQUEST['delate_id_project_resources']));
+
+	$query = mysqli_query($conn, "DELETE FROM project_plan_resources WHERE project_plan_resources.id_project_resources = '$d_id_project_resources' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
+if ($_GET['act'] == 'delate_milestones_plan_proy') {
+
+	$d_id_project_plans_milestones = mysqli_real_escape_string($conn, trim($_REQUEST['delate_id_project_plans_milestones']));
+
+	$query = mysqli_query($conn, "DELETE FROM project_plans_milestones WHERE project_plans_milestones.id_project_plans_milestones = '$d_id_project_plans_milestones' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
+if ($_GET['act'] == 'delate_activities_plan_proy') {
+
+	$d_id_project_activities = mysqli_real_escape_string($conn, trim($_REQUEST['delate_id_project_activities']));
+
+	$query_1 = mysqli_query($conn, "DELETE FROM users_project_activities WHERE users_project_activities.id_project_activities = '$d_id_project_activities' ");
+
+	if ($query_1) {
+
+		$query_2 = mysqli_query($conn, "DELETE FROM project_activities WHERE project_activities.id_project_activities = '$d_id_project_activities' ");
+
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
+if ($_GET['act'] == 'delate_deliverable_plan_proy') {
+
+	$d_id_project_deliverables = mysqli_real_escape_string($conn, trim($_REQUEST['delate_id_project_deliverables']));
+
+	$query = mysqli_query($conn, "DELETE FROM project_plan_deliverables WHERE project_plan_deliverables.id_project_deliverables = '$d_id_project_deliverables' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
 ?>
