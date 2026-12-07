@@ -865,4 +865,46 @@ if ($_GET['act'] == 'delate_deliverable_plan_proy') {
 	}
 }
 
+if ($_GET['act'] == 'solic_valid_plan_proyecto') {
+
+	$id_project_plans_solic_valid = (int) ($_POST['id_project_plans']);
+	$id_proyecto_solic_valid = (int) ($_POST['id_proyecto']);
+	$new_estado_plan_proy = "Evaluacion";
+	$valFecha_valid_plan_proy = date('Y-m-d');
+
+	$sql0 = ("SELECT * FROM project_plans WHERE project_plans.id_project_plans = '$id_project_plans_solic_valid'");
+	$result = mysqli_query($conn, $sql0);
+
+	while ($row = mysqli_fetch_array($result)) {
+		$cont_ver_may = $row['n_version_mayor'];
+		$cont_ver_min = $row['n_version_menor'];
+	}
+
+	$new_num_ver_may = $cont_ver_may;
+	$new_num_ver_men = $cont_ver_min;
+
+	if ($cont_ver_min == 9) {
+		$new_num_ver_may = $cont_ver_may + 1;
+		$new_num_ver_men = 0;
+	} else {
+		$new_num_ver_men = $cont_ver_min + 1;
+	}
+
+	$query = mysqli_query($conn, "UPDATE project_plans SET n_version_mayor = '$new_num_ver_may', n_version_menor = '$new_num_ver_men', estado_plan = '$new_estado_plan_proy', fecha_envio_revision_plan = '$valFecha_valid_plan_proy' WHERE project_plans.id_project_plans = '$id_project_plans_solic_valid' ");
+
+	if ($query) {
+
+		if ($val_Type_User == 1) {
+			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
+		}
+		if ($val_Type_User == 2) {
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		}
+		if ($val_Type_User == 3) {
+			header("location: ../pages/project_tables_trab.php?alert=1");
+		}
+	}
+}
+
+
 ?>

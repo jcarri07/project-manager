@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 06-12-2026 a las 00:22:49
+-- Tiempo de generación: 07-12-2026 a las 17:05:00
 -- Versión del servidor: 9.7.1
 -- Versión de PHP: 8.5.12
 
@@ -112,8 +112,7 @@ INSERT INTO `projects_risk` (`id_projects_risk`, `id_proyecto`, `id_risk`, `esta
 (4, 4, 16, 'Abierto', 'Sin asignar'),
 (5, 1, 1, 'Abierto', 'Sin asignar'),
 (6, 1, 2, 'Abierto', 'Sin asignar'),
-(7, 4, 3, 'Identificados', 'Miguel Bencomo'),
-(8, 4, 11, 'Identificados', 'Miguel Bencomo');
+(7, 4, 3, 'Identificados', 'Miguel Bencomo');
 
 -- --------------------------------------------------------
 
@@ -134,13 +133,6 @@ CREATE TABLE `project_activities` (
   `fecha_creacion_actividad` datetime DEFAULT NULL,
   `fecha_modificacion_actividad` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Volcado de datos para la tabla `project_activities`
---
-
-INSERT INTO `project_activities` (`id_project_activities`, `id_project_plans`, `nombre_actividad`, `descripcion_actividad`, `fecha_inicio_plan_actividad`, `fecha_fin_plan_actividad`, `duracion_actividad`, `estado_actividad`, `observaciones_actividad`, `fecha_creacion_actividad`, `fecha_modificacion_actividad`) VALUES
-(1, 1, 'Programación', 'Nuevo sistema', '2026-12-08', '2026-12-27', '19 días', 'Pendiente', 'Llevara tiempo', '2026-12-04 09:20:00', '0000-00-00 00:00:00');
 
 -- --------------------------------------------------------
 
@@ -201,15 +193,11 @@ CREATE TABLE `project_plans` (
   `dependencias_externas` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `fecha_inicio_plan` datetime DEFAULT NULL,
   `fecha_fin_plan` datetime DEFAULT NULL,
-  `frecuencia_seguimiento` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
-  `indicadores_seguimiento` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `id_responsable_reporte` int DEFAULT NULL,
   `recomendacion_manager` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `id_project_manager` int DEFAULT NULL,
   `fecha_creacion_plan` datetime DEFAULT NULL,
-  `fecha_modificacion_plan` datetime DEFAULT NULL,
   `fecha_envio_revision_plan` datetime DEFAULT NULL,
-  `fecha_validacion_plan` datetime DEFAULT NULL,
   `fecha_autorizacion_plan` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -217,8 +205,8 @@ CREATE TABLE `project_plans` (
 -- Volcado de datos para la tabla `project_plans`
 --
 
-INSERT INTO `project_plans` (`id_project_plans`, `id_proyecto`, `n_version_mayor`, `n_version_menor`, `estado_plan`, `resumen_ejecutivo`, `alcance_incluido`, `alcance_excluido`, `supuestos`, `restricciones`, `dependencias_externas`, `fecha_inicio_plan`, `fecha_fin_plan`, `frecuencia_seguimiento`, `indicadores_seguimiento`, `id_responsable_reporte`, `recomendacion_manager`, `id_project_manager`, `fecha_creacion_plan`, `fecha_modificacion_plan`, `fecha_envio_revision_plan`, `fecha_validacion_plan`, `fecha_autorizacion_plan`) VALUES
-(1, 4, '1', '0', 'Propuesto', 'svssdd', 'hola', 'En 3 semanas', 'sdds', 'ffff', 'ssss', '2026-11-18 00:00:00', '2026-12-01 00:00:00', NULL, NULL, NULL, NULL, 2, '2026-11-14 18:47:00', '2026-12-05 19:06:00', NULL, NULL, NULL);
+INSERT INTO `project_plans` (`id_project_plans`, `id_proyecto`, `n_version_mayor`, `n_version_menor`, `estado_plan`, `resumen_ejecutivo`, `alcance_incluido`, `alcance_excluido`, `supuestos`, `restricciones`, `dependencias_externas`, `fecha_inicio_plan`, `fecha_fin_plan`, `id_responsable_reporte`, `recomendacion_manager`, `id_project_manager`, `fecha_creacion_plan`, `fecha_envio_revision_plan`, `fecha_autorizacion_plan`) VALUES
+(1, 4, '1', '1', 'Evaluacion', 'svssdd', 'hola', 'En 3 semanas', 'sdds', 'ffff', 'ssss', '2026-11-18 00:00:00', '2026-12-01 00:00:00', NULL, NULL, 2, '2026-11-14 18:47:00', '2026-12-07 00:00:00', NULL);
 
 -- --------------------------------------------------------
 
@@ -235,13 +223,6 @@ CREATE TABLE `project_plans_assumptions` (
   `impacto_supuestos` varchar(300) NOT NULL,
   `estado_supuestos` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Volcado de datos para la tabla `project_plans_assumptions`
---
-
-INSERT INTO `project_plans_assumptions` (`id_project_plans_assumptions`, `id_proyecto`, `id_project_plan`, `nombre_supuesto`, `descripcion_supuesto`, `impacto_supuestos`, `estado_supuestos`) VALUES
-(1, 4, 1, 'Hay sobre recursos', 'Hay exceso de materiales', 'Disponibilidad de equipo 2', 'Vigente');
 
 -- --------------------------------------------------------
 
@@ -263,8 +244,7 @@ CREATE TABLE `project_plans_calendar` (
 --
 
 INSERT INTO `project_plans_calendar` (`id_project_plans_calendar`, `id_project_plans`, `periodo_calendar`, `fecha_corte`, `fecha_entrega`, `estado_calender`) VALUES
-(1, 1, '2-2026', '2026-11-12', '2026-11-26', 'Cancelado'),
-(2, 1, '1-2027', '2026-11-12', '2026-12-12', 'Programado');
+(1, 1, '2-2026', '2026-11-12', '2026-11-26', 'Cancelado');
 
 -- --------------------------------------------------------
 
@@ -281,13 +261,6 @@ CREATE TABLE `project_plans_milestones` (
   `estado_hito` varchar(100) NOT NULL DEFAULT 'Pendiente'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
---
--- Volcado de datos para la tabla `project_plans_milestones`
---
-
-INSERT INTO `project_plans_milestones` (`id_project_plans_milestones`, `id_project_plans`, `nombre_hitos`, `descripcion_hitos`, `fecha_hito`, `estado_hito`) VALUES
-(1, 1, 'Modal funcional', 'Segundo modal listo', '2026-11-17', 'Inconcluso');
-
 -- --------------------------------------------------------
 
 --
@@ -302,13 +275,6 @@ CREATE TABLE `project_plans_restriction` (
   `descripcion_restriccion` varchar(300) NOT NULL,
   `impacto_restriccion` varchar(300) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Volcado de datos para la tabla `project_plans_restriction`
---
-
-INSERT INTO `project_plans_restriction` (`id_project_plans_restriction`, `id_proyecto`, `id_project_plan`, `nombre_restriccion`, `descripcion_restriccion`, `impacto_restriccion`) VALUES
-(1, 4, 1, 'Sin almacén interno', 'Falta una recamara', 'Aumenta la inseguridad');
 
 -- --------------------------------------------------------
 
@@ -327,13 +293,6 @@ CREATE TABLE `project_plans_tracing` (
   `responsable_tracing` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
---
--- Volcado de datos para la tabla `project_plans_tracing`
---
-
-INSERT INTO `project_plans_tracing` (`id_project_plans_tracing`, `id_project_plans`, `indicador_tracing`, `descripcion_tracing`, `tipo_tracing`, `meta_tracing`, `periodicidad_tracing`, `responsable_tracing`) VALUES
-(1, 1, 'Materia prima', 'herramienta', 'Gastronomia', '100%', '2 mesas', 3);
-
 -- --------------------------------------------------------
 
 --
@@ -349,13 +308,6 @@ CREATE TABLE `project_plan_budgets` (
   `porcentaje_presupuesto` varchar(100) NOT NULL,
   `valor_total_presupuesto` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Volcado de datos para la tabla `project_plan_budgets`
---
-
-INSERT INTO `project_plan_budgets` (`id_project_plan_budgets`, `id_project_plans`, `categoria_presupuesto`, `descripcion_presupuesto`, `monto_presupuesto`, `porcentaje_presupuesto`, `valor_total_presupuesto`) VALUES
-(1, 1, 'Recurso humano', 'Personal util', '1343.36', '5.99', '22442');
 
 -- --------------------------------------------------------
 
@@ -375,13 +327,6 @@ CREATE TABLE `project_plan_deliverables` (
   `fecha_creacion_entregable` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
---
--- Volcado de datos para la tabla `project_plan_deliverables`
---
-
-INSERT INTO `project_plan_deliverables` (`id_project_deliverables`, `id_project_plans`, `nombre_entregable`, `descripcion_entregable`, `criterio_aceptacion_entregable`, `id_user_responsable`, `fecha_objetivo_entregable`, `estado_entregable`, `fecha_creacion_entregable`) VALUES
-(1, 1, 'Gato', 'Herramienta de taller', 'Es importante', 2, '2026-11-19', 'Pendiente', '2026-11-23');
-
 -- --------------------------------------------------------
 
 --
@@ -398,13 +343,6 @@ CREATE TABLE `project_plan_resources` (
   `id_responsable_recurso` int DEFAULT NULL,
   `disponibilidad_recurso` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Volcado de datos para la tabla `project_plan_resources`
---
-
-INSERT INTO `project_plan_resources` (`id_project_resources`, `id_project_plans`, `tipo_recurso`, `descripcion_recurso`, `cantidad_recurso`, `periodo_recurso`, `id_responsable_recurso`, `disponibilidad_recurso`) VALUES
-(1, 1, 'Humano', 'Personal', '2 personas', '2 dias', 2, 'Confirmados');
 
 -- --------------------------------------------------------
 
@@ -559,13 +497,6 @@ CREATE TABLE `users_project_activities` (
   `id_project_activities` int NOT NULL,
   `id_project_plans` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
---
--- Volcado de datos para la tabla `users_project_activities`
---
-
-INSERT INTO `users_project_activities` (`id_users_project_activities`, `id_users`, `id_project_activities`, `id_project_plans`) VALUES
-(4, 2, 1, 1);
 
 -- --------------------------------------------------------
 

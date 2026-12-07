@@ -698,6 +698,28 @@
             </div>
           </div>
 
+          <div class="col-md-4 col-sm-6">
+
+            <div class="card border h-100 mb-0">
+
+              <div class="card-body">
+
+                <div class="mb-3">
+                  <i class="fa-solid fa-bell fa-xl text-primary"></i>
+                </div>
+
+                <h6>Solicitar Evaluación</h6>
+
+                <p class="text-sm text-secondary">
+                  Pasar ha revisión el
+                  plan del proyecto.
+                </p>
+                <button type="button" onclick="confirmarValidacion_plan_proyecto()" class="btn btn-outline-primary btn-sm mb-0" title="Solicitar evaluación"> <i class="fa-solid fa-paper-plane me-1" style="color: rgba(0, 153, 255, 0.73);"></i> SOLICITAR </button>
+
+              </div>
+            </div>
+          </div>
+
         </div>
 
       </div>
@@ -765,24 +787,28 @@
 
         <br><br>
 
-        <div class="row g-3">
+        <div class="row g-3 align-items-stretch mb-3">
 
-          <div class="col-md-12 mb-3">
+          <div class="col-12 col-xl-12">
 
-            <div class="col-md-4" style="color:black">
-              <div class="form-check form-switch">
-                <input class="form-check-input" type="checkbox" id="check_form_entregable" checked>
-                <label class="form-check-label" for="check_form_entregable">Registrar Entregable</label>
+            <div class="card h-100 mb-0">
+
+              <div class="card-header pb-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                <div>
+                  <h6 class="mb-1">
+                    Entregables registrados
+                  </h6>
+                </div>
+
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="check_form_entregable" checked>
+                  <label class="form-check-label" for="check_form_entregable">Registrar Entregable</label>
+                </div>
+
               </div>
-            </div>
 
-            <div class="row g-3">
-              <div class="col-md-12" style="color:black">
-
-                <label class="form-label">Entregables registrados:</label>
-                <br>
-                <br>
-
+              <div class="card-body pt-2">
                 <div class="table-responsive">
                   <table id="tabla_data_entregables_plan" class="table table-hover table-striped align-middle">
 
@@ -820,9 +846,11 @@
 
                   </table>
                 </div>
-
               </div>
+
             </div>
+
+
 
             <div>
 
@@ -1027,47 +1055,58 @@
 
       <div class="modal-body">
 
-        <div class="row g-3">
-          <div class="col-md-12" style="color:black">
+        <div class="row g-3 align-items-stretch mb-3">
+          <div class="col-12 col-xl-12" style="color:black">
 
-            <label class="form-label">Tareas registrados:</label>
-            <br>
-            <div class="col-md-4" style="color:black">
-              <div class="form-check form-switch">
-                <input class="form-check-input" type="checkbox" id="check_form_actividades_tareas" checked>
-                <label class="form-check-label" for="check_form_actividades_tareas">Registrar nueva tarea</label>
+            <div class="card h-100 mb-0">
+
+              <div class="card-header pb-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                <div>
+                  <h6 class="mb-1">
+                    Tareas registrados
+                  </h6>
+                </div>
+
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="check_form_actividades_tareas" checked>
+                  <label class="form-check-label" for="check_form_actividades_tareas">Registrar nueva tarea</label>
+                </div>
               </div>
-            </div>
-            <br>
 
-            <div class="table-responsive">
-              <table id="tabla_data_actividades_tareas_plan" class="table table-hover table-striped align-middle">
+              <div class="card-body pt-2">
+                <div class="table-responsive">
+                  <table id="tabla_data_actividades_tareas_plan" class="table table-hover table-striped align-middle">
 
-                <thead class="table-light">
-                  <tr>
-                    <th class="text-center">ID</th>
-                    <th class="text-center">Actividad</th>
-                    <th class="text-center">Descripción</th>
-                    <th class="text-center">Fecha Inicio</th>
-                    <th class="text-center">Fecha Fin</th>
-                    <th class="text-center">Estado</th>
-                    <th class="text-center">Acciones</th>
-                  </tr>
-                </thead>
+                    <thead class="table-light">
+                      <tr>
+                        <th class="text-center">ID</th>
+                        <th class="text-center">Actividad</th>
+                        <th class="text-center">Descripción</th>
+                        <th class="text-center">Fecha Inicio</th>
+                        <th class="text-center">Fecha Fin</th>
+                        <th class="text-center">Estado</th>
+                        <th class="text-center">Acciones</th>
+                      </tr>
+                    </thead>
 
-                <tbody id="tbody_actividades_tareas_plan">
-                  <tr>
-                    <td colspan="7" class="text-center text-secondary">
-                      Seleccione una planificación para consultar sus actividades.
-                    </td>
-                  </tr>
-                </tbody>
+                    <tbody id="tbody_actividades_tareas_plan">
+                      <tr>
+                        <td colspan="7" class="text-center text-secondary">
+                          Seleccione una planificación para consultar sus actividades.
+                        </td>
+                      </tr>
+                    </tbody>
 
-              </table>
+                  </table>
+                </div>
+              </div>
             </div>
 
           </div>
         </div>
+
+        <br>
 
         <div class="row g-3" id="ver_form_act_tar_container">
 
@@ -1150,42 +1189,52 @@
 
         <br><br>
 
-        <div class="row g-3">
+        <div class="row g-3 align-items-stretch mb-3">
           <div class="col-md-12" style="color:black">
 
-            <label class="form-label">Hitos Planificados:</label>
-            <br>
-            <div class="col-md-4" style="color:black">
-              <div class="form-check form-switch">
-                <input class="form-check-input" type="checkbox" id="check_form_hitos_tareas" checked>
-                <label class="form-check-label" for="check_form_hitos_tareas">Registrar nuevo hito</label>
+            <div class="card h-100 mb-0">
+
+              <div class="card-header pb-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                <div>
+                  <h6 class="mb-1">
+                    Hitos Planificados
+                  </h6>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="check_form_hitos_tareas" checked>
+                  <label class="form-check-label" for="check_form_hitos_tareas">Registrar nuevo hito</label>
+                </div>
+
               </div>
-            </div>
-            <br>
 
-            <div class="table-responsive">
-              <table id="tabla_data_hitos_plan" class="table table-hover table-striped align-middle">
+              <div class="card-body pt-2">
+                <div class="table-responsive">
+                  <table id="tabla_data_hitos_plan" class="table table-hover table-striped align-middle">
 
-                <thead class="table-light">
-                  <tr>
-                    <th class="text-center">ID</th>
-                    <th class="text-center">Hitos</th>
-                    <th class="text-center">Descripción</th>
-                    <th class="text-center">Fecha del hito</th>
-                    <th class="text-center">Estado</th>
-                    <th class="text-center">Acciones</th>
-                  </tr>
-                </thead>
+                    <thead class="table-light">
+                      <tr>
+                        <th class="text-center">ID</th>
+                        <th class="text-center">Hitos</th>
+                        <th class="text-center">Descripción</th>
+                        <th class="text-center">Fecha del hito</th>
+                        <th class="text-center">Estado</th>
+                        <th class="text-center">Acciones</th>
+                      </tr>
+                    </thead>
 
-                <tbody id="tbody_hitos_ocurr_plan">
-                  <tr>
-                    <td colspan="6" class="text-center text-secondary">
-                      Seleccione una planificación para consultar sus hitos.
-                    </td>
-                  </tr>
-                </tbody>
+                    <tbody id="tbody_hitos_ocurr_plan">
+                      <tr>
+                        <td colspan="6" class="text-center text-secondary">
+                          Seleccione una planificación para consultar sus hitos.
+                        </td>
+                      </tr>
+                    </tbody>
 
-              </table>
+                  </table>
+                </div>
+              </div>
+
             </div>
 
           </div>
@@ -2241,7 +2290,7 @@
 
         </div>
 
-        <br>
+        <br><br>
 
         <div class="row g-3" id="ver_form_nuevos_supuestos_container">
 
@@ -5917,6 +5966,61 @@
     });
 
   });
+</script>
+
+<script>
+  function confirmarValidacion_plan_proyecto() {
+
+    const idPlan = document.getElementById('id_project_plans_menu').value;
+    const idProyecto = document.getElementById('id_proyecto_menu').value;
+
+    if (!idPlan || Number(idPlan) <= 0) {
+      Swal.fire({
+        title: 'Error',
+        text: 'No se pudo identificar el plan de planificación.',
+        icon: 'error'
+      });
+      return;
+    }
+
+    Swal.fire({
+      title: "¿Solicitar evaluación?",
+      text: "El plan del proyecto será enviado para su revisión.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Sí, solicitar evaluación",
+      cancelButtonText: "Cancelar"
+
+    }).then((result) => {
+
+      if (result.isConfirmed) {
+
+        const formulario = document.createElement("form");
+
+        formulario.method = "POST";
+        formulario.action = "./proses_plan_project.php?act=solic_valid_plan_proyecto";
+
+        const campoPlan = document.createElement("input");
+        campoPlan.type = "hidden";
+        campoPlan.name = "id_project_plans";
+        campoPlan.value = idPlan;
+
+        const campoProyecto = document.createElement("input");
+        campoProyecto.type = "hidden";
+        campoProyecto.name = "id_proyecto";
+        campoProyecto.value = idProyecto;
+
+        formulario.appendChild(campoPlan);
+        formulario.appendChild(campoProyecto);
+
+        document.body.appendChild(formulario);
+
+        formulario.submit();
+      }
+    });
+  }
 </script>
 
 <script>
