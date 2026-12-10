@@ -26,7 +26,7 @@ if (!$idPlan || $idPlan <= 0) {
     exit;
 }
 
-$sql = "SELECT id_project_deliverables, nombre_entregable, descripcion_entregable, criterio_aceptacion_entregable, estado_entregable,fecha_objetivo_entregable, id_user_responsable, CONCAT(users.nombre_user,' ',users.apellido_user) AS nombre_resp_entre FROM project_plan_deliverables, users WHERE project_plan_deliverables.id_user_responsable = users.id_usuario AND id_project_plans = ? ";
+$sql = "SELECT id_project_deliverables, nombre_entregable, descripcion_entregable, criterio_aceptacion_entregable, estado_entregable,fecha_objetivo_entregable, id_user_responsable, CONCAT(users.nombre_user,' ',users.apellido_user) AS nombre_resp_entre, fecha_creacion_entregable FROM project_plan_deliverables, users WHERE project_plan_deliverables.id_user_responsable = users.id_usuario AND id_project_plans = ? ";
 
 
 $stmt = mysqli_prepare($conn, $sql);

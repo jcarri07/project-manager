@@ -410,24 +410,6 @@ $versionInicial = '1.0';
                                 <input type="hidden" class="form-control border px-3" id="id_pm_plan" name="id_pm_plan" value="<?php echo $idManager; ?>" readonly>
                             </div>
 
-                            <div class="col-md-12">
-                                <label class="form-label">Supuestos</label>
-                                <textarea class="form-control border px-3" name="supuestos_plan_proj" id="supuestos_plan_proj" rows="3" maxlength="300" placeholder="Condiciones que se consideran ciertas para planificar el proyecto"></textarea>
-                                <div id="contador_supuestos_plan_proj">300</div>
-                            </div>
-
-                            <div class="col-md-12">
-                                <label class="form-label">Restricciones</label>
-                                <textarea class="form-control border px-3" name="restricc_plan_proj" id="restricc_plan_proj" rows="3" maxlength="300" placeholder="Limitaciones de tiempo, presupuesto, personal o tecnología"></textarea>
-                                <div id="contador_restricc_plan_proj">300</div>
-                            </div>
-
-                            <div class="col-md-12">
-                                <label class="form-label">Dependencias externas</label>
-                                <textarea class="form-control border px-3" name="depend_externas_plan_proj" id="depend_externas_plan_proj" rows="3" maxlength="300" placeholder="Proveedores, autorizaciones u otros factores externos necesarios"></textarea>
-                                <div id="contador_depend_externas_plan_proj">300</div>
-                            </div>
-
                             <div class="col-md-4">
                                 <label class="form-label">Fecha de Registro:</label><br>
                                 <input type="datetime-local" class="form-control border px-3" id="fecha_reg_min_plan_proy" name="fecha_reg_min_plan_proy" readonly>

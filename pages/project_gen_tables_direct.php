@@ -716,16 +716,8 @@
               "data": null,
               "render": function(data, type, row) {
                 return `
-              <div class="btn-group" role="group" aria-label="Basic example">
-                <button 
-                    type="button"
-                    onclick="abrirModalEvaluacion(${row.id_proyecto})"
-                    class="btn-editar"
-                    title="Realizar aprobación">
-
-                    <i class="fa-solid fa-check-double fa-beat" style="color: rgb(34, 255, 0, 1);"></i>
-
-                </button>
+            <div class="btn-group" role="group">
+                <button type="button" onclick="abrirModal_ver_plan_proy_multiple(${row.id_project_plans},${row.id_proyecto})" class="btn-editar" title="Editar Datos"><i class="fa-solid fa-check-double fa-beat" style="color: rgb(34, 255, 0, 1);"></i></button>
             </div>
         `;
               }
@@ -735,9 +727,9 @@
       });
     </script>
 
-        <script>
-            const mapaPM = <?php echo json_encode($mapa_pm, JSON_UNESCAPED_UNICODE); ?>;
-        </script>
+    <script>
+      const mapaPM = <?php echo json_encode($mapa_pm, JSON_UNESCAPED_UNICODE); ?>;
+    </script>
 
     <?php include_once __DIR__ . '/complement_modal_dir_gen.php'; ?>
 

@@ -5,15 +5,16 @@
         <div class="modal-content w3-animate-opacity">
           <div class="w3-container w3-teal">
             <br>
-            <p class="modal-title" style="color: black;">Nuevo Proyecto Pendiente de Evaluación</p>
-            <br>
-            <div class="w3-center">
-              <span
-                class="closeAndRedirect w3-button w3-xlarge w3-hover-red w3-display-topright"
-                title="Cerrar modal">
-                &times;
-              </span>
+
+            <div class="w3-container w3-teal modal-header">
+
+              <div>
+                <p class="modal-title" style="color: black;">Nuevo Proyecto Pendiente de Evaluación</p>
+              </div>
+              <button type="button" class="btn-close w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+
             </div>
+
           </div>
 
           <div class="w3-container modal-body" id="modalBody">
@@ -580,7 +581,340 @@
     </div>
 
 
-    
+    <!-- ------------------Codigo del modal menu para visualizar el plan de proyecto ------------------ -->
+
+    <div class="modal fade" id="modal_validar_plan_proy_menu_multiple" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="titulo_menu_multiple" aria-hidden="true">
+
+      <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+          <div class="w3-container w3-teal modal-header">
+
+            <div>
+              <h5 class="modal-title" id="titulo_menu_multiple">
+                Visualizar la planificación
+              </h5>
+
+              <p class="modal-title">
+                Seleccione el componente que desea ver.
+              </p>
+
+              <small class="modal-title">
+                Identificador del plan:
+                <strong id="numero_plan_seleccionado"></strong>
+              </small>
+            </div>
+
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+
+          </div>
+
+          <div class="modal-body">
+
+            <input type="hidden" id="id_project_plans_menu" name="id_project_plans_menu">
+            <input type="hidden" id="id_proyecto_menu" name="id_proyecto_menu">
+
+            <div class="row g-3">
+
+              <div class="col-md-4 col-sm-6">
+
+                <div class="card border h-100 mb-0">
+
+                  <div class="card-body">
+
+                    <div class="mb-3">
+                      <i class="fa-solid fa-bullseye fa-xl text-primary"></i>
+                    </div>
+
+                    <h6>Alcance y entregables</h6>
+
+                    <p class="text-sm text-secondary"> Definición del alcance, entregables y criterios de aceptación. </p>
+
+                    <button type="button" class="btn btn-outline-primary btn-sm mb-0" onclick="abrirModal_componente('modalVerAlcancePlanProyecto')">
+                      <i class="fa-solid fa-eye me-1"></i>
+                      Visualizar
+                    </button>
+
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4 col-sm-6">
+
+                <div class="card border h-100 mb-0">
+
+                  <div class="card-body">
+
+                    <div class="mb-3">
+                      <i class="fa-solid fa-list-check fa-xl text-primary"></i>
+                    </div>
+
+                    <h6>Actividades y cronograma</h6>
+
+                    <p class="text-sm text-secondary"> Actividades, responsables, fechas, hitos y dependencias.</p>
+
+                    <button type="button" class="btn btn-outline-primary btn-sm mb-0" onclick="abrirModal_componente('modalVerActividadesPlanProyecto')">
+                      <i class="fa-solid fa-eye me-1"></i>
+                      Visualizar
+                    </button>
+
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4 col-sm-6">
+
+                <div class="card border h-100 mb-0">
+
+                  <div class="card-body">
+
+                    <div class="mb-3">
+                      <i class="fa-solid fa-money-bill-wave fa-xl text-primary"></i>
+                    </div>
+
+                    <h6>Recursos y presupuesto</h6>
+
+                    <p class="text-sm text-secondary"> Recursos humanos, materiales, tecnológicos y Presupuesto. </p>
+
+                    <button type="button" class="btn btn-outline-primary btn-sm mb-0" onclick="abrirModal_componente('modalVerRecursosPresupuestoPlanProyecto')">
+                      <i class="fa-solid fa-eye me-1"></i>
+                      Visualizar
+                    </button>
+
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-sm-6">
+
+                <div class="card border h-100 mb-0">
+
+                  <div class="card-body">
+
+                    <div class="mb-3">
+                      <i class="fa-solid fa-triangle-exclamation fa-xl text-primary"></i>
+                    </div>
+
+                    <h6>Riesgos y supuestos</h6>
+
+                    <p class="text-sm text-secondary">
+                      Riesgos identificados, probabilidad,
+                      impacto y respuestas previstas.
+                    </p>
+
+                    <button type="button"
+                      class="btn btn-outline-primary btn-sm mb-0"
+                      onclick="abrirModal_componente('modalVerRiesgosPlanProyecto')">
+                      <i class="fa-solid fa-eye me-1"></i>
+                      Visualizar
+                    </button>
+
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-sm-6">
+
+                <div class="card border h-100 mb-0">
+
+                  <div class="card-body">
+
+                    <div class="mb-3">
+                      <i class="fa-solid fa-chart-line fa-xl text-primary"></i>
+                    </div>
+
+                    <h6>Seguimiento y comunicación</h6>
+
+                    <p class="text-sm text-secondary">
+                      Indicadores, frecuencia de reportes
+                      y responsables.
+                    </p>
+
+                    <button type="button" class="btn btn-outline-primary btn-sm mb-0" onclick="abrirModal_componente('modalVerSeguimientoPlanProyecto')"> <i class="fa-solid fa-eye me-1"></i> Visualizar </button>
+
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!--  MODAL: ALCANCE Y ENTREGABLES -->
+
+    <div class="modal fade" id="modalVerAlcancePlanProyecto" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="titulo_modal_alcance" aria-hidden="true">
+
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+        <div class="modal-content">
+
+          <div class="w3-container w3-teal modal-header">
+
+            <div>
+              <h5 class="modal-title" id="titulo_modal_alcance">
+                <i class="fa-solid fa-bullseye text-primary me-2"></i>
+                Alcance y entregables
+              </h5>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+
+          </div>
+
+          <div class="modal-body">
+
+            <form id="formAlcancePlan">
+
+              <div class="row g-3">
+
+                <div class="col-md-4" style="color:black">
+                  <label for="Comando" class="form-label">Nombre del Proyecto: </label>
+                  <input type="text" class="form-control" id="project_nombre" name="project_nombre" disabled>
+                </div>
+
+                <div class="col-md-4" style="color:black">
+                  <label for="Comando" class="form-label">Versión: </label>
+                  <input type="text" class="form-control" id="proy_plan_version_num_may_men" name="proy_plan_version_num_may_men" disabled>
+                </div>
+
+                <div class="col-md-4" style="color:black">
+                  <label for="Cond" class="form-label">PM: </label>
+                  <select class="form-select" id="proy_plan_id_project_manager" name="proy_plan_id_project_manager" disabled>
+                    <?php
+                    $query_data = mysqli_query($conn, "SELECT * FROM users");
+                    while ($miembro = mysqli_fetch_assoc($query_data)) {
+                      $id = $miembro['id_usuario'];
+                      $nombre = ($miembro['nombre_user']);
+                      $apell = ($miembro['apellido_user']);
+                      echo "<option value=\"$id\">$nombre $apell</option>";
+                    }
+                    ?>
+                  </select>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="alcance_incluido" class="form-label">Resumen Ejectivo: </label>
+                  <textarea class="form-control" id="proy_plan_resumen_ejecutivo" name="proy_plan_resumen_ejecutivo" rows="3" disabled></textarea>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="alcance_incluido" class="form-label">Alcance incluido: </label>
+                  <textarea class="form-control" id="proy_plan_alcance_incluido" name="proy_plan_alcance_incluido" rows="3" disabled></textarea>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="alcance_excluido" class="form-label"> Alcance excluido: </label>
+                  <textarea class="form-control" id="proy_plan_alcance_excluido" name="proy_plan_alcance_excluido" rows="3" disabled></textarea>
+                </div>
+
+                <div class="col-md-4" style="color:black">
+                  <label for="Comando" class="form-label">Fecha inicio: </label>
+                  <input type="text" class="form-control" id="proy_plan_fecha_inicio_plan" name="proy_plan_fecha_inicio_plan" disabled>
+                </div>
+
+                <div class="col-md-4" style="color:black">
+                  <label for="Comando" class="form-label">Fecha de termino: </label>
+                  <input type="text" class="form-control" id="proy_plan_fecha_fin_plan" name="proy_plan_fecha_fin_plan" disabled>
+                </div>
+
+              </div>
+
+            </form>
+
+            <br><br>
+
+            <div class="row g-3 align-items-stretch mb-3">
+
+              <div class="col-12 col-xl-12">
+
+                <div class="card h-100 mb-0">
+
+                  <div class="card-header pb-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                    <div>
+                      <h6 class="mb-1">
+                        Entregables registrados
+                      </h6>
+                    </div>
+
+                  </div>
+
+                  <div class="card-body pt-2">
+                    <div class="table-responsive">
+                      <table id="tabla_data_entregables_plan" class="table table-hover table-striped align-middle">
+
+                        <thead class="table-light">
+                          <tr>
+                            <th class="text-center">ID</th>
+                            <th class="text-center">Entregable</th>
+                            <th class="text-center">Descripción</th>
+                            <th class="text-center">Crit. Aceptacion</th>
+                            <th class="text-center">Fecha Estimada</th>
+                            <th class="text-center">Estado</th>
+                            <th class="text-center">Responsable</th>
+                            <th class="text-center">Fecha de Registro</th>
+                          </tr>
+                        </thead>
+
+                        <tbody id="tbody_entregables_plan">
+                          <tr>
+                            <td colspan="8" class="text-center text-secondary">
+                              Seleccione una planificación para consultar sus entregables.
+                            </td>
+                          </tr>
+                        </tbody>
+
+                        <tfoot>
+                          <tr class="table-primary fw-bold">
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                            <td class="text-center"></td>
+                          </tr>
+                        </tfoot>
+
+                      </table>
+                    </div>
+                  </div>
+
+                </div>
+
+
+
+                <div>
+
+                </div>
+
+
+
+              </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+              <br><br><br>
+
+            </div>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </div>
+
     <script>
       function abrirModalSelectEval(id) {
 
@@ -831,6 +1165,381 @@
     </script>
 
     <script>
+      function cargarEntregablesPlan(idPlan) {
+        const tabla = $('#tabla_data_entregables_plan');
+        const tbody = document.getElementById('tbody_entregables_plan');
+
+        if ($.fn.DataTable.isDataTable('#tabla_data_entregables_plan')) {
+          tabla.DataTable().destroy();
+        }
+
+        tbody.innerHTML = `
+        <tr>
+          <td colspan="8" class="text-center text-secondary">
+            Cargando entregables...
+          </td>
+        </tr>
+      `;
+
+        $.ajax({
+          url: './consultas/consul_obtener_entregables_plan.php',
+          type: 'GET',
+          data: {
+            id_project_plans: idPlan
+          },
+          dataType: 'json',
+          success: function(respuesta) {
+            console.log('Entregables recibidos:', respuesta);
+            tbody.innerHTML = '';
+
+            if (!respuesta.success) {
+              tbody.innerHTML = `
+              <tr>
+                <td colspan="8" class="text-center text-danger">
+                  ${respuesta.message}
+                </td>
+              </tr>
+            `;
+              return;
+            }
+
+            const entregables = respuesta.data || [];
+
+            if (entregables.length === 0) {
+              tbody.innerHTML = `
+              <tr>
+                <td colspan="8" class="text-center text-secondary">
+                  No hay entregables registrados.
+                </td>
+              </tr>
+            `;
+              return;
+            }
+
+            entregables.forEach(function(entregable) {
+              const fila = document.createElement('tr');
+
+              const valores = [
+                entregable.id_project_deliverables,
+                entregable.nombre_entregable,
+                entregable.descripcion_entregable,
+                entregable.criterio_aceptacion_entregable,
+                entregable.fecha_objetivo_entregable,
+                entregable.estado_entregable,
+                entregable.nombre_resp_entre,
+                entregable.fecha_creacion_entregable
+              ];
+
+              valores.forEach(function(valor) {
+                const celda = document.createElement('td');
+                celda.className = 'text-center';
+                celda.textContent = valor ?? '';
+                fila.appendChild(celda);
+              });
+              tbody.appendChild(fila);
+            });
+
+            tabla.DataTable({
+              autoWidth: false,
+              pageLength: 5,
+              lengthMenu: [
+                [5, 10, 25],
+                [5, 10, 25]
+              ],
+              language: {
+                url: '../assets/js/DataEsp.json'
+              },
+            });
+
+            setTimeout(function() {
+              if ($.fn.DataTable.isDataTable('#tabla_data_entregables_plan')) {
+                tabla.DataTable().columns.adjust();
+              }
+            }, 100);
+          },
+          error: function(xhr, estado, error) {
+            console.error('Error al consultar los entregables:');
+            console.error('Estado:', estado);
+            console.error('Error:', error);
+            console.error('Respuesta PHP:', xhr.responseText);
+
+            tbody.innerHTML = `
+            <tr>
+              <td colspan="8" class="text-center text-danger">
+                Error al obtener los entregables.
+              </td>
+            </tr>
+          `;
+          }
+        });
+      }
+    </script>
+
+    <script>
+      function cargarVerAlcancePlan(id) {
+
+        console.log("ID de planificación seleccionado:", id);
+
+        const idPlan = Number(id);
+
+        console.log('ID recibido en cargarVerAlcancePlan:', id);
+        console.log('ID convertido:', idPlan);
+        if (!Number.isInteger(idPlan) || idPlan <= 0) {
+          console.error('ID de planificación inválido:', id);
+          alert('No se recibió un identificador válido de planificación.');
+          return;
+        }
+
+        //$('#id_project_plans_alcance').val(id);
+
+        // Limpiar campos antes de consultar.
+        //$('#proy_plan_alcance_incluido').val('');
+        //$('#proy_plan_alcance_excluido').val('');
+
+        $.ajax({
+
+          url: './consultas/consul_obtener_alcance_y_plan_proy.php',
+          type: 'GET',
+          data: {
+            id: idPlan
+          },
+          dataType: 'json',
+
+          success: function(respuesta) {
+
+            console.log("Respuesta del servidor:", respuesta);
+
+            if (!respuesta.success) {
+
+              alert(respuesta.message);
+              return;
+            }
+            const plan = respuesta.data;
+
+            $('#project_nombre').val(plan.nombre);
+            $('#proy_plan_version_num_may_men').val(`${plan.n_version_mayor}.${plan.n_version_menor}`);
+            $('#proy_plan_resumen_ejecutivo').val(plan.resumen_ejecutivo);
+            $('#proy_plan_alcance_incluido').val(plan.alcance_incluido);
+            $('#proy_plan_alcance_excluido').val(plan.alcance_excluido);
+            $('#proy_plan_fecha_inicio_plan').val(plan.fecha_inicio_plan);
+            $('#proy_plan_fecha_fin_plan').val(plan.fecha_fin_plan);
+            $('#proy_plan_id_project_manager ').val(plan.id_project_manager);
+
+          },
+
+          error: function(xhr, estado, error) {
+
+            console.error("Error AJAX:");
+            console.error("Estado:", estado);
+            console.error("Error:", error);
+            console.error("Respuesta PHP:", xhr.responseText);
+
+            alert('Error al obtener los datos del alcance.');
+
+          }
+
+        });
+
+      }
+    </script>
+
+    <script>
+      let idProjectPlansSeleccionado = 0;
+      let idProyectoSeleccionado = 0;
+
+      const modalMenuMultipleElemento = document.getElementById('modal_validar_plan_proy_menu_multiple');
+
+      const modalMenuMultiple = bootstrap.Modal.getOrCreateInstance(
+        modalMenuMultipleElemento
+      );
+
+      const submodalesPlanMenu = {};
+
+      const idsSubmodalesPlan = [
+        'modalVerAlcancePlanProyecto',
+        'modalVerActividadesPlanProyecto',
+        'modalVerRecursosPresupuestoPlanProyecto',
+        'modalVerRiesgosPlanProyecto',
+        'modalVerSeguimientoPlanProyecto'
+      ];
+
+
+      idsSubmodalesPlan.forEach(function(idModal) {
+
+        const elemento = document.getElementById(idModal);
+        if (!elemento) {
+
+          console.warn('Submodal pendiente de crear:', idModal);
+
+          return;
+        }
+
+        submodalesPlanMenu[idModal] = {
+
+          elemento: elemento,
+
+          instancia: bootstrap.Modal.getOrCreateInstance(elemento)
+
+        };
+
+        elemento.addEventListener('hidden.bs.modal', function() {
+
+          if (idProjectPlansSeleccionado > 0) {
+
+            modalMenuMultiple.show();
+
+          }
+
+        });
+
+      });
+
+      function abrirModal_ver_plan_proy_multiple(idPlan, idProyecto) {
+
+        idPlan = parseInt(idPlan, 10);
+        idProyecto = parseInt(idProyecto, 10);
+
+        if (!Number.isInteger(idPlan) || idPlan <= 0 || !Number.isInteger(idProyecto) || idProyecto <= 0) {
+          console.error('Identificadores inválidos:', {
+            idPlan,
+            idProyecto
+          });
+
+          alert('No se pudo identificar la planificación o el proyecto.');
+          return;
+        }
+
+        console.log('ID de planificación seleccionado:', idPlan);
+        console.log('ID de proyecto seleccionado:', idProyecto);
+
+        idProjectPlansSeleccionado = idPlan;
+        idProyectoSeleccionado = idProyecto;
+        document.getElementById('id_project_plans_menu').value = idPlan;
+        document.getElementById('numero_plan_seleccionado').textContent = idPlan;
+        document.getElementById('id_proyecto_menu').value = idProyecto;
+
+        modalMenuMultiple.show();
+
+      }
+
+      function abrirModal_componente(idModal) {
+
+        const submodal = submodalesPlanMenu[idModal];
+
+        if (!submodal || !submodal.elemento) {
+
+          console.error('El submodal no existe:', idModal);
+          return;
+        }
+
+        const idPlan = parseInt(
+          document.getElementById('id_project_plans_menu').value,
+          10
+        );
+
+        const idProyecto = parseInt(
+          document.getElementById('id_proyecto_menu').value,
+          10
+        );
+
+        if (
+          !Number.isInteger(idPlan) || idPlan <= 0 ||
+          !Number.isInteger(idProyecto) || idProyecto <= 0
+        ) {
+
+          alert('Primero debe seleccionar una planificación y un proyecto.');
+          return;
+        }
+
+        console.log('ID de planificación:', idPlan);
+        console.log('ID de proyecto:', idProyecto);
+
+
+        submodal.elemento.dataset.idProjectPlans = idPlan;
+        submodal.elemento.dataset.idProyecto = idProyecto;
+
+        submodal.elemento.querySelectorAll(
+          'input[name="id_project_plans"]'
+        ).forEach(function(input) {
+
+          input.value = idPlan;
+
+        });
+
+        submodal.elemento.querySelectorAll(
+          'input[name="id_proyecto"]'
+        ).forEach(function(input) {
+
+          input.value = idProyecto;
+
+        });
+
+
+        modalMenuMultipleElemento.addEventListener(
+          'hidden.bs.modal',
+          function() {
+
+            submodal.instancia.show();
+
+            if (idModal === 'modalVerAlcancePlanProyecto') {
+
+              cargarVerAlcancePlan(idPlan);
+              cargarEntregablesPlan(idPlan);
+
+            }
+
+            if (idModal === 'modalVerActividadesPlanProyecto') {
+
+              submodal.elemento.addEventListener('shown.bs.modal', function() {
+                cargaractividadestareasPlan(idPlan, idProyecto);
+                cargarhitosPlan(idPlan);
+              }, {
+                once: true
+              });
+
+            }
+
+            if (idModal === 'modalVerRecursosPresupuestoPlanProyecto') {
+
+              cargarpresupuestosPlan(idPlan, idProyecto);
+              cargarrecursosPlan(idPlan);
+
+              submodal.elemento.addEventListener('shown.bs.modal', function() {
+                cargarGraficaDistribucionPresupuesto(idPlan);
+                cargarGraficaViabilidadRecursos(idPlan)
+              }, {
+                once: true
+              });
+
+            }
+
+            if (idModal === 'modalVerRiesgosPlanProyecto') {
+
+              cargarRiesgosPlan(idPlan, idProyecto);
+              cargarSupuestosPlan(idPlan, idProyecto);
+              cargarRestriccionesPlan(idPlan, idProyecto);
+
+            }
+
+            if (idModal === 'modalVerSeguimientoPlanProyecto') {
+
+              cargarSeguimientoPlan(idPlan, idProyecto);
+              cargarFechaCalendarioPlan(idPlan, idProyecto);
+
+            }
+
+          }, {
+            once: true
+          }
+        );
+
+        modalMenuMultiple.hide();
+
+      }
+    </script>
+
+
+    <script>
       $(document).ready(function() {
 
         $('button[data-bs-toggle="tab"]').on('shown.bs.tab', function(e) {
@@ -925,4 +1634,3 @@
       toggle();
       checkbox1.addEventListener('change', toggle);
     </script>
-

@@ -40,12 +40,12 @@
             <div class="row g-3">
 
               <div class="col-md-4" style="color:black">
-                <label for="Comando" class="form-label">Nombre del Proyecto: </label>
+                <label for="Comando" class="form-label">Nombre del Proyecto: <span class="text-danger">*</span> </label>
                 <input type="text" class="form-control" id="edit_nombre_proy_2" name="edit_nombre_proy_2" disabled>
               </div>
 
               <div class="col-md-4" style="color:black">
-                <label for="Cond" class="form-label">Solicitante: </label>
+                <label for="Cond" class="form-label">Solicitante: <span class="text-danger">*</span> </label>
                 <select class="form-select" id="edit_id_solic_proy_2" name="edit_id_solic_proy_2" disabled>
                   <?php
                   $query_data = mysqli_query($conn, "SELECT * FROM users");
@@ -60,7 +60,7 @@
               </div>
 
               <div class="col-md-4" style="color:black">
-                <label for="Cond" class="form-label">Unidad: </label>
+                <label for="Cond" class="form-label">Unidad: <span class="text-danger">*</span> </label>
                 <select class="form-select" id="edit_unidad_proy_2" name="edit_unidad_proy_2" disabled>
                   <?php
                   $query_data = mysqli_query($conn, "SELECT * FROM unidad");
@@ -80,17 +80,17 @@
             <div class="row g-3">
 
               <div class="col-md-3" style="color:black">
-                <label for="Comando" class="form-label">Tipo: </label>
+                <label for="Comando" class="form-label">Tipo: <span class="text-danger">*</span> </label>
                 <input type="text" class="form-control" id="edit_tipo_proy_2" name="edit_tipo_proy_2" disabled>
               </div>
 
               <div class="col-md-3" style="color:black">
-                <label for="Comando" class="form-label">Prioridad: </label>
+                <label for="Comando" class="form-label">Prioridad: <span class="text-danger">*</span> </label>
                 <input type="text" class="form-control" id="edit_prioridad_proy_2" name="edit_prioridad_proy_2" disabled>
               </div>
 
               <div class="col-md-3" style="color:black">
-                <label for="Comando" class="form-label">Sponsor: </label>
+                <label for="Comando" class="form-label">Sponsor: <span class="text-danger">*</span> </label>
                 <input type="text" class="form-control" id="edit_sponsor_proy_2" name="edit_sponsor_proy_2" disabled>
               </div>
 
@@ -462,7 +462,7 @@
 
           <div class="mb-3">
 
-            <label class="form-label">Nombre del riesgo *</label>
+            <label class="form-label">Nombre del riesgo <span class="text-danger">*</span></label>
 
             <input type="text" class="form-control" id="new_riesgo" name="new_riesgo" required>
 
@@ -472,7 +472,7 @@
 
             <div class="col-md-6 mb-3">
 
-              <label class="form-label">Probabilidad *</label>
+              <label class="form-label">Probabilidad <span class="text-danger">*</span> </label>
 
               <select class="form-select" name="new_riesgo_probabilidad" id="new_riesgo_probabilidad" required>
                 <option value="">Seleccione</option>
@@ -485,7 +485,7 @@
 
             <div class="col-md-6 mb-3">
 
-              <label class="form-label">Impacto *</label>
+              <label class="form-label">Impacto <span class="text-danger">*</span> </label>
 
               <select class="form-select" name="new_riesgo_impacto" id="new_riesgo_impacto" required>
 
@@ -501,7 +501,7 @@
 
             <div class="col-md-6 mb-3">
 
-              <label class="form-label">Nivel *</label>
+              <label class="form-label">Nivel <span class="text-danger">*</span> </label>
 
               <select class="form-select" name="new_riesgo_nivel" id="new_riesgo_nivel" required>
 
@@ -519,7 +519,7 @@
 
           <div class="mb-3">
 
-            <label class="form-label">Acciones recomendadas *</label>
+            <label class="form-label">Acciones recomendadas <span class="text-danger">*</span> </label>
 
             <textarea class="form-control" name="new_riesgo_acciones" id="new_riesgo_acciones" rows="4" maxlength="300" placeholder="Describa las acciones preventivas." required></textarea>
 
@@ -763,7 +763,7 @@
           </div>
 
           <div class="mb-3">
-            <label for="alcance_excluido" class="form-label"> Alcance excluido </label>
+            <label for="alcance_excluido" class="form-label"> Alcance excluido <span class="text-danger">*</span> </label>
             <textarea class="form-control" id="proy_plan_alcance_excluido" name="proy_plan_alcance_excluido" rows="3" required></textarea>
             <div id="contador_proy_plan_alcance_excluido">300</div>
           </div>
@@ -886,7 +886,7 @@
               </div>
 
               <div class="mb-4">
-                <label for="responsable" class="form-label">Responsable: </label>
+                <label for="responsable" class="form-label">Responsable: <span class="text-danger">*</span> </label>
                 <select class="form-select" id="id_respon_select" name="id_respon_select">
                   <option value="">Seleccione un reponsable</option>
                   <?php
@@ -1118,18 +1118,18 @@
               <div class="row">
 
                 <div class="col-md-6 mb-3">
-                  <label class="form-label">Nombre de la actividad *</label>
+                  <label class="form-label">Nombre de la actividad <span class="text-danger">*</span> </label>
                   <input type="text" name="nombre_actividad_proy" id="nombre_actividad_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-12 mb-3">
-                  <label class="form-label">Descripción de la actividad *</label>
+                  <label class="form-label">Descripción de la actividad <span class="text-danger">*</span> </label>
                   <textarea name="descripcion_actividad_proy" id="descripcion_actividad_proy" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
                   <div id="contador_descripcion_actividad_proy">300</div>
                 </div>
 
                 <div class="col-md-4 mb-3">
-                  <label for="fecha" class="form-label">Asignar responsables: </label>
+                  <label for="fecha" class="form-label">Asignar responsables: <span class="text-danger">*</span> </label>
                   <select class="form-multi-select" id="respon_act_tarea" name="respon_act_tarea[]" multiple data-coreui-search="global">
                     <?php
                     $query_data = mysqli_query($conn, "SELECT * FROM users");
@@ -1146,22 +1146,22 @@
                 </div>
 
                 <div class="col-md-4 mb-3">
-                  <label class="form-label">Fecha de inicio *</label>
+                  <label class="form-label">Fecha de inicio <span class="text-danger">*</span> </label>
                   <input type="date" name="fecha_ini_actividad_proy" id="fecha_ini_actividad_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-4 mb-3">
-                  <label class="form-label">Fecha de finalización *</label>
+                  <label class="form-label">Fecha de finalización <span class="text-danger">*</span> </label>
                   <input type="date" name="fecha_fin_actividad_proy" id="fecha_fin_actividad_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-4 mb-3">
-                  <label class="form-label">Duración de la actividad</label>
+                  <label class="form-label">Duración de la actividad <span class="text-danger">*</span> </label>
                   <input type="text" name="durac_actividad_proy" id="durac_actividad_proy" class="form-control border px-3" readonly>
                 </div>
 
                 <div class="col-md-12 mb-3">
-                  <label class="form-label">Observación de la actividad *</label>
+                  <label class="form-label">Observación de la actividad <span class="text-danger">*</span> </label>
                   <textarea name="observacion_actividad_proy" id="observacion_actividad_proy" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
                   <div id="contador_observacion_actividad_proy">300</div>
                 </div>
@@ -1250,18 +1250,18 @@
               <div class="row">
 
                 <div class="col-md-12 mb-3">
-                  <label class="form-label">Hito *</label>
+                  <label class="form-label">Hito <span class="text-danger">*</span> </label>
                   <input type="text" name="nombre_hito_proy" id="nombre_hito_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-12 mb-3">
-                  <label class="form-label">Descripción del hito *</label>
+                  <label class="form-label">Descripción del hito <span class="text-danger">*</span> </label>
                   <textarea name="descripcion_hito_proy" id="descripcion_hito_proy" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
                   <div id="contador_descripcion_hito_proy">300</div>
                 </div>
 
                 <div class="col-md-4 mb-3">
-                  <label class="form-label">Fecha de ocurrencia *</label>
+                  <label class="form-label">Fecha de ocurrencia <span class="text-danger">*</span> </label>
                   <input type="date" name="fecha_ocurren_hito_proy" id="fecha_ocurren_hito_proy" class="form-control border px-3" required>
                 </div>
 
@@ -1670,28 +1670,28 @@
               <div class="row">
 
                 <div class="col-md-4 mb-3">
-                  <label class="form-label">Tipo de Recurso *</label>
+                  <label class="form-label">Tipo de Recurso <span class="text-danger">*</span> </label>
                   <input type="text" name="tipo_recurso_proy" id="tipo_recurso_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-12 mb-3">
-                  <label class="form-label">Descripción del Recurso *</label>
+                  <label class="form-label">Descripción del Recurso <span class="text-danger">*</span> </label>
                   <textarea name="descripcion_recurso_proy" id="descripcion_recurso_proy" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
                   <div id="contador_descripcion_recurso_proy">300</div>
                 </div>
 
                 <div class="col-md-4 mb-3">
-                  <label class="form-label">Cantidad/Dedicación *</label>
+                  <label class="form-label">Cantidad/Dedicación <span class="text-danger">*</span> </label>
                   <input type="text" name="cant_dedic_recurso_proy" id="cant_dedic_recurso_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-4 mb-3">
-                  <label class="form-label">Periodo *</label>
+                  <label class="form-label">Periodo <span class="text-danger">*</span> </label>
                   <input type="text" name="periodo_recur_plan_proy" id="periodo_recur_plan_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-4 mb-3">
-                  <label class="form-label">Disponibilidad *</label>
+                  <label class="form-label">Disponibilidad <span class="text-danger">*</span> </label>
                   <select name="disponib_recur_plan_proy" id="disponib_recur_plan_proy" class="form-select border px-3" required>
                     <option value="" disabled>Seleccione</option>
                     <option value="Confirmados">Confirmados</option>
@@ -1701,7 +1701,7 @@
                 </div>
 
                 <div class="col-md-4 mb-3">
-                  <label for="fecha" class="form-label">Asignar responsable: </label>
+                  <label for="fecha" class="form-label">Asignar responsable: <span class="text-danger">*</span> </label>
                   <select class="form-select" id="id_respon_recurso_tarea" name="id_respon_recurso_tarea" required>
                     <option value="" disabled>Seleccione un Responsable</option>
                     <?php
@@ -1852,17 +1852,17 @@
               <div class="row">
 
                 <div class="col-md-6 mb-3">
-                  <label class="form-label">Categoría *</label>
+                  <label class="form-label">Categoría: <span class="text-danger">*</span> </label>
                   <input type="text" name="categoria_presup_proy" id="categoria_presup_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-6 mb-3">
-                  <label class="form-label">Monto *</label>
+                  <label class="form-label">Monto: <span class="text-danger">*</span> </label>
                   <input type="number" name="monto_presup_proy" id="monto_presup_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-12 mb-3">
-                  <label class="form-label">Descripción del presupuesto *</label>
+                  <label class="form-label">Descripción del presupuesto: <span class="text-danger">*</span> </label>
                   <textarea name="descripcion_presup_proy" id="descripcion_presup_proy" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
                   <div id="contador_descripcion_presup_proy">300</div>
                 </div>
@@ -2160,7 +2160,7 @@
               <div class="row">
 
                 <div class="col-md-6 mb-3">
-                  <label class="form-label">Riesgos *</label>
+                  <label class="form-label">Riesgos <span class="text-danger">*</span> </label>
 
                   <select class="form-multi-select" id="list_riesgo_proy" name="list_riesgo_proy[]" multiple data-coreui-search="global">
                     <?php
@@ -2178,7 +2178,7 @@
                 </div>
 
                 <div class="col-md-6 mb-3">
-                  <label class="form-label">Asignar Responsable *</label>
+                  <label class="form-label">Asignar Responsable <span class="text-danger">*</span> </label>
                   <select class="form-select" id="respon_riesgo_proy" name="respon_riesgo_proy">
                     <?php
                     $query_data = mysqli_query($conn, "SELECT * FROM users");
@@ -2196,7 +2196,7 @@
                 </div>
 
                 <div class="col-md-4 mb-3">
-                  <label class="form-label">Estado *</label>
+                  <label class="form-label">Estado <span class="text-danger">*</span> </label>
                   <select name="estado_risg_plan_proy" id="estado_risg_plan_proy" class="form-select border px-3" required>
                     <option value="" disabled>Seleccione</option>
                     <option value="Abierto">Abierto</option>
@@ -2304,24 +2304,24 @@
               <div class="row">
 
                 <div class="col-md-4 mb-3">
-                  <label class="form-label">Supuestos *</label>
+                  <label class="form-label">Supuestos <span class="text-danger">*</span> </label>
                   <input type="text" name="nom_supuestos_proy" id="nom_supuestos_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-12 mb-3">
-                  <label class="form-label">Descripción del Supuestos *</label>
+                  <label class="form-label">Descripción del Supuestos <span class="text-danger">*</span> </label>
                   <textarea name="descripcion_supuesto_nuevo_proy" id="descripcion_supuesto_nuevo_proy" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
                   <div id="contador_descripcion_supuesto_nuevo_proy">300</div>
                 </div>
 
                 <div class="col-md-12 mb-3">
-                  <label class="form-label">Impacto si NO se cumple el Supuestos *</label>
+                  <label class="form-label">Impacto si NO se cumple el Supuestos <span class="text-danger">*</span> </label>
                   <textarea name="impacto_supest_proy" id="impacto_supest_proy" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
                   <div id="contador_impacto_supest_proy">300</div>
                 </div>
 
                 <div class="col-md-4 mb-3">
-                  <label class="form-label">Estado *</label>
+                  <label class="form-label">Estado <span class="text-danger">*</span> </label>
                   <select name="estado_supest_proy" id="estado_supest_proy" class="form-select border px-3" required>
                     <option value="" disabled>Seleccione</option>
                     <option value="Vigente">Vigente</option>
@@ -2427,18 +2427,18 @@
               <div class="row">
 
                 <div class="col-md-4 mb-3">
-                  <label class="form-label">Restriccines *</label>
+                  <label class="form-label">Restriccines <span class="text-danger">*</span> </label>
                   <input type="text" name="nom_restricc_proy" id="nom_restricc_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-12 mb-3">
-                  <label class="form-label">Descripción de la restricción *</label>
+                  <label class="form-label">Descripción de la restricción <span class="text-danger">*</span> </label>
                   <textarea name="descripcion_restricc_nuevo_proy" id="descripcion_restricc_nuevo_proy" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
                   <div id="contador_descripcion_restricc_nuevo_proy">300</div>
                 </div>
 
                 <div class="col-md-12 mb-3">
-                  <label class="form-label">Impacto de la restricción *</label>
+                  <label class="form-label">Impacto de la restricción <span class="text-danger">*</span> </label>
                   <textarea name="impacto_restricc_proy" id="impacto_restricc_proy" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
                   <div id="contador_impacto_restricc_proy">300</div>
                 </div>
@@ -2785,33 +2785,33 @@
               <div class="row">
 
                 <div class="col-md-6 mb-3">
-                  <label class="form-label">Indicador *</label>
+                  <label class="form-label">Indicador <span class="text-danger">*</span> </label>
                   <input type="text" name="nom_indicador_proy" id="nom_indicador_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-12 mb-3">
-                  <label class="form-label">Descripción del Seguimiento *</label>
+                  <label class="form-label">Descripción del Seguimiento <span class="text-danger">*</span> </label>
                   <textarea name="descripcion_seguimiento_nuevo_proy" id="descripcion_seguimiento_nuevo_proy" class="form-control border px-3" maxlength="300" rows="3" required></textarea>
                   <div id="contador_descripcion_seguimiento_nuevo_proy">300</div>
                 </div>
 
                 <div class="col-md-6 mb-3">
-                  <label class="form-label">Tipo *</label>
+                  <label class="form-label">Tipo <span class="text-danger">*</span> </label>
                   <input type="text" name="seguimiento_tipo_proy" id="seguimiento_tipo_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-6 mb-3">
-                  <label class="form-label">Meta *</label>
+                  <label class="form-label">Meta <span class="text-danger">*</span> </label>
                   <input type="text" name="seguimiento_meta_proy" id="seguimiento_meta_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-6 mb-3">
-                  <label class="form-label">Periodicidad *</label>
+                  <label class="form-label">Periodicidad <span class="text-danger">*</span> </label>
                   <input type="text" name="seguimiento_periodicidad_proy" id="seguimiento_periodicidad_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-6 mb-3">
-                  <label class="form-label">Asignar Responsable *</label>
+                  <label class="form-label">Asignar Responsable <span class="text-danger">*</span> </label>
                   <select class="form-select" id="respon_seguimiento_proy" name="respon_seguimiento_proy">
                     <?php
                     $query_data = mysqli_query($conn, "SELECT * FROM users");
@@ -2927,22 +2927,22 @@
               <div class="row">
 
                 <div class="col-md-6 mb-3">
-                  <label class="form-label">Periodo *</label>
+                  <label class="form-label">Periodo: <span class="text-danger">*</span> </label>
                   <input type="text" name="new_periodo_calendario_proy" id="new_periodo_calendario_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-6 mb-3">
-                  <label class="form-label">Fecha de corte *</label>
+                  <label class="form-label">Fecha de corte: <span class="text-danger">*</span> </label>
                   <input type="date" name="fech_corte_calendario_proy" id="fech_corte_calendario_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-6 mb-3">
-                  <label class="form-label">Fecha de entrega *</label>
+                  <label class="form-label">Fecha de entrega: <span class="text-danger">*</span> </label>
                   <input type="date" name="fech_entrega_calendario_proy" id="fech_entrega_calendario_proy" class="form-control border px-3" required>
                 </div>
 
                 <div class="col-md-6 mb-3">
-                  <label class="form-label">Estado *</label>
+                  <label class="form-label">Estado: <span class="text-danger">*</span> </label>
                   <select name="estado_fech_corte_proy" id="estado_fech_corte_proy" class="form-select border px-3" required>
                     <option value="" disabled>Seleccione</option>
                     <option value="Programado">Programado</option>
