@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 07-12-2026 a las 17:05:00
+-- Tiempo de generación: 10-12-2026 a las 22:57:53
 -- Versión del servidor: 9.7.1
 -- Versión de PHP: 8.5.12
 
@@ -73,7 +73,7 @@ INSERT INTO `projects` (`id_proyecto`, `id_solicitante`, `id_manager`, `id_valid
 (1, 1, 0, 2, 0, '12to proceso', 'Nuevo avance 24', 1, 'Proyecto', 'Baja', 'ABAE', '2026-09-14', '2026-10-10', '77', '8', 'Ingreso', 'Ingreso', 'No viable', 'No viable', 'No viable', 'USMI', 'UDLP', 'Crítica', 'tttt', '8 meses', 'gg', 'y', '0', 'Cancelado', 'Critico', '2', 'Falta información', 1),
 (2, 2, 2, 0, 1, '12to', 'Nuevo avance 19', 2, 'Proyecto', 'Alta', 'ABAE', '2026-10-22', '2026-10-20', '44747', 'Trabajo', 'Funciona', 'Funciona', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '100', 'Evaluacion', 'En control', 'Por asignar', 'En revisión ', 1),
 (3, 1, 0, 2, 0, '98to proceso', 'Nuevo avance 578', 2, 'Proyecto', 'Media', 'ABAE', '2026-10-06', '2026-10-22', '7', '1', '22', '333', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '50', 'Planificacion', 'En control', '1', 'Cumple', 1),
-(4, 1, 2, 2, 1, 'Nueva version', 'Nueva proyecto', 1, 'Mantenimiento', 'Alta', 'ABAE', '2026-10-05', '2026-10-21', '22442', 'Pocas pruebas', 'Ver los nuevos añadidos', 'Nuevos avances', 'No viable', 'Viable', 'Intermedio', 'USMI', 'UDLP', 'Crítica', 'Prueba de evaluación', '3 meses', 'Prueba 2002', 'En desarrollo 1999', '0', 'Planificacion', 'En control', 'Por asignar', 'En revisión ', 1),
+(4, 1, 2, 2, 1, 'Nueva version', 'Nueva proyecto', 1, 'Mantenimiento', 'Alta', 'ABAE', '2026-10-05', '2026-10-21', '22442', 'Pocas pruebas', 'Ver los nuevos añadidos', 'Nuevos avances', 'No viable', 'Viable', 'Intermedio', 'USMI', 'UDLP', 'Crítica', 'Prueba de evaluación', '3 meses', 'Prueba 2002', 'En desarrollo 1999', '0', 'Cancelado', 'En control', 'Por asignar', 'En revisión ', 1),
 (5, 1, 0, 0, 0, 'Practica de cambios', 'afffafffa', 1, 'Mantenimiento', 'Media', 'ABAE', '2026-10-13', '2026-10-30', '255', 'affaff', 'adffg', 'faff', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Planificacion', 'En control', 'Por asignar', 'En revisión ', 1),
 (6, 1, 5, 0, 0, 'Nueva version de borrador', 'Prueba de nueva tabla', 2, 'Proyecto', 'Media', 'ABAE', '2026-10-14', '2026-10-29', '74746', 'Nueva revisión', 'Verificar', 'Revisión', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Planificacion', 'Critico', '1', '', 1),
 (7, 1, 0, 0, 0, 'Practica 8', 'dadadadadad', 2, 'Mantenimiento', 'Media', 'ABAE', '2026-10-07', '2026-11-07', '2424', 'rwrrwr', '31331', '42424', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Propuesto', 'En control', 'Por asignar', 'En revisión ', 1),
@@ -81,7 +81,7 @@ INSERT INTO `projects` (`id_proyecto`, `id_solicitante`, `id_manager`, `id_valid
 (9, 4, 0, 1, 0, 'Ingreso trabajador', 'sfsfsf', 1, 'Mantenimiento y Revisión', 'Media', 'ABAE', '2026-10-05', '2026-10-29', '4443', 'srwr', 'wrr', 'wrr', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Aprobacion', 'En control', 'Por asignar', 'En revisión ', 1),
 (10, 1, 0, 0, 0, 'Practica tecnica', 'Prueba en la oficina', 2, 'Mantenimiento', 'Baja', 'ABAE', '2026-10-14', '2026-10-29', '856', 'Practica', 'Funcionamiento', 'Modulo 1', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Propuesto', 'Critico', 'Por asignar', 'En revisión ', 1),
 (11, 1, 0, 0, 0, 'Practica tecnica 2', 'Prueba de ingreso', 1, 'Reparación', 'Baja', 'ABAE', '2026-10-29', '2026-10-23', '754', 'Prueba de funcionamiento', 'Ver avance', 'Modulo 1', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Propuesto', 'En control', 'Por asignar', 'En revisión ', 1),
-(12, 4, 0, 2, 0, 'Proyecto trabajador', 'Prueba de la pagina 2', 1, 'Proyecto', 'Alta', 'ABAE', '2026-10-08', '2026-10-15', '434', 'Practica de usuario', 'Prueba', 'Prueba', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Evaluacion', 'En control', 'Por asignar', 'En revisión ', 1),
+(12, 4, 2, 2, 0, 'Proyecto trabajador', 'Prueba de la pagina 2', 1, 'Proyecto', 'Alta', 'ABAE', '2026-10-08', '2026-10-15', '467756', 'Practica de usuario', 'Prueba', 'Prueba', 'Viable', 'Viable', 'Viable con condiciones', 'USMI', 'CIDE', 'Media', 'Prueba para el nuevo plan', '3 meses', 'Metarlugia', 'nueva prueba', '0', 'Planificando', 'En control', '1', 'Puede avanzar', 1),
 (13, 1, 0, 0, 0, 'Select', 'Multiple', 1, 'Proyecto', 'Baja', 'ABAE', '2026-10-13', '2026-10-16', '634', 'Prueba', 'Prueba', 'Prueba', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Evaluacion', 'En control', 'Por asignar', 'En revisión ', 1),
 (14, 1, 0, 2, 0, 'Select Admid', 'hrhr', 2, 'Mantenimiento', 'Baja', 'ABAE', '2026-10-01', '2026-10-23', '37', 'tww', 'yyy', 'yyy', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Evaluacion', 'En control', 'Por asignar', 'En revisión ', 1),
 (15, 4, 0, 0, 0, 'Ingreso nuevo select', 'Nuevas mejoras no', 1, 'Reparación', 'Baja', 'ABAE', '2026-10-07', '2026-10-21', '3313', 'jsddd', 'dssdd', 'dssdd', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Planificacion', 'En control', 'Por asignar', 'En revisión ', 1),
@@ -112,7 +112,9 @@ INSERT INTO `projects_risk` (`id_projects_risk`, `id_proyecto`, `id_risk`, `esta
 (4, 4, 16, 'Abierto', 'Sin asignar'),
 (5, 1, 1, 'Abierto', 'Sin asignar'),
 (6, 1, 2, 'Abierto', 'Sin asignar'),
-(7, 4, 3, 'Identificados', 'Miguel Bencomo');
+(7, 4, 3, 'Identificados', 'Miguel Bencomo'),
+(9, 12, 1, 'Abierto', 'Sin asignar'),
+(10, 12, 4, 'Abierto', 'Sin asignar');
 
 -- --------------------------------------------------------
 
@@ -133,6 +135,13 @@ CREATE TABLE `project_activities` (
   `fecha_creacion_actividad` datetime DEFAULT NULL,
   `fecha_modificacion_actividad` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Volcado de datos para la tabla `project_activities`
+--
+
+INSERT INTO `project_activities` (`id_project_activities`, `id_project_plans`, `nombre_actividad`, `descripcion_actividad`, `fecha_inicio_plan_actividad`, `fecha_fin_plan_actividad`, `duracion_actividad`, `estado_actividad`, `observaciones_actividad`, `fecha_creacion_actividad`, `fecha_modificacion_actividad`) VALUES
+(2, 1, 'Prueba', 'Nuevos avances', '2026-12-14', '2026-12-30', '16 días ', 'Pendiente', 'Aun en desarrollo', '2026-12-10 10:50:48', '2026-12-11 10:50:48');
 
 -- --------------------------------------------------------
 
@@ -188,25 +197,23 @@ CREATE TABLE `project_plans` (
   `resumen_ejecutivo` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `alcance_incluido` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `alcance_excluido` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
-  `supuestos` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
-  `restricciones` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
-  `dependencias_externas` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
-  `fecha_inicio_plan` datetime DEFAULT NULL,
-  `fecha_fin_plan` datetime DEFAULT NULL,
+  `fecha_inicio_plan` date DEFAULT NULL,
+  `fecha_fin_plan` date DEFAULT NULL,
   `id_responsable_reporte` int DEFAULT NULL,
   `recomendacion_manager` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `id_project_manager` int DEFAULT NULL,
-  `fecha_creacion_plan` datetime DEFAULT NULL,
-  `fecha_envio_revision_plan` datetime DEFAULT NULL,
-  `fecha_autorizacion_plan` datetime DEFAULT NULL
+  `fecha_creacion_plan` date DEFAULT NULL,
+  `fecha_envio_revision_plan` date DEFAULT NULL,
+  `fecha_autorizacion_plan` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Volcado de datos para la tabla `project_plans`
 --
 
-INSERT INTO `project_plans` (`id_project_plans`, `id_proyecto`, `n_version_mayor`, `n_version_menor`, `estado_plan`, `resumen_ejecutivo`, `alcance_incluido`, `alcance_excluido`, `supuestos`, `restricciones`, `dependencias_externas`, `fecha_inicio_plan`, `fecha_fin_plan`, `id_responsable_reporte`, `recomendacion_manager`, `id_project_manager`, `fecha_creacion_plan`, `fecha_envio_revision_plan`, `fecha_autorizacion_plan`) VALUES
-(1, 4, '1', '1', 'Evaluacion', 'svssdd', 'hola', 'En 3 semanas', 'sdds', 'ffff', 'ssss', '2026-11-18 00:00:00', '2026-12-01 00:00:00', NULL, NULL, 2, '2026-11-14 18:47:00', '2026-12-07 00:00:00', NULL);
+INSERT INTO `project_plans` (`id_project_plans`, `id_proyecto`, `n_version_mayor`, `n_version_menor`, `estado_plan`, `resumen_ejecutivo`, `alcance_incluido`, `alcance_excluido`, `fecha_inicio_plan`, `fecha_fin_plan`, `id_responsable_reporte`, `recomendacion_manager`, `id_project_manager`, `fecha_creacion_plan`, `fecha_envio_revision_plan`, `fecha_autorizacion_plan`) VALUES
+(1, 4, '1', '1', 'Cancelado', 'svssdd', 'hola', 'En 3 semanas', '2026-11-18', '2026-12-01', 1, 'Cancelado en prueba', 2, '2026-11-14', '2026-12-07', '2026-12-10'),
+(2, 12, '1', '0', 'Propuesto', '2do plan de proyecto', NULL, NULL, '2026-12-16', '2026-12-16', NULL, NULL, 2, '2026-12-10', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -260,6 +267,13 @@ CREATE TABLE `project_plans_milestones` (
   `fecha_hito` date NOT NULL,
   `estado_hito` varchar(100) NOT NULL DEFAULT 'Pendiente'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Volcado de datos para la tabla `project_plans_milestones`
+--
+
+INSERT INTO `project_plans_milestones` (`id_project_plans_milestones`, `id_project_plans`, `nombre_hitos`, `descripcion_hitos`, `fecha_hito`, `estado_hito`) VALUES
+(2, 1, 'Inicio', 'Nuevo comienzo', '2026-12-08', 'Pendiente');
 
 -- --------------------------------------------------------
 
@@ -326,6 +340,13 @@ CREATE TABLE `project_plan_deliverables` (
   `estado_entregable` varchar(100) NOT NULL DEFAULT 'Pendiente',
   `fecha_creacion_entregable` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Volcado de datos para la tabla `project_plan_deliverables`
+--
+
+INSERT INTO `project_plan_deliverables` (`id_project_deliverables`, `id_project_plans`, `nombre_entregable`, `descripcion_entregable`, `criterio_aceptacion_entregable`, `id_user_responsable`, `fecha_objetivo_entregable`, `estado_entregable`, `fecha_creacion_entregable`) VALUES
+(2, 1, 'Herramienta', 'Prueba de equipo', 'Aceptado', 4, '2026-12-31', 'Pendiente', '2026-12-09');
 
 -- --------------------------------------------------------
 
@@ -583,7 +604,8 @@ ALTER TABLE `projects_risk`
 -- Indices de la tabla `project_activities`
 --
 ALTER TABLE `project_activities`
-  ADD PRIMARY KEY (`id_project_activities`);
+  ADD PRIMARY KEY (`id_project_activities`),
+  ADD KEY `id_project_plans` (`id_project_plans`);
 
 --
 -- Indices de la tabla `project_activity_dependencies`
@@ -762,13 +784,13 @@ ALTER TABLE `projects`
 -- AUTO_INCREMENT de la tabla `projects_risk`
 --
 ALTER TABLE `projects_risk`
-  MODIFY `id_projects_risk` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id_projects_risk` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT de la tabla `project_activities`
 --
 ALTER TABLE `project_activities`
-  MODIFY `id_project_activities` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_project_activities` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `project_activity_dependencies`
@@ -786,7 +808,7 @@ ALTER TABLE `project_miembro`
 -- AUTO_INCREMENT de la tabla `project_plans`
 --
 ALTER TABLE `project_plans`
-  MODIFY `id_project_plans` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_project_plans` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `project_plans_assumptions`
@@ -804,7 +826,7 @@ ALTER TABLE `project_plans_calendar`
 -- AUTO_INCREMENT de la tabla `project_plans_milestones`
 --
 ALTER TABLE `project_plans_milestones`
-  MODIFY `id_project_plans_milestones` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_project_plans_milestones` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `project_plans_restriction`
@@ -828,7 +850,7 @@ ALTER TABLE `project_plan_budgets`
 -- AUTO_INCREMENT de la tabla `project_plan_deliverables`
 --
 ALTER TABLE `project_plan_deliverables`
-  MODIFY `id_project_deliverables` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_project_deliverables` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `project_plan_resources`
@@ -912,6 +934,12 @@ ALTER TABLE `usuario_roles`
 ALTER TABLE `projects_risk`
   ADD CONSTRAINT `projects_risk_ibfk_1` FOREIGN KEY (`id_proyecto`) REFERENCES `projects` (`id_proyecto`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   ADD CONSTRAINT `projects_risk_ibfk_2` FOREIGN KEY (`id_risk`) REFERENCES `risk` (`id_risk`) ON DELETE RESTRICT ON UPDATE RESTRICT;
+
+--
+-- Filtros para la tabla `project_activities`
+--
+ALTER TABLE `project_activities`
+  ADD CONSTRAINT `project_activities_ibfk_1` FOREIGN KEY (`id_project_plans`) REFERENCES `project_plans` (`id_project_plans`) ON DELETE RESTRICT ON UPDATE RESTRICT;
 
 --
 -- Filtros para la tabla `project_activity_dependencies`

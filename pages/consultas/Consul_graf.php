@@ -23,6 +23,7 @@ $consulta = "SELECT
                     'Completado',
                     'Cerrado',
                     'En Espera',
+                    'Cancelado',
                     'Por Ejecutar'
                 )
                 THEN 1

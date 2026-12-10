@@ -14,6 +14,7 @@ $query_2 = mysqli_query($conn, "SELECT * FROM users WHERE users.cedula = '$_SESS
 
 $data  = mysqli_fetch_assoc($query_2);
 $val_Type_User = $data['id_user_type'];
+$Val_Id_User = $data['id_usuario'];
 
 
 if ($_GET['act'] == 'insert_init_plan_proj') {
@@ -30,17 +31,20 @@ if ($_GET['act'] == 'insert_init_plan_proj') {
 	$d_fech_fin_plan = mysqli_real_escape_string($conn, trim($_POST['fech_fin_plan']));
 	$d_id_pm_plan = mysqli_real_escape_string($conn, trim($_POST['id_pm_plan']));
 	$d_fecha_reg_min_plan_proy = mysqli_real_escape_string($conn, trim($_POST['fecha_reg_min_plan_proy']));
+	$status_temp_proy = 'Planificando';
 
 	$query = mysqli_query($conn, "INSERT INTO project_plans(id_proyecto, n_version_mayor, n_version_menor, estado_plan, resumen_ejecutivo, fecha_inicio_plan, fecha_fin_plan, id_project_manager, fecha_creacion_plan)
 											VALUES('$d_id_proyecto_for_plan', '$d_num_mayor', '$d_num_menor', '$d_estatus_plan', '$d_resu_ejec_plan', '$d_fech_ini_plan', '$d_fech_fin_plan', '$d_id_pm_plan', '$d_fecha_reg_min_plan_proy')");
 
 	if ($query) {
 
+		$query_2 = mysqli_query($conn, "UPDATE projects SET estatus='$status_temp_proy' WHERE projects.id_proyecto = '$d_id_proyecto_for_plan' ");
+
 		if ($val_Type_User == 1) {
 			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
 		}
 		if ($val_Type_User == 2) {
-			header("location: ../pages/project_indiv_tables_jef.php?alert=1");
+			header("location: ../pages/project_gen_tables_jef.php?alert=1");
 		}
 		if ($val_Type_User == 3) {
 			header("location: ../pages/project_tables_trab.php?alert=1");
@@ -906,5 +910,38 @@ if ($_GET['act'] == 'solic_valid_plan_proyecto') {
 	}
 }
 
+if ($_GET['act'] == 'update_decision_plan_proy') {
+
+	$id_direct_user = $Val_Id_User;
+	$update_id_proyecto_menu = mysqli_real_escape_string($conn, trim($_POST['id_proyecto_menu']));
+	$update_id_project_plans_menu = mysqli_real_escape_string($conn, trim($_POST['id_project_plans_menu']));
+	$decis_plan_proy = mysqli_real_escape_string($conn, trim($_POST['decision_plan_proy']));
+	$update_proy_plan_coment_decis = mysqli_real_escape_string($conn, trim($_POST['proy_plan_coment_decis']));
+	$update_fecha_aut_plan_proy = mysqli_real_escape_string($conn, trim($_POST['fecha_aut_plan_proy']));
+	$status_val_plan_proy = "Propuesto";
+
+	switch ($decis_plan_proy) {
+		case 1:
+			$status_val_plan_proy = "Aprobado";
+			break;
+		case 2:
+			$status_val_plan_proy = "Propuesto";
+			break;
+		case 3:
+			$status_val_plan_proy = "Cancelado";
+			break;
+	}
+
+	$query = mysqli_query($conn, "UPDATE project_plans SET estado_plan = '$status_val_plan_proy' ,id_responsable_reporte = '$id_direct_user', recomendacion_manager = '$update_proy_plan_coment_decis', fecha_autorizacion_plan = '$update_fecha_aut_plan_proy' WHERE project_plans.id_project_plans = '$update_id_project_plans_menu'");
+
+	if ($query) {
+
+		if ($status_val_plan_proy == "Cancelado") {
+			$query_2 = mysqli_query($conn, "UPDATE projects SET estatus='$status_val_plan_proy' WHERE projects.id_proyecto = '$update_id_proyecto_menu' ");
+		}
+
+		header("location: ../pages/project_gen_tables_direct.php?alert=1");
+	}
+}
 
 ?>
