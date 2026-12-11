@@ -11,18 +11,14 @@
 <div class="modal w3-container" id="Modal_valid" data-bs-backdrop="static" data-bs-keyboard="false">
   <div class="modal-dialog">
     <div class="modal-content w3-animate-opacity">
-      <div class="w3-container w3-teal">
-        <br>
+
+      <div class="w3-container w3-teal modal-header">
         <p class="modal-title" style="color: black;">Proyecto Pendiente de Evaluación</p>
-        <br>
-        <div class="w3-center">
-          <span
-            class="closeAndRedirect w3-button w3-xlarge w3-hover-red w3-display-topright"
-            title="Cerrar modal">
-            &times;
-          </span>
+        <div>
+          <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
       </div>
+
 
       <div class="w3-container modal-body" id="modalBody">
 
@@ -567,7 +563,7 @@
           </small>
         </div>
 
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"></button>
 
       </div>
 
@@ -746,7 +742,7 @@
             Alcance y entregables
           </h5>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
 
       </div>
 
@@ -956,7 +952,7 @@
             Editar el entregable
           </h5>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
 
       </div>
 
@@ -1049,7 +1045,7 @@
             Actividades y tareas
           </h5>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
 
       </div>
 
@@ -1310,7 +1306,7 @@
             Editar la Actividad
           </h5>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
 
       </div>
 
@@ -1473,7 +1469,7 @@
             Editar el hito
           </h5>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
 
       </div>
 
@@ -1542,7 +1538,7 @@
             Recursos y Presupuesto
           </h5>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
 
       </div>
 
@@ -1912,7 +1908,7 @@
             Editar el recurso
           </h5>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
 
       </div>
 
@@ -2001,7 +1997,7 @@
             Editar el presupuesto
           </h5>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
 
       </div>
 
@@ -2065,7 +2061,7 @@
             Riesgos y Supuestos
           </h5>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
 
       </div>
 
@@ -2486,7 +2482,7 @@
             Editar el Riesgo
           </h5>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
 
       </div>
 
@@ -2558,7 +2554,7 @@
             Editar el Supuesto
           </h5>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
 
       </div>
 
@@ -2626,7 +2622,7 @@
             Editar la restricción
           </h5>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
 
       </div>
 
@@ -2689,7 +2685,7 @@
             Seguimiento y Calendario
           </h5>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
 
       </div>
 
@@ -2996,7 +2992,7 @@
             Editar Calendario
           </h5>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
 
       </div>
 
@@ -3063,7 +3059,7 @@
             Editar Seguimiento
           </h5>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
+        <button type="button" class="btn-close w3-xlarge w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
 
       </div>
 

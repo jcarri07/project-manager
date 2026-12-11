@@ -232,13 +232,11 @@
   <div class="modal w3-container" id="myModal_1" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog">
       <div class="modal-content w3-animate-opacity">
-        <div class="w3-container w3-teal">
+        <div class="w3-container w3-teal modal-header">
           <br>
           <p class="modal-title" style="color: black;">Datos Registrados</p>
           <br>
-          <div class="w3-center">
-            <span onclick="document.getElementById('id01').style.display='none'" id="closeAndRedirect" class="w3-button w3-xlarge w3-hover-red w3-display-topright" title="Close Modal">&times;</span>
-          </div>
+          <button type="button" class="btn-close w3-hover-red" data-bs-dismiss="modal" aria-label="Cerrar"> </button>
         </div>
 
         <div class="w3-container modal-body" id="modalBody">
