@@ -1054,49 +1054,79 @@
         <div class="row g-3 align-items-stretch mb-3">
           <div class="col-12 col-xl-12" style="color:black">
 
-            <div class="card h-100 mb-0">
+            <div class="card">
 
               <div class="card-header pb-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
 
                 <div>
                   <h6 class="mb-1">
-                    Tareas registrados
+                    Tareas registradas
                   </h6>
                 </div>
 
                 <div class="form-check form-switch mb-0">
                   <input class="form-check-input" type="checkbox" id="check_form_actividades_tareas" checked>
-                  <label class="form-check-label" for="check_form_actividades_tareas">Registrar nueva tarea</label>
+
+                  <label class="form-check-label"
+                    for="check_form_actividades_tareas">
+                    Registrar nueva tarea
+                  </label>
                 </div>
+
               </div>
 
-              <div class="card-body pt-2">
-                <div class="table-responsive">
-                  <table id="tabla_data_actividades_tareas_plan" class="table table-hover table-striped align-middle">
+              <div class="card-body">
+                <div class="row g-3 align-items-start">
+                  <div class="col-xl-7 col-lg-7 col-12">
 
-                    <thead class="table-light">
-                      <tr>
-                        <th class="text-center">ID</th>
-                        <th class="text-center">Actividad</th>
-                        <th class="text-center">Descripción</th>
-                        <th class="text-center">Fecha Inicio</th>
-                        <th class="text-center">Fecha Fin</th>
-                        <th class="text-center">Estado</th>
-                        <th class="text-center">Acciones</th>
-                      </tr>
-                    </thead>
+                    <h6 class="text-secondary mb-3">
+                      Actividades registradas
+                    </h6>
 
-                    <tbody id="tbody_actividades_tareas_plan">
-                      <tr>
-                        <td colspan="7" class="text-center text-secondary">
-                          Seleccione una planificación para consultar sus actividades.
-                        </td>
-                      </tr>
-                    </tbody>
+                    <div class="table-responsive">
 
-                  </table>
+                      <table id="tabla_data_actividades_tareas_plan" class="table table-hover table-striped align-middle w-100">
+
+                        <thead class="table-light">
+                          <tr>
+                            <th class="text-center">ID</th>
+                            <th class="text-center">Actividad</th>
+                            <th class="text-center">Descripción</th>
+                            <th class="text-center">Fecha Inicio</th>
+                            <th class="text-center">Fecha Fin</th>
+                            <th class="text-center">Estado</th>
+                            <th class="text-center">Acciones</th>
+                          </tr>
+                        </thead>
+
+                        <tbody id="tbody_actividades_tareas_plan">
+
+                          <tr>
+                            <td colspan="7" class="text-center text-secondary">
+                              Seleccione una planificación para consultar sus actividades.
+                            </td>
+                          </tr>
+
+                        </tbody>
+
+                      </table>
+
+                    </div>
+
+                  </div>
+
+                  <div class="col-xl-5 col-lg-5 col-12">
+                    <h6 class="text-secondary mb-3"> Cronograma de actividades </h6>
+                    <div class="grafica-presupuesto-container gantt-container">
+                      <canvas id="chart_gantt_actividades"></canvas>
+                      <div id="mensaje_gantt_actividades" class="text-center text-secondary" style="display:none;"> </div>
+                    </div>
+                  </div>
+
                 </div>
+
               </div>
+
             </div>
 
           </div>
@@ -1124,6 +1154,7 @@
                   <div id="contador_descripcion_actividad_proy">300</div>
                 </div>
 
+                <!--
                 <div class="col-md-4 mb-3">
                   <label for="fecha" class="form-label">Asignar responsables: <span class="text-danger">*</span> </label>
                   <select class="form-multi-select" id="respon_act_tarea" name="respon_act_tarea[]" multiple data-coreui-search="global">
@@ -1140,6 +1171,7 @@
                     ?>
                   </select>
                 </div>
+            -->
 
                 <div class="col-md-4 mb-3">
                   <label class="form-label">Fecha de inicio <span class="text-danger">*</span> </label>
@@ -3338,6 +3370,8 @@
         }
 
         const actividades = respuesta.data || [];
+
+        cargarGraficaGanttActividades(actividades);
 
         if (actividades.length === 0) {
           tbody.innerHTML = `
@@ -6463,6 +6497,354 @@
       }
 
     });
+
+  }
+</script>
+
+<script>
+  let graficaGanttActividades = null;
+
+  function cargarGraficaGanttActividades(actividades) {
+
+    const canvas = document.getElementById('chart_gantt_actividades');
+    const mensaje = document.getElementById('mensaje_gantt_actividades');
+    const contenedor = canvas.parentElement;
+
+    if (!canvas) {
+      console.error('No se encontró el canvas del Gantt.');
+      return;
+    }
+
+    // Destruir gráfica anterior
+    if (graficaGanttActividades) {
+      graficaGanttActividades.destroy();
+      graficaGanttActividades = null;
+    }
+
+    // Validar registros
+    if (!actividades || actividades.length === 0) {
+
+      canvas.style.display = 'none';
+      mensaje.style.display = 'block';
+      mensaje.textContent = 'No hay actividades registradas.';
+
+      return;
+    }
+
+    function convertirFecha(valor) {
+
+      if (!valor) return null;
+
+      const coincidencia = String(valor)
+        .substring(0, 10)
+        .match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+      if (!coincidencia) return null;
+
+      return Date.UTC(
+        Number(coincidencia[1]),
+        Number(coincidencia[2]) - 1,
+        Number(coincidencia[3])
+      );
+    }
+
+
+    function formatearFecha(fecha) {
+
+      return new Date(fecha).toLocaleDateString('es-VE', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC'
+      });
+
+    }
+
+    const unDia = 86400000;
+
+    const actividadesValidas = actividades.map(function(actividad) {
+
+      return {
+        nombre: actividad.nombre_actividad,
+        inicio: convertirFecha(actividad.fecha_inicio_plan_actividad),
+        fin: convertirFecha(actividad.fecha_fin_plan_actividad)
+      };
+
+    }).filter(function(actividad) {
+
+      return actividad.inicio !== null &&
+        actividad.fin !== null &&
+        actividad.fin >= actividad.inicio;
+
+    });
+
+
+    if (actividadesValidas.length === 0) {
+
+      canvas.style.display = 'none';
+      mensaje.style.display = 'block';
+
+      mensaje.textContent =
+        'No existen actividades con fechas válidas para generar el Gantt.';
+
+      return;
+    }
+
+    canvas.style.display = 'block';
+    mensaje.style.display = 'none';
+
+
+    // ==================================================
+    // CALCULAR RANGO DE FECHAS
+    // ==================================================
+
+    const fechaMinima = Math.min(
+      ...actividadesValidas.map(a => a.inicio)
+    );
+
+    const fechaMaxima = Math.max(
+      ...actividadesValidas.map(a => a.fin)
+    );
+
+    // Primer día del mes inicial
+    const inicioRango = Date.UTC(
+      new Date(fechaMinima).getUTCFullYear(),
+      new Date(fechaMinima).getUTCMonth(),
+      1
+    );
+
+    // Primer día del mes posterior al último
+    const finRango = Date.UTC(
+      new Date(fechaMaxima).getUTCFullYear(),
+      new Date(fechaMaxima).getUTCMonth() + 1,
+      1
+    );
+
+    const diasTotales = (finRango - inicioRango) / unDia;
+
+
+    // ==================================================
+    // GENERAR MESES DEL EJE HORIZONTAL
+    // ==================================================
+
+    const meses = [];
+
+    let fechaMes = inicioRango;
+
+    while (fechaMes < finRango) {
+
+      const fecha = new Date(fechaMes);
+
+      meses.push({
+        offset: (fechaMes - inicioRango) / unDia,
+        nombre: fecha.toLocaleDateString('es-VE', {
+          month: 'short',
+          year: 'numeric',
+          timeZone: 'UTC'
+        })
+      });
+
+      fechaMes = Date.UTC(
+        fecha.getUTCFullYear(),
+        fecha.getUTCMonth() + 1,
+        1
+      );
+
+    }
+
+    const etiquetas = actividadesValidas.map(function(a, indice) {
+      return 'A' + String(indice + 1).padStart(2, '0') + ' - ' + a.nombre;
+    });
+
+    const datosGantt = actividadesValidas.map(function(a) {
+
+      const inicio = (a.inicio - inicioRango) / unDia;
+
+      // Se suma un día para incluir la fecha final
+      const fin = (a.fin - inicioRango) / unDia + 1;
+
+      return [
+        inicio,
+        Math.max(fin, inicio + 1)
+      ];
+
+    });
+
+    contenedor.style.height = Math.max(
+      280,
+      actividadesValidas.length * 42 + 100
+    ) + 'px';
+
+    const pluginMeses = {
+
+      id: 'ganttMeses',
+
+      afterBuildTicks: function(chart, args) {
+
+        if (args.scale.id !== 'x') return;
+
+        args.scale.ticks = meses.map(function(mes) {
+
+          return {
+            value: mes.offset
+          };
+
+        });
+
+      }
+
+    };
+
+    graficaGanttActividades = new Chart(
+
+      canvas.getContext('2d'),
+
+      {
+
+        type: 'bar',
+
+        data: {
+
+          labels: etiquetas,
+
+          datasets: [{
+
+            label: 'Duración de la actividad',
+
+            data: datosGantt,
+
+            backgroundColor: 'rgba(54, 145, 235, 0.85)',
+
+            borderColor: 'rgba(35, 115, 210, 1)',
+
+            borderWidth: 1,
+
+            borderRadius: 4,
+
+            barThickness: 18,
+
+            maxBarThickness: 22
+
+          }]
+
+        },
+
+        plugins: [pluginMeses],
+
+        options: {
+
+          indexAxis: 'y',
+
+          responsive: true,
+
+          maintainAspectRatio: false,
+
+          interaction: {
+            intersect: false,
+            mode: 'nearest'
+          },
+
+          plugins: {
+
+            legend: {
+              display: false
+            },
+
+            tooltip: {
+
+              callbacks: {
+
+                label: function(context) {
+
+                  const actividad =
+                    actividadesValidas[context.dataIndex];
+
+                  const duracion =
+                    Math.round(
+                      (actividad.fin - actividad.inicio) / unDia
+                    ) + 1;
+
+                  return [
+                    'Inicio: ' + formatearFecha(actividad.inicio),
+                    'Finalización: ' + formatearFecha(actividad.fin),
+                    'Duración: ' + duracion + ' días'
+                  ];
+
+                }
+
+              }
+
+            }
+
+          },
+
+          scales: {
+
+            x: {
+
+              type: 'linear',
+
+              min: 0,
+
+              max: diasTotales,
+
+              grid: {
+                color: '#e5eaf0'
+              },
+
+              ticks: {
+
+                autoSkip: false,
+
+                callback: function(valor) {
+
+                  const fecha = new Date(
+                    inicioRango + Number(valor) * unDia
+                  );
+
+                  return fecha.toLocaleDateString('es-VE', {
+                    month: 'short',
+                    year: 'numeric',
+                    timeZone: 'UTC'
+                  });
+
+                },
+
+                font: {
+                  size: 11
+                }
+
+              }
+
+            },
+
+            y: {
+
+              grid: {
+                color: '#e5eaf0'
+              },
+
+              ticks: {
+
+                autoSkip: false,
+
+                font: {
+                  size: 11
+                }
+
+              }
+
+            }
+
+          }
+
+        }
+
+      }
+
+    );
+
+    console.log('Diagrama Gantt generado correctamente.');
 
   }
 </script>
