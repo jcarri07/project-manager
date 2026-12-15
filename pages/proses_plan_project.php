@@ -59,7 +59,7 @@ if ($_GET['act'] == 'insert_alcance_plan_proy') {
 	$d_proy_plan_alcance_excluido = mysqli_real_escape_string($conn, trim($_POST['proy_plan_alcance_excluido']));
 	$d_fecha_upt_plan_proy = mysqli_real_escape_string($conn, trim($_POST['fecha_upt_plan_proy']));
 
-	$query = mysqli_query($conn, "UPDATE project_plans SET alcance_incluido='$d_proy_plan_alcance_incluido', alcance_excluido='$d_proy_plan_alcance_excluido', fecha_modificacion_plan='$d_fecha_upt_plan_proy' WHERE project_plans.id_project_plans = '$d_id_proyecto_plan' ");
+	$query = mysqli_query($conn, "UPDATE project_plans SET alcance_incluido='$d_proy_plan_alcance_incluido', alcance_excluido='$d_proy_plan_alcance_excluido' WHERE project_plans.id_project_plans = '$d_id_proyecto_plan' ");
 
 	if ($query) {
 

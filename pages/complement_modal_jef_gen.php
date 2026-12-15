@@ -1077,49 +1077,63 @@
 
               <div class="card-body">
                 <div class="row g-3 align-items-start">
+                  
                   <div class="col-xl-7 col-lg-7 col-12">
 
-                    <h6 class="text-secondary mb-3">
-                      Actividades registradas
-                    </h6>
+                  <div class="card h-100 mb-0">
 
-                    <div class="table-responsive">
+                    <div class="card-body pt-2">
 
-                      <table id="tabla_data_actividades_tareas_plan" class="table table-hover table-striped align-middle w-100">
+                        <div class="table-responsive">
 
-                        <thead class="table-light">
-                          <tr>
-                            <th class="text-center">ID</th>
-                            <th class="text-center">Actividad</th>
-                            <th class="text-center">Descripción</th>
-                            <th class="text-center">Fecha Inicio</th>
-                            <th class="text-center">Fecha Fin</th>
-                            <th class="text-center">Estado</th>
-                            <th class="text-center">Acciones</th>
-                          </tr>
-                        </thead>
+                                              <table id="tabla_data_actividades_tareas_plan" class="table table-hover table-striped align-middle w-100">
 
-                        <tbody id="tbody_actividades_tareas_plan">
+                                                <thead class="table-light">
+                                                  <tr>
+                                                    <th class="text-center">ID</th>
+                                                    <th class="text-center">Actividad</th>
+                                                    <th class="text-center">Descripción</th>
+                                                    <th class="text-center">Fecha Inicio</th>
+                                                    <th class="text-center">Fecha Fin</th>
+                                                    <th class="text-center">Estado</th>
+                                                    <th class="text-center">Acciones</th>
+                                                  </tr>
+                                                </thead>
 
-                          <tr>
-                            <td colspan="7" class="text-center text-secondary">
-                              Seleccione una planificación para consultar sus actividades.
-                            </td>
-                          </tr>
+                                                <tbody id="tbody_actividades_tareas_plan">
 
-                        </tbody>
+                                                  <tr>
+                                                    <td colspan="7" class="text-center text-secondary">
+                                                      Seleccione una planificación para consultar sus actividades.
+                                                    </td>
+                                                  </tr>
 
-                      </table>
+                                                </tbody>
 
-                    </div>
+                                              </table>
+
+                                            </div>
+                      </div>
+
+                  </div>
+
+                    
 
                   </div>
 
                   <div class="col-xl-5 col-lg-5 col-12">
-                    <h6 class="text-secondary mb-3"> Cronograma de actividades </h6>
-                    <div class="grafica-presupuesto-container gantt-container">
-                      <canvas id="chart_gantt_actividades"></canvas>
-                      <div id="mensaje_gantt_actividades" class="text-center text-secondary" style="display:none;"> </div>
+                    <div class="card grafica-presupuesto-card mb-0">
+                      <div class="card-header pb-1">
+                        <h6 class="text-secondary mb-3"> Cronograma de actividades </h6>
+                      </div>
+                      
+                      <div class="card-body d-flex align-items-center">
+                        <div class="grafica-presupuesto-container gantt-container">
+                        <canvas id="chart_gantt_actividades"></canvas>
+                        <div id="mensaje_gantt_actividades" class="text-center text-secondary" style="display:none;"> </div>
+                      </div>
+                      </div>
+
                     </div>
                   </div>
 
@@ -1267,6 +1281,8 @@
 
           </div>
         </div>
+
+        <br>
 
         <div class="row g-3" id="ver_form_nuevo_hito_container">
 
