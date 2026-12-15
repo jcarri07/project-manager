@@ -32,7 +32,7 @@ $proyectosControl = dashboardContarProyectos($conn, "LOWER(salud) = 'en control'
 $proyectosRiesgo = dashboardContarProyectos($conn, "LOWER(salud) = 'en riesgo'");
 $proyectosCriticos = dashboardContarProyectos($conn, "LOWER(salud) IN ('critico', 'crítico')");
 
-$sqlVencimientos = "SELECT * FROM projects WHERE projects.activo = '1' AND projects.estatus != 'Borrador' AND unidad = '$data_unidad' AND projects.fecha_fin >= CURDATE() ORDER BY projects.fecha_fin ASC LIMIT 5";
+$sqlVencimientos = "SELECT * FROM projects WHERE projects.activo = '1' AND projects.estatus != 'Borrador' AND unidad = '$data_unidad' ORDER BY projects.fecha_fin ASC LIMIT 5";
 $vencimientos = mysqli_query($conn, $sqlVencimientos);
 
 $sqlAtencion = "SELECT * FROM projects,users WHERE projects.id_manager = users.id_usuario AND projects.activo = '1' AND projects.estatus != 'Borrador' AND unidad = '$data_unidad' AND LOWER(projects.salud) IN ('en riesgo', 'critico', 'crítico')
