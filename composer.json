@@ -1,13 +1,14 @@
 {
-    "name": "creativetimofficial/material-dashboard",
-    "description": "Material Dashboard - Free Bootstrap Material Design Admin",
+    "name": "sigpr/app",
+    "description": "Sistema de Gestión de Proyectos",
     "type": "project",
-    "license": "MIT",
     "authors": [
         {
-            "name": "Creative Tim",
-            "email": "hello@creative-tim.com"
+            "name": "AECR"
         }
     ],
-    "require": {}
+    "minimum-stability": "stable",
+    "require": {
+        "symfony/mailer": "^8.2"
+    }
 }
