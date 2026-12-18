@@ -890,7 +890,7 @@ if ($_GET['act'] == 'solic_valid_plan_proyecto') {
 			header("location: ../pages/project_indiv_tables_direct.php?alert=1");
 		}
 		if ($val_Type_User == 2) {
-			header("location: ../pages/project_gen_tables_jef.php?alert=1");
+			header("location: ../pages/proces_correo.php?act=correo_solic_valid_plan_proyecto");
 		}
 		if ($val_Type_User == 3) {
 			header("location: ../pages/project_tables_trab.php?alert=1");
