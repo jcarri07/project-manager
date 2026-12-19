@@ -190,7 +190,17 @@ if ($_GET['act'] == 'insert_init_dir') {
 
 	if ($query) {
 
-		header("location: ../pages/project_gen_tables_direct.php?alert=1");
+		switch ($decis_proy) {
+			case 1:
+				header("location: ../pages/proces_correo.php?act=correo_insert_decision_proy&id_proy_eval=$id_proy&id_pm_decision_select=$PM_proy");
+				break;
+			case 2:
+				header("location: ../pages/project_gen_tables_direct.php?alert=1");
+				break;
+			case 3:
+				header("location: ../pages/project_gen_tables_direct.php");
+				break;
+		}
 	}
 } elseif ($_GET['act'] == 'update_proy_propio') {
 	$d_id_proy = mysqli_real_escape_string($conn, trim($_POST['edit_id_Proy_1']));
