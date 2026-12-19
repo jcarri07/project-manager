@@ -128,26 +128,26 @@
 
               <div class="col-md-3" style="color:black">
                 <label for="Grafica" class="form-label">Problematica: </label>
-                <textarea name="edit_problema_proy_2" id="edit_problema_proy_2" cols="40" rows="4" class="form-control" readonly></textarea>
+                <textarea name="edit_problema_proy_2" id="edit_problema_proy_2" cols="40" rows="4" class="form-control" disabled></textarea>
                 <div id="contador_edit_problema_proy_1"></div>
               </div>
 
               <div class="col-md-3" style="color:black">
                 <label for="Grafica" class="form-label">Objetivos del Proyecto: </label>
-                <textarea name="edit_objetivos_proy_2" id="edit_objetivos_proy_2" cols="40" rows="4" class="form-control" readonly></textarea>
+                <textarea name="edit_objetivos_proy_2" id="edit_objetivos_proy_2" cols="40" rows="4" class="form-control" disabled></textarea>
                 <div id="contador_edit_objetivos_proy_2"></div>
               </div>
 
               <div class="col-md-3" style="color:black">
                 <label for="Grafica" class="form-label">Beneficios del Proyecto: </label>
-                <textarea name="edit_beneficios_proy_2" id="edit_beneficios_proy_2" cols="40" rows="4" class="form-control" readonly></textarea>
+                <textarea name="edit_beneficios_proy_2" id="edit_beneficios_proy_2" cols="40" rows="4" class="form-control" disabled></textarea>
                 <div id="contador_edit_beneficios_proy_2"></div>
               </div>
 
               <div class="col-md-3" style="color:black">
                 <label for="Grafica" class="form-label">Descripción del Proyecto: </label>
-                <textarea name="edit_descripcion_proy_2" id="edit_descripcion_proy_2" cols="40" rows="4" class="form-control" readonly></textarea>
-                <div id="contador_edit_descripcion_proy_2"></div>
+                <textarea name="edit_descripcion_proy_2" id="edit_descripcion_proy_2" cols="40" rows="4" class="form-control" disabled></textarea>
+
               </div>
 
             </div>
@@ -1077,47 +1077,47 @@
 
               <div class="card-body">
                 <div class="row g-3 align-items-start">
-                  
+
                   <div class="col-xl-7 col-lg-7 col-12">
 
-                  <div class="card h-100 mb-0">
+                    <div class="card h-100 mb-0">
 
-                    <div class="card-body pt-2">
+                      <div class="card-body pt-2">
 
                         <div class="table-responsive">
 
-                                              <table id="tabla_data_actividades_tareas_plan" class="table table-hover table-striped align-middle w-100">
+                          <table id="tabla_data_actividades_tareas_plan" class="table table-hover table-striped align-middle w-100">
 
-                                                <thead class="table-light">
-                                                  <tr>
-                                                    <th class="text-center">ID</th>
-                                                    <th class="text-center">Actividad</th>
-                                                    <th class="text-center">Descripción</th>
-                                                    <th class="text-center">Fecha Inicio</th>
-                                                    <th class="text-center">Fecha Fin</th>
-                                                    <th class="text-center">Estado</th>
-                                                    <th class="text-center">Acciones</th>
-                                                  </tr>
-                                                </thead>
+                            <thead class="table-light">
+                              <tr>
+                                <th class="text-center">ID</th>
+                                <th class="text-center">Actividad</th>
+                                <th class="text-center">Descripción</th>
+                                <th class="text-center">Fecha Inicio</th>
+                                <th class="text-center">Fecha Fin</th>
+                                <th class="text-center">Estado</th>
+                                <th class="text-center">Acciones</th>
+                              </tr>
+                            </thead>
 
-                                                <tbody id="tbody_actividades_tareas_plan">
+                            <tbody id="tbody_actividades_tareas_plan">
 
-                                                  <tr>
-                                                    <td colspan="7" class="text-center text-secondary">
-                                                      Seleccione una planificación para consultar sus actividades.
-                                                    </td>
-                                                  </tr>
+                              <tr>
+                                <td colspan="7" class="text-center text-secondary">
+                                  Seleccione una planificación para consultar sus actividades.
+                                </td>
+                              </tr>
 
-                                                </tbody>
+                            </tbody>
 
-                                              </table>
+                          </table>
 
-                                            </div>
+                        </div>
                       </div>
 
-                  </div>
+                    </div>
 
-                    
+
 
                   </div>
 
@@ -1126,12 +1126,12 @@
                       <div class="card-header pb-1">
                         <h6 class="text-secondary mb-3"> Cronograma de actividades </h6>
                       </div>
-                      
+
                       <div class="card-body d-flex align-items-center">
                         <div class="grafica-presupuesto-container gantt-container">
-                        <canvas id="chart_gantt_actividades"></canvas>
-                        <div id="mensaje_gantt_actividades" class="text-center text-secondary" style="display:none;"> </div>
-                      </div>
+                          <canvas id="chart_gantt_actividades"></canvas>
+                          <div id="mensaje_gantt_actividades" class="text-center text-secondary" style="display:none;"> </div>
+                        </div>
                       </div>
 
                     </div>

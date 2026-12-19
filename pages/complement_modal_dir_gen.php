@@ -605,8 +605,8 @@
 
           <div class="modal-body">
 
-            <input type="text" id="id_project_plans_menu" name="id_project_plans_menu">
-            <input type="text" id="id_proyecto_menu" name="id_proyecto_menu">
+            <input type="hidden" id="id_project_plans_menu" name="id_project_plans_menu">
+            <input type="hidden" id="id_proyecto_menu" name="id_proyecto_menu">
 
             <div class="row g-3">
 
@@ -732,11 +732,11 @@
 
               <form action="./proses_plan_project.php?act=update_decision_plan_proy" id="form-upload" enctype="multipart/form-data" method="POST">
 
-                <input type="text"
+                <input type="hidden"
                   id="decision_id_project_plans"
                   name="id_project_plans_menu">
 
-                <input type="text"
+                <input type="hidden"
                   id="decision_id_proyecto"
                   name="id_proyecto_menu">
 

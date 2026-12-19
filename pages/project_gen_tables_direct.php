@@ -278,6 +278,7 @@
     <script src="../assets/jqery/jquery.js"></script>
     <script src="../assets/DataTable/datatables.min.js"></script>
     <script src="../assets/js/sweetalert2.js"></script>
+    <script src="../assets/js/plugins/chartjs.min.js"></script>
 
     <script>
       var win = navigator.platform.indexOf('Win') > -1;

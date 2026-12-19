@@ -164,7 +164,7 @@ if ($_GET['act'] == 'insert_init_dir') {
 			}
 		}
 
-		header("location: ../pages/project_gen_tables_jef.php?alert=1");
+		header("location: ../pages/proces_correo.php?act=correo_insert_eval_proy&id_proy_eval=$id_proy");
 	}
 } elseif ($_GET['act'] == 'insert_decision_proy') {
 
