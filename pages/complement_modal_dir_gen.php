@@ -2643,15 +2643,23 @@
             const claseAviso = totalPorcentaje > 100 ? 'text-danger' : 'text-success';
 
             const pie = document.querySelector(tablaSelector + ' tfoot tr');
-            if (pie && pie.cells.length >= 5) {
+            if (pie && pie.cells.length === 4) {
               pie.cells[0].textContent = 'TOTAL DEL PRESUPUESTO';
               pie.cells[1].textContent = '';
               pie.cells[2].textContent = (presupuestoTotal === null || !Number.isFinite(presupuestoTotal)) ?
                 'No definido' :
                 formatearPresupuesto(presupuestoTotal) + ' $';
-              pie.cells[3].textContent = formatearPorcentaje(totalPorcentaje);
-              pie.cells[4].textContent = aviso;
-              pie.cells[4].className = 'text-center fw-bold ' + claseAviso;
+
+              const celdaPorcentaje = pie.cells[3];
+              celdaPorcentaje.innerHTML = '';
+              const porcentaje = document.createElement('div');
+              porcentaje.textContent = formatearPorcentaje(totalPorcentaje);
+              const detalle = document.createElement('small');
+              detalle.className = claseAviso;
+              detalle.textContent = aviso;
+              celdaPorcentaje.appendChild(porcentaje);
+              celdaPorcentaje.appendChild(detalle);
+              celdaPorcentaje.className = 'text-center fw-bold';
             }
 
             tbody.innerHTML = '';
@@ -2763,7 +2771,7 @@
 
             tbody.innerHTML = `
             <tr>
-              <td colspan="5" class="text-center text-danger py-3">
+              <td colspan="4" class="text-center text-danger py-3">
                 <i class="fa-solid fa-triangle-exclamation me-2"></i>
                 Error al obtener los presupuestos. Intente nuevamente.
               </td>
