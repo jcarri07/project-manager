@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 10-12-2026 a las 22:57:53
+-- Tiempo de generación: 23-12-2026 a las 19:06:47
 -- Versión del servidor: 9.7.1
 -- Versión de PHP: 8.5.12
 
@@ -73,7 +73,7 @@ INSERT INTO `projects` (`id_proyecto`, `id_solicitante`, `id_manager`, `id_valid
 (1, 1, 0, 2, 0, '12to proceso', 'Nuevo avance 24', 1, 'Proyecto', 'Baja', 'ABAE', '2026-09-14', '2026-10-10', '77', '8', 'Ingreso', 'Ingreso', 'No viable', 'No viable', 'No viable', 'USMI', 'UDLP', 'Crítica', 'tttt', '8 meses', 'gg', 'y', '0', 'Cancelado', 'Critico', '2', 'Falta información', 1),
 (2, 2, 2, 0, 1, '12to', 'Nuevo avance 19', 2, 'Proyecto', 'Alta', 'ABAE', '2026-10-22', '2026-10-20', '44747', 'Trabajo', 'Funciona', 'Funciona', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '100', 'Evaluacion', 'En control', 'Por asignar', 'En revisión ', 1),
 (3, 1, 0, 2, 0, '98to proceso', 'Nuevo avance 578', 2, 'Proyecto', 'Media', 'ABAE', '2026-10-06', '2026-10-22', '7', '1', '22', '333', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '50', 'Planificacion', 'En control', '1', 'Cumple', 1),
-(4, 1, 2, 2, 1, 'Nueva version', 'Nueva proyecto', 1, 'Mantenimiento', 'Alta', 'ABAE', '2026-10-05', '2026-10-21', '22442', 'Pocas pruebas', 'Ver los nuevos añadidos', 'Nuevos avances', 'No viable', 'Viable', 'Intermedio', 'USMI', 'UDLP', 'Crítica', 'Prueba de evaluación', '3 meses', 'Prueba 2002', 'En desarrollo 1999', '0', 'Cancelado', 'En control', 'Por asignar', 'En revisión ', 1),
+(4, 1, 2, 2, 1, 'Nueva version', 'Nueva proyecto', 1, 'Mantenimiento', 'Alta', 'ABAE', '2026-10-05', '2026-10-21', '22442', 'Pocas pruebas', 'Ver los nuevos añadidos', 'Nuevos avances', 'No viable', 'Viable', 'Intermedio', 'USMI', 'UDLP', 'Crítica', 'Prueba de evaluación', '3 meses', 'Prueba 2002', 'En desarrollo 1999', '0', 'Planificando', 'En control', 'Por asignar', 'En revisión ', 1),
 (5, 1, 0, 0, 0, 'Practica de cambios', 'afffafffa', 1, 'Mantenimiento', 'Media', 'ABAE', '2026-10-13', '2026-10-30', '255', 'affaff', 'adffg', 'faff', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Planificacion', 'En control', 'Por asignar', 'En revisión ', 1),
 (6, 1, 5, 0, 0, 'Nueva version de borrador', 'Prueba de nueva tabla', 2, 'Proyecto', 'Media', 'ABAE', '2026-10-14', '2026-10-29', '74746', 'Nueva revisión', 'Verificar', 'Revisión', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Planificacion', 'Critico', '1', '', 1),
 (7, 1, 0, 0, 0, 'Practica 8', 'dadadadadad', 2, 'Mantenimiento', 'Media', 'ABAE', '2026-10-07', '2026-11-07', '2424', 'rwrrwr', '31331', '42424', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Propuesto', 'En control', 'Por asignar', 'En revisión ', 1),
@@ -83,7 +83,7 @@ INSERT INTO `projects` (`id_proyecto`, `id_solicitante`, `id_manager`, `id_valid
 (11, 1, 0, 0, 0, 'Practica tecnica 2', 'Prueba de ingreso', 1, 'Reparación', 'Baja', 'ABAE', '2026-10-29', '2026-10-23', '754', 'Prueba de funcionamiento', 'Ver avance', 'Modulo 1', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Propuesto', 'En control', 'Por asignar', 'En revisión ', 1),
 (12, 4, 2, 2, 0, 'Proyecto trabajador', 'Prueba de la pagina 2', 1, 'Proyecto', 'Alta', 'ABAE', '2026-10-08', '2026-10-15', '467756', 'Practica de usuario', 'Prueba', 'Prueba', 'Viable', 'Viable', 'Viable con condiciones', 'USMI', 'CIDE', 'Media', 'Prueba para el nuevo plan', '3 meses', 'Metarlugia', 'nueva prueba', '0', 'Planificando', 'En control', '1', 'Puede avanzar', 1),
 (13, 1, 0, 0, 0, 'Select', 'Multiple', 1, 'Proyecto', 'Baja', 'ABAE', '2026-10-13', '2026-10-16', '634', 'Prueba', 'Prueba', 'Prueba', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Evaluacion', 'En control', 'Por asignar', 'En revisión ', 1),
-(14, 1, 0, 2, 0, 'Select Admid', 'hrhr', 2, 'Mantenimiento', 'Baja', 'ABAE', '2026-10-01', '2026-10-23', '37', 'tww', 'yyy', 'yyy', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Evaluacion', 'En control', 'Por asignar', 'En revisión ', 1),
+(14, 1, 2, 2, 0, 'Select Admid', 'hrhr', 2, 'Mantenimiento', 'Baja', 'ABAE', '2026-10-01', '2026-10-23', '377566', 'tww', 'yyy', 'yyy', 'Viable', 'No viable', 'Intermedio', 'USMI', 'UDLP', 'Media', 'yuu', '3 meses', 'opus', 'magnus', '0', 'Planificacion', 'En control', '1', 'Paso para justificación', 1),
 (15, 4, 0, 0, 0, 'Ingreso nuevo select', 'Nuevas mejoras no', 1, 'Reparación', 'Baja', 'ABAE', '2026-10-07', '2026-10-21', '3313', 'jsddd', 'dssdd', 'dssdd', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Planificacion', 'En control', 'Por asignar', 'En revisión ', 1),
 (16, 4, 0, 2, 0, 'Ingreso de la nueva versión', 'Otra prueba', 1, 'Proyecto', 'Alta', 'ABAE', '2026-10-15', '2026-11-07', '766881', 'Uno y medio', 'Dos', 'Dos', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 'Planificacion', 'En control', '1', 'Aceptable', 1);
 
@@ -114,7 +114,10 @@ INSERT INTO `projects_risk` (`id_projects_risk`, `id_proyecto`, `id_risk`, `esta
 (6, 1, 2, 'Abierto', 'Sin asignar'),
 (7, 4, 3, 'Identificados', 'Miguel Bencomo'),
 (9, 12, 1, 'Abierto', 'Sin asignar'),
-(10, 12, 4, 'Abierto', 'Sin asignar');
+(10, 12, 4, 'Abierto', 'Sin asignar'),
+(11, 14, 2, 'Abierto', 'Sin asignar'),
+(12, 14, 3, 'Abierto', 'Sin asignar'),
+(13, 14, 4, 'Abierto', 'Sin asignar');
 
 -- --------------------------------------------------------
 
@@ -141,7 +144,9 @@ CREATE TABLE `project_activities` (
 --
 
 INSERT INTO `project_activities` (`id_project_activities`, `id_project_plans`, `nombre_actividad`, `descripcion_actividad`, `fecha_inicio_plan_actividad`, `fecha_fin_plan_actividad`, `duracion_actividad`, `estado_actividad`, `observaciones_actividad`, `fecha_creacion_actividad`, `fecha_modificacion_actividad`) VALUES
-(2, 1, 'Prueba', 'Nuevos avances', '2026-12-14', '2026-12-30', '16 días ', 'Pendiente', 'Aun en desarrollo', '2026-12-10 10:50:48', '2026-12-11 10:50:48');
+(2, 1, 'Prueba', 'Nuevos avances', '2026-12-14', '2026-12-30', '16 días ', 'Pendiente', 'Aun en desarrollo', '2026-12-10 10:50:48', '2026-12-11 10:50:48'),
+(3, 2, 'Desarrollo', 'fhhhh', '2026-12-07', '2026-12-24', '17 días', 'Pendiente', 'hoy', '2026-12-13 11:43:00', NULL),
+(4, 2, 'Programación de Front', 'css', '2026-11-30', '2026-12-10', '10 días', 'Pendiente', 'uuuu', '2026-12-13 11:54:00', NULL);
 
 -- --------------------------------------------------------
 
@@ -212,8 +217,8 @@ CREATE TABLE `project_plans` (
 --
 
 INSERT INTO `project_plans` (`id_project_plans`, `id_proyecto`, `n_version_mayor`, `n_version_menor`, `estado_plan`, `resumen_ejecutivo`, `alcance_incluido`, `alcance_excluido`, `fecha_inicio_plan`, `fecha_fin_plan`, `id_responsable_reporte`, `recomendacion_manager`, `id_project_manager`, `fecha_creacion_plan`, `fecha_envio_revision_plan`, `fecha_autorizacion_plan`) VALUES
-(1, 4, '1', '1', 'Cancelado', 'svssdd', 'hola', 'En 3 semanas', '2026-11-18', '2026-12-01', 1, 'Cancelado en prueba', 2, '2026-11-14', '2026-12-07', '2026-12-10'),
-(2, 12, '1', '0', 'Propuesto', '2do plan de proyecto', NULL, NULL, '2026-12-16', '2026-12-16', NULL, NULL, 2, '2026-12-10', NULL, NULL);
+(1, 4, '1', '1', 'Evaluacion', 'svssdd', 'hola', 'En 3 semanas', '2026-11-18', '2026-12-01', 1, 'Cancelado en prueba', 2, '2026-11-14', '2026-12-07', '2026-12-10'),
+(2, 12, '1', '1', 'Evaluacion', '2do plan de proyecto', NULL, NULL, '2026-12-16', '2026-12-16', NULL, NULL, 2, '2026-12-10', '2026-12-18', NULL);
 
 -- --------------------------------------------------------
 
@@ -434,6 +439,51 @@ CREATE TABLE `roles` (
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `telegram_bot_state`
+--
+
+CREATE TABLE `telegram_bot_state` (
+  `id_telegram_bot_state` int UNSIGNED NOT NULL,
+  `last_update_id_telegram_bot_state` int UNSIGNED NOT NULL DEFAULT '0',
+  `updated_at_telegram_bot_state` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Volcado de datos para la tabla `telegram_bot_state`
+--
+
+INSERT INTO `telegram_bot_state` (`id_telegram_bot_state`, `last_update_id_telegram_bot_state`, `updated_at_telegram_bot_state`) VALUES
+(1, 906443879, '2026-12-23 14:43:49');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `telegram_verification_codes`
+--
+
+CREATE TABLE `telegram_verification_codes` (
+  `id_telegram_verification_codes` int UNSIGNED NOT NULL,
+  `id_usuario` int NOT NULL,
+  `users_telegram_chat_id` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `codigo_hash_telegram_verification_codes` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `attempts_telegram_verification_codes` tinyint UNSIGNED NOT NULL DEFAULT '0',
+  `status_telegram_verification_codes` enum('pending','verified','expired','cancelled') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'pending',
+  `created_at_telegram_verification_codes` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `expires_at_telegram_verification_codes` datetime NOT NULL,
+  `verified_at_telegram_verification_codes` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Volcado de datos para la tabla `telegram_verification_codes`
+--
+
+INSERT INTO `telegram_verification_codes` (`id_telegram_verification_codes`, `id_usuario`, `users_telegram_chat_id`, `codigo_hash_telegram_verification_codes`, `attempts_telegram_verification_codes`, `status_telegram_verification_codes`, `created_at_telegram_verification_codes`, `expires_at_telegram_verification_codes`, `verified_at_telegram_verification_codes`) VALUES
+(1, 1, '1208503708', '39e9b5d5fa71e9f792f34dfc122623873ebd2cad46c9ee8c66521190f1f03a4f', 0, 'expired', '2026-12-23 14:23:09', '2026-12-23 14:28:09', NULL),
+(2, 1, '1208503708', 'fd0a709ea07c83beacd05bdacdb58cf0dc22f46514028b154424a3970386152b', 0, 'verified', '2026-12-23 14:43:24', '2026-12-23 14:48:24', '2026-12-23 14:43:49');
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `unidad`
 --
 
@@ -465,6 +515,9 @@ CREATE TABLE `users` (
   `apellido_user` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `cedula` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `email` varchar(100) DEFAULT NULL,
+  `users_telegram_chat_id` varchar(100) DEFAULT NULL,
+  `telegram_notifications_enabled` tinyint(1) NOT NULL DEFAULT '0',
+  `telegram_linked_fecha` date DEFAULT NULL,
   `especialidad` varchar(200) NOT NULL,
   `password_hash` varchar(100) DEFAULT NULL,
   `fecha_creacion` timestamp NULL DEFAULT NULL,
@@ -476,12 +529,12 @@ CREATE TABLE `users` (
 -- Volcado de datos para la tabla `users`
 --
 
-INSERT INTO `users` (`id_usuario`, `id_user_type`, `id_unidad`, `nombre_user`, `apellido_user`, `cedula`, `email`, `especialidad`, `password_hash`, `fecha_creacion`, `foto_personal`, `estatus`) VALUES
-(1, 1, 1, 'Alejandro Enrique', 'Cousin Rodriguez', '29648370', 'ac2002@g', 'Mantenimiento', '12345678', '2026-09-26 04:00:00', '../assets/img/img_users/Captura de pantalla 2025-01-28 150903.png', 'activo'),
-(2, 2, 2, 'Jose', 'Carrizales', '24300100', 'Carrizales@g', 'Desarrollador', '12345', '2026-09-27 17:06:00', '../assets/img/img_users/Captura de pantalla 2026-05-09 223057.png', 'activo'),
-(3, 3, 1, 'Miguel', 'Bencomo', '28556231', 'miguelB@g', 'Modelado', '1234567890', '2026-10-07 01:48:00', '../assets/img/img_users/Captura de pantalla 2026-05-09 223057.png', 'activo'),
-(4, 3, 1, 'Alfredo', 'Calderon', '28654133', 'calderon@gmail.com', 'Desarrollo', '123', '2026-10-17 22:15:00', '../assets/img/img_users/avionRojos.png', 'activo'),
-(5, 2, 2, 'Karla', 'Mieres', '28043244', 'karla@gmail.com', 'Mecanica', '123456', '2026-10-18 23:31:00', '../assets/img/img_users/textu_uco.png', 'activo');
+INSERT INTO `users` (`id_usuario`, `id_user_type`, `id_unidad`, `nombre_user`, `apellido_user`, `cedula`, `email`, `users_telegram_chat_id`, `telegram_notifications_enabled`, `telegram_linked_fecha`, `especialidad`, `password_hash`, `fecha_creacion`, `foto_personal`, `estatus`) VALUES
+(1, 1, 1, 'Alejandro Enrique', 'Cousin Rodriguez', '29648370', 'alejandrocousin47@gmail.com', '1208503708', 1, '2026-12-23', 'Mantenimiento', '12345678', '2026-09-26 04:00:00', '../assets/img/img_users/Captura de pantalla 2025-01-28 150903.png', 'activo'),
+(2, 2, 2, 'Jose', 'Carrizales', '24300100', 'alelandroc48@gmail.com', NULL, 0, NULL, 'Desarrollador', '12345', '2026-09-27 17:06:00', '../assets/img/img_users/Captura de pantalla 2026-05-09 223057.png', 'activo'),
+(3, 3, 1, 'Miguel', 'Bencomo', '28556231', 'miguelB@g', NULL, 0, NULL, 'Modelado', '1234567890', '2026-10-07 01:48:00', '../assets/img/img_users/Captura de pantalla 2026-05-09 223057.png', 'activo'),
+(4, 3, 1, 'Alfredo', 'Calderon', '28654133', 'calderon@gmail.com', NULL, 0, NULL, 'Desarrollo', '123', '2026-10-17 22:15:00', '../assets/img/img_users/avionRojos.png', 'activo'),
+(5, 2, 2, 'Karla', 'Mieres', '28043244', 'karla@gmail.com', NULL, 0, NULL, 'Mecanica', '123456', '2026-10-18 23:31:00', '../assets/img/img_users/textu_uco.png', 'activo');
 
 -- --------------------------------------------------------
 
@@ -710,6 +763,22 @@ ALTER TABLE `roles`
   ADD PRIMARY KEY (`id_roles`);
 
 --
+-- Indices de la tabla `telegram_bot_state`
+--
+ALTER TABLE `telegram_bot_state`
+  ADD PRIMARY KEY (`id_telegram_bot_state`);
+
+--
+-- Indices de la tabla `telegram_verification_codes`
+--
+ALTER TABLE `telegram_verification_codes`
+  ADD PRIMARY KEY (`id_telegram_verification_codes`),
+  ADD KEY `idx_telegram_verification_user` (`id_usuario`),
+  ADD KEY `idx_telegram_verification_chat` (`users_telegram_chat_id`),
+  ADD KEY `idx_telegram_verification_status` (`status_telegram_verification_codes`),
+  ADD KEY `idx_telegram_verification_expiration` (`expires_at_telegram_verification_codes`);
+
+--
 -- Indices de la tabla `unidad`
 --
 ALTER TABLE `unidad`
@@ -721,6 +790,7 @@ ALTER TABLE `unidad`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id_usuario`),
+  ADD UNIQUE KEY `uq_users_telegram_chat_id` (`users_telegram_chat_id`),
   ADD KEY `id_user_type` (`id_user_type`),
   ADD KEY `id_unidad` (`id_unidad`);
 
@@ -784,13 +854,13 @@ ALTER TABLE `projects`
 -- AUTO_INCREMENT de la tabla `projects_risk`
 --
 ALTER TABLE `projects_risk`
-  MODIFY `id_projects_risk` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id_projects_risk` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT de la tabla `project_activities`
 --
 ALTER TABLE `project_activities`
-  MODIFY `id_project_activities` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_project_activities` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `project_activity_dependencies`
@@ -875,6 +945,12 @@ ALTER TABLE `risk`
 --
 ALTER TABLE `roles`
   MODIFY `id_roles` int NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `telegram_verification_codes`
+--
+ALTER TABLE `telegram_verification_codes`
+  MODIFY `id_telegram_verification_codes` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `unidad`

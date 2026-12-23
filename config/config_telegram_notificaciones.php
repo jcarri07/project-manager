@@ -16,10 +16,14 @@ $telegramToken = '8944591066:AAFYYu0G73hBGQWJOYUkJfeO_KFN875HnSY';
 
 $telegramUsername = 'SIGPR_NotificacionesBot';
 
+$verificationSecret = '42b3d934d3655acc74c89fd601d989fc5162b551ff6900656c508a10f70ecdb4';
+
 return [
 
     'token' => $telegramToken,
 
-    'username' => $telegramUsername
+    'username' => $telegramUsername,
+
+    'verification_secret' => $verificationSecret
 
 ];
