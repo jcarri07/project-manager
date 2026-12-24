@@ -2,12 +2,14 @@
 <?php
 
 require_once('../databases/conexion.php');
-require_once __DIR__ . '/../includes/Correo.php';
+require_once __DIR__ . '/../includes/correo.php';
+require_once __DIR__ . '/../includes/TelegramNotificaciones.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+$cedulaSesion = (string) $_SESSION['cedula'];
 
 $query_2 = mysqli_query($conn, "SELECT * FROM users WHERE users.cedula = '$_SESSION[cedula]'");
 
@@ -18,9 +20,40 @@ $Val_Id_User = $data2['id_usuario'];
 $query_3 = mysqli_query($conn, "SELECT * FROM users WHERE users.id_user_type = '1' ORDER BY id_usuario ASC LIMIT 1");
 
 $data3  = mysqli_fetch_assoc($query_3);
+$id_admin = $data3['id_usuario'];
 $correo_User_admin = $data3['email'];
 $Nombre_User_admin_correo = $data3['nombre_user'] . " " . $data3['apellido_user'];
 $Nombre_User_admin_html = htmlspecialchars($Nombre_User_admin_correo, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+
+function sigprEnviarCorreoYTelegram(mysqli $conn, array $datosCorreo, string $tipoNotificacion, array $datosEvento, int $idUsuarioDestinatario): array
+{
+
+    $resultadoCorreo = enviarCorreo($datosCorreo);
+    if (empty($resultadoCorreo['success'])) {
+
+        return [
+            'correo_success' => false,
+            'correo' => $resultadoCorreo,
+            'telegram' => null
+        ];
+    }
+    // TELEGRAM
+
+    try {
+
+        $resultadoTelegram = notificarTelegramPorCorreo($conn, $datosCorreo, $tipoNotificacion, $datosEvento, $idUsuarioDestinatario);
+
+        if (empty($resultadoTelegram['success']) && empty($resultadoTelegram['skipped'])) {
+            error_log('[SIGPR TELEGRAM] Error en el evento: ' . $tipoNotificacion . ' | Usuario: ' . $idUsuarioDestinatario);
+        }
+    } catch (Throwable $e) {
+
+        error_log('[SIGPR TELEGRAM] ' . $e->getMessage());
+        $resultadoTelegram = ['success' => false, 'message' => 'Error al enviar Telegram.'];
+    }
+
+    return ['correo_success' => true, 'correo' => $resultadoCorreo, 'telegram' => $resultadoTelegram];
+}
 
 if ($_GET['act'] == 'correo_solic_valid_plan_proyecto') {
 
@@ -194,7 +227,7 @@ if ($_GET['act'] == 'correo_solic_valid_plan_proyecto') {
             </html>
             HTML;
 
-    $val_result_correo = enviarCorreo([
+    $datosCorreo = [
 
         'destinatario_email' => $correo_User_admin,
         'destinatario_nombre' => $Nombre_User_admin_correo,
@@ -205,9 +238,11 @@ if ($_GET['act'] == 'correo_solic_valid_plan_proyecto') {
 
         'html' => $html_correo
 
-    ]);
+    ];
 
-    if ($val_result_correo['success']) {
+    $envio = sigprEnviarCorreoYTelegram($conn, $datosCorreo, 'solicitud_validacion_plan', [], (int) $id_admin);
+
+    if ($envio['correo_success']) {
         if ($val_Type_User == 1) {
             header("location: ../pages/project_indiv_tables_direct.php?alert=1");
         }
@@ -219,7 +254,7 @@ if ($_GET['act'] == 'correo_solic_valid_plan_proyecto') {
         }
     } else {
 
-        echo 'ERROR: ' . $val_result_correo['message'];
+        echo 'ERROR: ' . htmlspecialchars($envio['correo']['message'] ?? 'Error al enviar el correo.', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 }
 
@@ -371,20 +406,25 @@ if ($_GET['act'] == 'correo_insert_eval_proy') {
             </html>
             HTML;
 
-    $val_result_correo = enviarCorreo([
+    $datosCorreo = [
 
         'destinatario_email' => $correo_User_admin,
         'destinatario_nombre' => $Nombre_User_admin_correo,
-
         'reply_to' => 'notificaciones.projectmanager@gmail.com',
-
         'asunto' => 'Prueba de Symfony Mailer',
-
         'html' => $html_correo
 
-    ]);
+    ];
 
-    if ($val_result_correo['success']) {
+    $envio = sigprEnviarCorreoYTelegram(
+        $conn,
+        $datosCorreo,
+        'evaluacion_inicial_completada',
+        ['nombre_proyecto' => $val_nom_proy],
+        (int) $id_admin
+    );
+
+    if ($envio['correo_success']) {
         if ($val_Type_User == 1) {
             header("location: ../pages/project_indiv_tables_direct.php?alert=1");
         }
@@ -396,7 +436,7 @@ if ($_GET['act'] == 'correo_insert_eval_proy') {
         }
     } else {
 
-        echo 'ERROR: ' . $val_result_correo['message'];
+        echo 'ERROR: ' . htmlspecialchars($envio['correo']['message'] ?? 'Error al enviar el correo.', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 }
 
@@ -559,7 +599,7 @@ if ($_GET['act'] == 'correo_insert_decision_proy') {
             </html>
             HTML;
 
-    $val_result_correo = enviarCorreo([
+    $datosCorreo = [
 
         'destinatario_email' => $correo_User_pm,
         'destinatario_nombre' => $Nombre_User_pm_correo,
@@ -570,9 +610,17 @@ if ($_GET['act'] == 'correo_insert_decision_proy') {
 
         'html' => $html_correo
 
-    ]);
+    ];
 
-    if ($val_result_correo['success']) {
+    $envio = sigprEnviarCorreoYTelegram(
+        $conn,
+        $datosCorreo,
+        'asignacion_project_manager',
+        ['nombre_proyecto' => $val_nom_proy],
+        (int) $data5['id_usuario']
+    );
+
+    if ($envio['correo_success']) {
         if ($val_Type_User == 1) {
             header("location: ../pages/project_gen_tables_direct.php?alert=1");
         }
@@ -584,7 +632,7 @@ if ($_GET['act'] == 'correo_insert_decision_proy') {
         }
     } else {
 
-        echo 'ERROR: ' . $val_result_correo['message'];
+        echo 'ERROR: ' . htmlspecialchars($envio['correo']['message'] ?? 'Error al enviar el correo.', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
     //echo ($correo_User_pm);
@@ -740,20 +788,17 @@ if ($_GET['act'] == 'correo_devul_insert_decision_proy') {
             </html>
             HTML;
 
-    $val_result_correo = enviarCorreo([
-
+    $datosCorreo = [
         'destinatario_email' => $correo_User_valid,
         'destinatario_nombre' => $Nombre_User_pm_correo,
-
         'reply_to' => 'notificaciones.projectmanager@gmail.com',
-
         'asunto' => 'Revaluar la Evaluación',
-
         'html' => $html_correo
+    ];
 
-    ]);
+    $envio = sigprEnviarCorreoYTelegram($conn, $datosCorreo, 'reevaluar_evaluacion', ['nombre_proyecto' => $val_nom_proy], (int) $data5['id_usuario']);
 
-    if ($val_result_correo['success']) {
+    if ($envio['correo_success']) {
         if ($val_Type_User == 1) {
             header("location: ../pages/project_gen_tables_direct.php?alert=1");
         }
@@ -765,7 +810,7 @@ if ($_GET['act'] == 'correo_devul_insert_decision_proy') {
         }
     } else {
 
-        echo 'ERROR: ' . $val_result_correo['message'];
+        echo 'ERROR: ' . htmlspecialchars($envio['correo']['message'] ?? 'Error al enviar el correo.', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
     //echo ($correo_User_pm);
@@ -910,7 +955,7 @@ if ($_GET['act'] == 'correo_update_valid_proy_trab') {
             </html>
             HTML;
 
-    $val_result_correo = enviarCorreo([
+    $datosCorreo = [
 
         'destinatario_email' => $correo_User_admin,
         'destinatario_nombre' => $Nombre_User_admin_correo,
@@ -921,9 +966,11 @@ if ($_GET['act'] == 'correo_update_valid_proy_trab') {
 
         'html' => $html_correo
 
-    ]);
+    ];
 
-    if ($val_result_correo['success']) {
+    $envio = sigprEnviarCorreoYTelegram($conn, $datosCorreo, 'nueva_propuesta', ['nombre_proyecto' => $val_nomb_nuevo], (int) $id_admin);
+
+    if ($envio['correo_success']) {
         if ($val_Type_User == 1) {
             header("location: ../pages/project_gen_tables_direct.php?alert=1");
         }
@@ -934,8 +981,7 @@ if ($_GET['act'] == 'correo_update_valid_proy_trab') {
             header("location: ../pages/project_tables_trab.php?alert=1");
         }
     } else {
-
-        echo 'ERROR: ' . $val_result_correo['message'];
+        echo 'ERROR: ' . htmlspecialchars($envio['correo']['message'] ?? 'Error al enviar el correo.', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
     //echo ($correo_User_pm);
@@ -949,6 +995,7 @@ if ($_GET['act'] == 'correo_devul_insert_eval_proy') {
 
     $data4  = mysqli_fetch_assoc($query_4);
     $val_id_validador = $data4['id_solicitante'];
+    $val_nom_proy = $data4['nombre'];
 
     $query_5 = mysqli_query($conn, "SELECT * FROM users WHERE users.id_usuario = '$val_id_validador' ORDER BY id_usuario ASC LIMIT 1");
     $data5  = mysqli_fetch_assoc($query_5);
@@ -1091,7 +1138,7 @@ if ($_GET['act'] == 'correo_devul_insert_eval_proy') {
             </html>
             HTML;
 
-    $val_result_correo = enviarCorreo([
+    $datosCorreo = [
 
         'destinatario_email' => $correo_User_valid,
         'destinatario_nombre' => $Nombre_User_pm_correo,
@@ -1102,9 +1149,11 @@ if ($_GET['act'] == 'correo_devul_insert_eval_proy') {
 
         'html' => $html_correo
 
-    ]);
+    ];
 
-    if ($val_result_correo['success']) {
+    $envio = sigprEnviarCorreoYTelegram($conn, $datosCorreo, 'reevaluar_propuesta', ['nombre_proyecto' => $val_nom_proy], (int) $data5['id_usuario']);
+
+    if ($envio['correo_success']) {
         if ($val_Type_User == 1) {
             header("location: ../pages/project_gen_tables_direct.php?alert=1");
         }
@@ -1115,9 +1164,6 @@ if ($_GET['act'] == 'correo_devul_insert_eval_proy') {
             header("location: ../pages/project_tables_trab.php?alert=1");
         }
     } else {
-
-        echo 'ERROR: ' . $val_result_correo['message'];
+        echo 'ERROR: ' . htmlspecialchars($envio['correo']['message'] ?? 'Error al enviar el correo.', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
-
-    //echo ($correo_User_pm);
 }
